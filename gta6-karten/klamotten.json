@@ -1,0 +1,15 @@
+{
+  "titel": "Leonida Shopping-Tour",
+  "speicher_name": "shoptour2",
+  "detail_radius": 900,
+  "kategorien": {
+    "clothing": {"n": "Casual & Streetwear", "col": "#ff5fa2"},
+    "clothing-sportswear": {"n": "Sportbekleidung", "col": "#27d3c3"},
+    "clothing-formal": {"n": "Anzüge & Formell", "col": "#b9a4ff"},
+    "clothing-souvenir": {"n": "Souvenirs & Bademode", "col": "#ffb347"},
+    "clothing-thrift": {"n": "Secondhand", "col": "#c8e06a"},
+    "footwear": {"n": "Schuhe", "col": "#ff8a5c"},
+    "clothing-pickups": {"n": "Outfit-Pickups (gratis)", "col": "#7cc8ff"}
+  },
+  "standard_aus": ["clothing-pickups"]
+}
