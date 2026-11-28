@@ -21,10 +21,22 @@ So entstehen die zoombaren Karten (z. B. „Leonida Shopping-Tour“): alle Orte
 5. Als Artifact veröffentlichen: `index.html` plus alle `tiles/...` als Dateien. Pro Veröffentlichung gehen höchstens 255 Dateien, also in zwei Runden (erst Zoom 0–4, dann Zoom 5).
    Capabilities: `db` und `user`, damit die Häkchen im eigenen Konto gespeichert werden.
 
+## Webseite (Netlify) mit Straßen-Route
+
+```
+python3 gta6_karte.py karte --config klamotten.json --out ausgabe/klamotten
+python3 gta6_karte.py web   --config klamotten.json --von ausgabe/klamotten --out ausgabe/web
+python3 strassen.py         --config klamotten.json --out ausgabe/web
+cd ausgabe/web && zip -qr ../seite.zip .
+```
+- `web`: Original-Kacheln (Zoom 0–5 komplett, Zoom 6 um die Orte), Google-Tags aus `seo`, Dateien aus `extra_ordner` (z. B. Google-Bestätigung).
+- `strassen.py`: liest Straßen (weiß) und Autobahnen (gelb) aus den Zoom-4-Kacheln, sucht die schnellsten Wege (ohne Fahrtrichtung) und speichert `strassen.json`. Braucht `pip install numpy scipy`.
+
 ## Was die Seite kann
 
 - Große Karte zum Zoomen. Die Route geht vom südlichsten Ort immer zum nächsten bis ganz in den Norden (Luftlinie, nächster Nachbar plus 2-opt).
 - Oben steht „Nächster Stopp“ mit den Knöpfen „Zeigen“ und „Erledigt ✓“. „Erledigt“ springt gleich zum nächsten Ort.
+- Umschalter „Route | Frei“ und „Luftlinie | Straße“. Ganze Strecke grau, Stück zum nächsten Laden pink.
 - Kategorien lassen sich an- und ausschalten, dann wird die Route neu berechnet.
 - Erledigte Orte werden grau und können ausgeblendet werden.
 

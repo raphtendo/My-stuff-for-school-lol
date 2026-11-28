@@ -96,6 +96,7 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
     <h1>__TITLE__</h1>
     <div class="prog"><div class="track"><i id="fill"></i></div><span class="cnt"><span id="done">0</span> / <span id="total">0</span></span></div>
     <div class="seg" role="group" aria-label="Modus"><button type="button" id="mRoute" aria-pressed="true">Route</button><button type="button" id="mFree" aria-pressed="false">Frei</button></div>
+    <div class="seg" role="group" aria-label="Weg" id="wegSeg" hidden><button type="button" id="wAir" aria-pressed="true">Luftlinie</button><button type="button" id="wRoad" aria-pressed="false">Straße</button></div>
     <button class="btn" id="listBtn" type="button">Liste &amp; Filter</button>
   </div>
   <div class="next" id="freeHint" hidden><span class="freehint">Freier Modus: Tipp irgendeinen Laden auf der Karte an, schau was es dort gibt, und hak ihn mit „Erledigt ✓“ ab.</span></div>
@@ -123,7 +124,7 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
     </div>
     <div class="list" id="list"></div>
     <div class="foot">
-      <span>Die Route ist Luftlinie: vom südlichsten Ort immer zum nächsten, bis ganz in den Norden. Brücken und Wasser beachtest du selbst.</span>
+      <span>Die Route geht vom südlichsten Ort immer zum nächsten bis ganz in den Norden. „Luftlinie“ ist der direkte Weg, „Straße“ der schnellste Weg über Straßen und Autobahnen (Fahrtrichtung und Straßenseite egal). Grau ist die ganze Strecke, pink das Stück bis zum nächsten Laden.</span>
       <span>Orte: <a href="https://www.gtabase.com/de/gta-6/karte/" target="_blank" rel="noopener">GTABase-Karte</a>, Stand __DATE__ · Kartenbild: gtadb.org &amp; Mitwirkende, CC BY 4.0</span>
       <span class="save" id="save">Auf diesem Gerät gespeichert</span>
     </div>
@@ -143,12 +144,14 @@ let visited=store.get("__KEY__-visited",{});
 let enabled=store.get("__KEY__-cats",null)||Object.fromEntries(Object.keys(CATS).map(k=>[k,!DEFAULT_OFF.includes(k)]));
 let hideDone=false, route=[], dbRef=null;
 let mode=store.get("__KEY__-mode","route");
+let weg=store.get("__KEY__-weg","air"), ROAD=null, RIDX={};
 
 /* ---------- route: south -> north, nearest neighbour + 2-opt with fixed ends ---------- */
 function buildRoute(){
   const pts=SHOPS.filter(s=>enabled[s.c]);
   if(pts.length<3){route=pts.slice().sort((a,b)=>a.y-b.y);return}
-  const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const air=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const d=(weg==="road"&&ROAD)?(a,b)=>{const v=ROAD.dist[RIDX[a.id]]&&ROAD.dist[RIDX[a.id]][RIDX[b.id]];return v==null?air(a,b)*2.5:v}:air;
   const start=pts.reduce((m,p)=>p.y<m.y?p:m), end=pts.reduce((m,p)=>p.y>m.y?p:m);
   let rest=pts.filter(p=>p!==start&&p!==end), r=[start], cur=start;
   while(rest.length){let bi=0,bd=Infinity;rest.forEach((p,i)=>{const v=d(cur,p)+0.15*Math.max(0,cur.y-p.y);if(v<bd){bd=v;bi=i}});cur=rest.splice(bi,1)[0];r.push(cur)}
@@ -178,6 +181,11 @@ const layer=L.layerGroup().addTo(map);
 let line=null, markers={};
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function leg(a,b){
+  if(weg==="road"&&ROAD){const i=RIDX[a.id],j=RIDX[b.id];const w=ROAD.wege[Math.min(i,j)+"-"+Math.max(i,j)];
+    if(w){const p=w.map(q=>ll(q[0],q[1]));if(i>j)p.reverse();p.unshift(ll(a.x,a.y));p.push(ll(b.x,b.y));return p}}
+  return [ll(a.x,a.y),ll(b.x,b.y)];
+}
 function nextStop(){return route.find(s=>!visited[s.id])}
 
 function popupHtml(s,i){
@@ -190,8 +198,12 @@ function popupHtml(s,i){
 function drawMap(){
   layer.clearLayers();markers={};
   const nxt=nextStop();
-  const pts=route.map(s=>ll(s.x,s.y));
-  if(mode==="route")line=L.polyline(pts,{color:"#ff5fa2",weight:3,opacity:.85,dashArray:"6 8"}).addTo(layer);
+  if(mode==="route"&&route.length>1){
+    const legs=[];for(let i=1;i<route.length;i++)legs.push(leg(route[i-1],route[i]));
+    L.polyline(legs,{color:"#c9cbd6",weight:3,opacity:.4,interactive:false}).addTo(layer);
+    const ni=nxt?route.indexOf(nxt):-1;
+    if(ni>0)L.polyline(leg(route[ni-1],nxt),{color:"#ff5fa2",weight:6,opacity:.95,interactive:false}).addTo(layer);
+  }
   route.forEach((s,i)=>{
     const done=!!visited[s.id];
     if(hideDone&&done)return;
@@ -241,7 +253,7 @@ function renderBar(){
   $("done").textContent=d;$("total").textContent=n;$("fill").style.width=(n?d/n*100:0)+"%";
   $("mRoute").setAttribute("aria-pressed",mode==="route");$("mFree").setAttribute("aria-pressed",mode==="free");
   $("dTitle").textContent=mode==="route"?"Deine Route (Süd → Nord)":"Alle Läden (A–Z)";
-  $("next").hidden=mode!=="route";$("freeHint").hidden=mode==="route";
+  $("next").hidden=mode!=="route";$("wegSeg").hidden=mode!=="route"||!ROAD;$("wAir").setAttribute("aria-pressed",weg!=="road");$("wRoad").setAttribute("aria-pressed",weg==="road");$("freeHint").hidden=mode==="route";
   const nxt=nextStop();
   if(nxt){const i=route.indexOf(nxt);$("nBadge").textContent=i+1;$("nBadge").style.background=CATS[nxt.c].col;
     $("nLab").textContent="Nächster Stopp · "+CATS[nxt.c].n;$("nName").textContent=nxt.n;$("nShow").disabled=false;$("nDone").disabled=false}
@@ -253,6 +265,9 @@ function render(){renderChips();renderList();renderBar();drawMap()}
 function fly(s){map.flyTo(ll(s.x,s.y),Math.max(map.getZoom(),5),{duration:.8});setTimeout(()=>markers[s.id]&&markers[s.id].openPopup(),850)}
 function toggle(id){if(visited[id])delete visited[id];else visited[id]=true;store.set("__KEY__-visited",visited);queueSave();render()}
 
+$("wAir").onclick=()=>{weg="air";store.set("__KEY__-weg",weg);buildRoute();render()};
+$("wRoad").onclick=()=>{weg="road";store.set("__KEY__-weg",weg);buildRoute();render()};
+fetch("strassen.json").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;ROAD=j;j.ids.forEach((id,i)=>{RIDX[id]=i});buildRoute();render()}).catch(()=>{});
 $("mRoute").onclick=()=>{mode="route";store.set("__KEY__-mode",mode);render()};
 $("mFree").onclick=()=>{mode="free";store.set("__KEY__-mode",mode);map.closePopup();render()};
 $("nShow").onclick=()=>{const n=nextStop();if(n)fly(n)};
