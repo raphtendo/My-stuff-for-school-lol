@@ -47,5 +47,78 @@
     "beschreibung": "Leonida Shopping-Tour: interaktive GTA 6 Karte mit allen 84 Klamotten- und Schuhläden plus 13 Outfit-Pickups. Route von Süd nach Nord oder frei abhaken, kostenlos.",
     "url": "https://leonida-shopping-tour.netlify.app/"
   },
-  "extra_ordner": "extra/klamotten"
+  "extra_ordner": "extra/klamotten",
+  "preise": {
+    "_hinweis": "Stand 28.11.2026. exact=true: Summe aller Teile inkl. Farbvarianten aus vollständiger Liste (gta6gps.com). Sonst Schätzung = Stückzahl x Mitte der Preisspanne (Spannen aus gta6gps.com, meowdb.com und pakgamershub.com über Suchergebnisse).",
+    "Drip Drops": {
+      "sum": 2250,
+      "pieces": 19,
+      "exact": true
+    },
+    "Dr Froogal": {
+      "sum": 10208,
+      "pieces": 136,
+      "exact": true
+    },
+    "Stock 305": {
+      "sum": 23094,
+      "pieces": 58,
+      "exact": true
+    },
+    "Ferruccio Tucci": {
+      "sum": 20850,
+      "pieces": 12,
+      "exact": false
+    },
+    "Nola": {
+      "sum": 45350,
+      "pieces": 21,
+      "exact": false
+    },
+    "Mid": {
+      "sum": 645,
+      "pieces": 10,
+      "exact": false
+    },
+    "Endzone": {
+      "sum": 2270,
+      "pieces": 10,
+      "exact": false
+    },
+    "Callus": {
+      "sum": 6435,
+      "pieces": 9,
+      "exact": false
+    },
+    "Podium Sports": {
+      "sum": 458,
+      "pieces": 3,
+      "exact": false
+    },
+    "Hamlet Thrift": {
+      "sum": 464,
+      "pieces": 8,
+      "exact": false
+    },
+    "Bargain World": {
+      "sum": 760,
+      "pieces": 40,
+      "exact": false
+    },
+    "Nifty Threads Island Wear": {
+      "sum": 1418,
+      "pieces": 45,
+      "exact": false
+    },
+    "Slinger": {
+      "sum": 4168,
+      "pieces": 21,
+      "exact": false
+    },
+    "This / That": {
+      "sum": 498,
+      "pieces": 3,
+      "exact": false
+    }
+  }
 }

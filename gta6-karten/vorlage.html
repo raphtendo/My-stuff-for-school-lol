@@ -128,6 +128,24 @@ html{overflow:hidden}
 .pop a{color:var(--teal);font-size:12px;display:inline-block;margin-bottom:8px}
 .freehint{flex:1;color:var(--muted);font-size:13px}
 .row1 .spacer{flex:1}
+.money{background:rgba(255,255,255,.94);color:#14172a;border-radius:10px;padding:6px 10px 5px;box-shadow:0 2px 8px rgba(0,0,0,.4);line-height:1;min-width:92px;
+  margin-top:max(10px,env(safe-area-inset-top,0px))!important;margin-left:max(10px,env(safe-area-inset-left,0px))!important}
+.money b{display:block;font:400 24px/1 var(--display);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.money small{display:block;font:500 10px var(--body);color:#5b6078;margin-top:2px;letter-spacing:.02em}
+.money.bump b{animation:bump .5s ease}
+@keyframes bump{30%{transform:scale(1.18);color:#14a04a}}
+.pop .paid{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;color:var(--muted)}
+.pop .paid input{width:90px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:500 13px var(--body)}
+.pop .est{font-size:12px;color:var(--fg);margin:0 0 6px}
+.party{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;background:rgba(15,18,32,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.party canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.party .box{position:relative;background:var(--panel);border:2px solid var(--pink);border-radius:20px;padding:26px 22px;max-width:420px;text-align:center;
+  display:flex;flex-direction:column;gap:12px;align-items:center;animation:popin .6s cubic-bezier(.3,1.6,.5,1) both}
+.party h2{margin:0;font:400 clamp(34px,8vw,48px)/1 var(--display);letter-spacing:.04em;background:linear-gradient(90deg,var(--pink),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.party p{margin:0;color:var(--fg);font-size:15px;line-height:1.45}
+.party .sum{font:400 44px/1 var(--display);color:#fff;letter-spacing:.04em}
+.party small{color:var(--muted);font-size:12px}
 @media (max-width:560px){h1{font-size:22px}.next .acts .btn{padding:7px 9px}.card{padding:14px 8px}.card b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.drawer,.track i{transition:none}.bike svg,.card,.ask,.card.pick,.card.away,.intro.boop .bike svg{animation:none}.intro,.bike{transition:opacity .2s}.intro.boop .bike{transform:none}}
 </style>
@@ -193,6 +211,7 @@ const SHOPS=__SHOPS__;
 const AVAIL=__AVAIL__;
 const CATS=__CATS__;
 const DEFAULT_OFF=__DEFAULT_OFF__;
+const PRICES=__PREISE__;
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -210,6 +229,7 @@ const TX={
   yourroute:"Your route",allshops:"All shops (A–Z)",dirS:"South → North",dirE:"East → West",dirW:"West → East",
   reset:"Reset",resetsure:"Sure?",resettitle:"Reset the whole route",
   start:"Start your Leonida Shopping Tour!",how:"How do you want to shop?",routeSub:"Follow a route, stop by stop",freeSub:"Explore the map and tick off any shop",
+  spent:"spent",nodata:"shops without price data",est:"Estimated for all {n} pieces:",exact:"All {n} pieces:",noprice:"No price data for this store yet.",samebrand:"Same store chain as one you already did, counted once.",paid:"You paid:",congrats:"Congratulations!",allclothes:"You now own every piece of clothing in GTA 6.",youspent:"You spent about",partynote:"Estimate from public price lists, plus what you typed in yourself.",nice:"Nice!",
   where:"Where do you start?",bottomSub:"Key Lento, the south",rightSub:"Ocean Beach, the east",leftSub:"Capri, the west",checkdone:"done"},
  de:{route:"Route",free:"Frei",air:"Luftlinie",road:"Straße",list:"Liste & Filter",settings:"Einstellungen",language:"Sprache",sound:"Sound",on:"An",off:"Aus",
   startpoint:"Startpunkt",bottom:"Unten",right:"Rechts",left:"Links",replay:"Startbildschirm zeigen",
@@ -223,6 +243,7 @@ const TX={
   yourroute:"Deine Route",allshops:"Alle Läden (A–Z)",dirS:"Süd → Nord",dirE:"Ost → West",dirW:"West → Ost",
   reset:"Reset",resetsure:"Sicher?",resettitle:"Ganze Route zurücksetzen",
   start:"Start your Leonida Shopping Tour!",how:"Wie willst du shoppen?",routeSub:"Einer Route folgen, Stopp für Stopp",freeSub:"Karte erkunden und beliebige Läden abhaken",
+  spent:"ausgegeben",nodata:"Läden ohne Preisdaten",est:"Geschätzt für alle {n} Teile:",exact:"Alle {n} Teile:",noprice:"Für diesen Laden gibt es noch keine Preise.",samebrand:"Gleiche Ladenkette wie ein schon erledigter Laden, wird nur einmal gezählt.",paid:"Du hast bezahlt:",congrats:"Herzlichen Glückwunsch!",allclothes:"Du hast jetzt alle Klamotten in GTA 6.",youspent:"Du hast ungefähr ausgegeben:",partynote:"Schätzung aus öffentlichen Preislisten plus deine eigenen Eingaben.",nice:"Geil!",
   where:"Wo startest du?",bottomSub:"Key Lento, im Süden",rightSub:"Ocean Beach, im Osten",leftSub:"Capri, im Westen",checkdone:"erledigt"}
 };
 let lang=store.get("__KEY__-lang","en");
@@ -265,6 +286,26 @@ let hideDone=false, route=[], dbRef=null;
 let mode=store.get("__KEY__-mode","route");
 let weg=store.get("__KEY__-weg","air"), ROAD=null, RIDX={};
 let startAt=store.get("__KEY__-start","S");
+let paid=store.get("__KEY__-paid",{});
+const brand=s=>s.n.split(" - ")[0].trim();
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+function shopCost(s){
+  if(paid[s.id]!=null&&paid[s.id]!=="")return {v:+paid[s.id],own:true};
+  if(DEFAULT_OFF.includes(s.c))return {v:0};
+  const b=brand(s),p=PRICES[b];if(!p)return {v:0,none:true};
+  const first=route.concat(SHOPS).find(x=>brand(x)===b&&visited[x.id]);
+  if(first&&first.id!==s.id)return {v:0,dup:true};
+  return {v:p.sum,p};
+}
+function totalSpent(){let sum=0,none=0;SHOPS.forEach(s=>{if(!visited[s.id])return;const c=shopCost(s);sum+=c.v;if(c.none)none++});return {sum,none}}
+let lastSum=null;
+function renderMoney(){
+  const el=$("money");if(!el)return;const t=totalSpent();
+  el.querySelector("b").textContent=(t.sum?"≈ ":"")+fmt(t.sum);
+  el.querySelector("small").textContent=tr("spent")+(t.none?" · "+t.none+" "+tr("nodata"):"");
+  if(lastSum!=null&&t.sum>lastSum){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+  lastSum=t.sum;
+}
 const DIRS={S:{dx:0,dy:1,key:"dirS"},E:{dx:-1,dy:0,key:"dirE"},W:{dx:1,dy:0,key:"dirW"}};
 
 /* ---------- Route: Startpunkt -> andere Seite, nächster Nachbar + 2-opt mit festen Enden ---------- */
@@ -313,6 +354,8 @@ const ResetCtl=L.Control.extend({options:{position:"topright"},onAdd(){
   };
   return b}});
 new ResetCtl().addTo(map);
+const MoneyCtl=L.Control.extend({options:{position:"topleft"},onAdd(){const d=L.DomUtil.create("div","money");d.id="money";d.innerHTML="<b>$0</b><small></small>";L.DomEvent.disableClickPropagation(d);return d}});
+new MoneyCtl().addTo(map);map.zoomControl.setPosition("bottomright");
 let markers={};
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -323,10 +366,19 @@ function leg(a,b){
 }
 function nextStop(){return route.find(s=>!visited[s.id])}
 
+function priceHtml(s){
+  if(DEFAULT_OFF.includes(s.c))return "";
+  const p=PRICES[brand(s)];let h="";
+  h+=p?'<div class="est">'+esc((p.exact?tr("exact"):tr("est")).replace("{n}",p.pieces))+' <b>'+(p.exact?"":"≈ ")+fmt(p.sum)+'</b></div>':'<div class="est">'+esc(tr("noprice"))+'</div>';
+  if(visited[s.id]){const c=shopCost(s);if(c.dup)h+='<div class="est" style="color:var(--muted)">'+esc(tr("samebrand"))+'</div>';
+    h+='<label class="paid">'+esc(tr("paid"))+' $<input type="number" min="0" step="1" inputmode="numeric" data-paid="'+esc(s.id)+'" value="'+(paid[s.id]!=null?esc(paid[s.id]):"")+'" placeholder="'+(c.v||0)+'"></label>'}
+  return h;
+}
 function popupHtml(s,i){
   const done=!!visited[s.id];
   return '<div class="pop"><b>'+(mode==="route"?(i+1)+'. ':'')+esc(s.n)+'</b><div class="meta">'+esc(catName(s.c))+'</div>'+
     (s.d?'<p><b style="font-size:12px;color:var(--fg)">'+esc(tr("whats"))+'</b> '+esc(s.d)+'</p>':'<p>'+esc(tr("nodesc"))+'</p>')+
+    priceHtml(s)+
     '<a href="https://gtafits.com/map" target="_blank" rel="noopener">'+esc(tr("fits"))+'</a>'+
     '<button class="btn '+(done?'':'go')+'" type="button" data-toggle="'+esc(s.id)+'">'+esc(done?tr("undo"):tr("done"))+'</button></div>';
 }
@@ -347,12 +399,14 @@ function drawMap(){
     const cls="pin"+(done?" done":"")+(mode==="route"&&nxt&&nxt.id===s.id?" cur":"")+(DEFAULT_OFF.includes(s.c)?" pick":"");
     const icon=L.divIcon({className:"",html:'<div class="'+cls+'" style="background:'+CATS[s.c].col+'">'+(done?"✓":(mode==="route"?(i+1):"•"))+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
     const m=L.marker(ll(s.x,s.y),{icon,title:(mode==="route"?(i+1)+". ":"")+s.n,zIndexOffset:nxt&&nxt.id===s.id?1000:(done?-500:0)}).addTo(layer);
-    m.bindPopup(()=>popupHtml(s,i));
+    m.bindPopup(()=>popupHtml(s,i),{autoPanPaddingTopLeft:L.point(12,90),autoPanPaddingBottomRight:L.point(12,40)});
     markers[s.id]=m;
   });
 }
 map.on("popupopen",e=>{
   sfx.click();
+  const inp=e.popup.getElement().querySelector("[data-paid]");
+  if(inp)inp.onchange=()=>{const id=inp.getAttribute("data-paid");if(inp.value==="")delete paid[id];else paid[id]=Math.max(0,Math.round(+inp.value));store.set("__KEY__-paid",paid);sfx.pop();renderMoney()};
   const b=e.popup.getElement().querySelector("[data-toggle]");
   if(b)b.onclick=()=>{toggle(b.getAttribute("data-toggle"));map.closePopup()};
 });
@@ -402,9 +456,31 @@ function renderBar(){
   $("openOnly").textContent=hideDone?tr("showdone"):tr("hidedone");
   if(resetBtnEl){resetBtnEl.textContent=tr("reset");resetBtnEl.title=tr("resettitle")}
 }
-function render(){applyTexts();renderChips();renderList();renderBar();drawMap()}
+function render(){applyTexts();renderChips();renderList();renderBar();drawMap();renderMoney()}
 function fly(s){map.flyTo(ll(s.x,s.y),Math.max(map.getZoom(),5),{duration:.8});setTimeout(()=>markers[s.id]&&markers[s.id].openPopup(),850)}
-function toggle(id){if(visited[id]){delete visited[id];sfx.undo()}else{visited[id]=true;sfx.done()}store.set("__KEY__-visited",visited);queueSave();render()}
+function toggle(id){const was=route.length&&route.every(s=>visited[s.id]);
+  if(visited[id]){delete visited[id];sfx.undo()}else{visited[id]=true;sfx.done()}store.set("__KEY__-visited",visited);queueSave();render();
+  if(!was&&route.length&&route.every(s=>visited[s.id]))setTimeout(party,500)}
+function party(){
+  const t=totalSpent(),w=document.createElement("div");w.className="party";
+  const cv=document.createElement("canvas");const box=document.createElement("div");box.className="box";
+  const h=document.createElement("h2");h.textContent=tr("congrats");
+  const p1=document.createElement("p");p1.textContent=tr("allclothes");
+  const p2=document.createElement("p");p2.textContent=tr("youspent");
+  const sm=document.createElement("div");sm.className="sum";sm.textContent=fmt(t.sum);
+  const note=document.createElement("small");note.textContent=tr("partynote")+(t.none?" ("+t.none+" "+tr("nodata")+")":"");
+  const ok=document.createElement("button");ok.type="button";ok.className="btn primary";ok.textContent=tr("nice");
+  box.append(h,p1,p2,sm,note,ok);w.append(cv,box);document.body.appendChild(w);
+  [523,659,784,1047].forEach((f,i)=>tone(f,f,.25,"triangle",.16,i*.12));tone(1047,1568,.5,"sine",.12,.5);
+  const ctx=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.scale(dpr,dpr);
+  const cols=["#ff5fa2","#ffb347","#27d3c3","#b9a4ff","#c8e06a","#ffffff"];
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bits=Array.from({length:reduce?0:160},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let f=0;(function step(){if(!w.isConnected)return;ctx.clearRect(0,0,innerWidth,innerHeight);
+    bits.forEach(b=>{b.vy+=.35;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.a+=b.s;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.fillStyle=b.c;ctx.fillRect(-b.r/2,-b.r/4,b.r,b.r/2);ctx.restore()});
+    if(++f<260)requestAnimationFrame(step)})();
+  ok.onclick=()=>{sfx.click();w.remove()};
+}
 function setStart(v){startAt=v;store.set("__KEY__-start",v);buildRoute();render()}
 function setMode(v){mode=v;store.set("__KEY__-mode",v);map.closePopup();render()}
 
