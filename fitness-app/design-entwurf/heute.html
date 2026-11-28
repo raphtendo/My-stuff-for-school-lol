@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design-Entwurf: Heute</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+:root{
+  --cream:#fff7ee; --brown:#6b4226; --brown-d:#4a2c18; --brown-l:#a8714a;
+  --orange:#ff8a2a; --orange-d:#d96510; --pink:#ff4f9a; --pink-d:#cc2f74;
+  --yellow:#ffc531; --yellow-d:#d69a00; --lila:#a46bff; --lila-d:#7a43d6;
+  --grey:#e6ddd3; --grey-d:#c9bcae; --ink:#3a2414;
+  --font:"Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font-family:var(--font);color:var(--ink);display:flex;justify-content:center}
+.phone{width:390px;min-height:844px;position:relative;overflow:hidden;background:linear-gradient(180deg,#ffe9cf 0%,var(--cream) 38%)}
+/* glossy: flache Fläche + dunkler Unterrand + heller Glanzpunkt */
+.gloss{position:relative}
+.gloss::after{content:"";position:absolute;left:14%;top:12%;width:min(26%,34px);height:min(16%,14px);border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-18deg);pointer-events:none}
+/* Kopfzeile */
+.top{display:flex;align-items:center;justify-content:space-between;padding:54px 20px 10px}
+.stat{display:flex;align-items:center;gap:6px;font-weight:900;font-size:18px}
+.flame{width:24px;height:28px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--brown-l);box-shadow:inset 0 -4px 0 var(--brown)}
+/* Wetter */
+.sky{margin:6px 16px 0;height:150px;border-radius:24px;background:linear-gradient(180deg,#7fd3ff,#c8eeff);box-shadow:inset 0 -5px 0 rgba(0,0,0,.08);position:relative;overflow:hidden}
+.sun{position:absolute;right:26px;top:20px;width:64px;height:64px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 10px rgba(255,197,49,.25),inset 0 -5px 0 var(--yellow-d);animation:pulse 3s ease-in-out infinite}
+.cloud{position:absolute;height:26px;border-radius:20px;background:#fff;box-shadow:inset 0 -4px 0 #e3f1f8;animation:drift 14s linear infinite}
+.cloud.c1{width:80px;left:-90px;top:36px}.cloud.c2{width:56px;left:-60px;top:86px;animation-duration:20s;animation-delay:-8s}
+.squirrel{position:absolute;left:22px;bottom:-6px;width:110px}
+.bubble{position:absolute;left:132px;bottom:22px;background:#fff;border:2px solid var(--grey);border-radius:14px;padding:8px 12px;font-weight:800;font-size:14px;max-width:150px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes drift{to{transform:translateX(520px)}}
+/* Banner */
+.banner{margin:14px 16px 0;padding:14px 18px;border-radius:18px;background:var(--orange);color:#fff;box-shadow:inset 0 -6px 0 var(--orange-d);display:flex;justify-content:space-between;align-items:center}
+.banner small{display:block;font-weight:800;opacity:.85;letter-spacing:.06em;font-size:12px}
+.banner b{font-size:20px}
+/* Pfad nach oben */
+.path{position:relative;height:330px;margin-top:6px}
+.node{position:absolute;width:78px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:26px;cursor:pointer;transition:transform .12s}
+.node:active{transform:translateY(5px)}
+.node.pink{background:var(--pink);box-shadow:inset 0 -7px 0 var(--pink-d),0 6px 0 rgba(0,0,0,.06)}
+.node.done{background:var(--yellow);box-shadow:inset 0 -7px 0 var(--yellow-d)}
+.node.lock{background:var(--grey);box-shadow:inset 0 -7px 0 var(--grey-d);color:#a8998a}
+.ring{position:absolute;width:104px;height:104px;border-radius:50%;border:7px dashed rgba(255,79,154,.35);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{position:absolute;background:#fff;border:2px solid var(--grey);border-radius:12px;padding:5px 10px;font-weight:900;font-size:13px;color:var(--pink);box-shadow:inset 0 -3px 0 var(--grey)}
+/* Aufgaben */
+.tasks{display:flex;gap:10px;padding:0 16px;margin-top:-4px}
+.task{flex:1;border-radius:18px;padding:12px 10px;color:#fff;font-weight:900;font-size:14px;text-align:center}
+.task i{display:block;font-style:normal;font-size:24px;margin-bottom:2px}
+.t-gym{background:var(--yellow);box-shadow:inset 0 -6px 0 var(--yellow-d);color:var(--brown-d)}
+.t-look{background:var(--lila);box-shadow:inset 0 -6px 0 var(--lila-d)}
+.t-sleep{background:#4aa8ff;box-shadow:inset 0 -6px 0 #2b7fd0}
+/* Tabbar */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:2px solid var(--grey);display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px}
+.tab{width:52px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.tab.on{background:#ffe3cc;box-shadow:inset 0 0 0 2px var(--orange)}
+</style></head>
+<body><div class="phone">
+  <div class="top">
+    <div class="avatar gloss"></div>
+    <div class="stat"><svg class="flame" viewBox="0 0 24 28"><path d="M12 1c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 0-4 1-8 2-11z" fill="#ff8a2a"/><path d="M12 13c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="#ffc531"/></svg>12</div>
+    <div class="stat" style="color:var(--pink)">💪 3/4</div>
+    <div class="stat" style="color:#2b7fd0">😴 7h</div>
+  </div>
+
+  <div class="sky">
+    <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+    <svg class="squirrel" viewBox="0 0 120 110" aria-label="Eichhörnchen">
+      <path d="M78 96c30-6 40-40 22-62-10-12-30-10-30 8 0 14 18 12 16 26-1 10-10 18-22 20z" fill="#a8714a"/>
+      <path d="M84 40c4 10 12 12 14 24" stroke="#c99068" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="52" cy="78" rx="28" ry="26" fill="#8a5636"/>
+      <ellipse cx="52" cy="84" rx="16" ry="16" fill="#f3d1a8"/>
+      <circle cx="50" cy="44" r="24" fill="#8a5636"/>
+      <path d="M32 26l4-16 10 12zM60 22l10-12 2 16z" fill="#6b4226"/>
+      <ellipse cx="42" cy="44" rx="5" ry="6" fill="#3a2414"/><ellipse cx="60" cy="44" rx="5" ry="6" fill="#3a2414"/>
+      <circle cx="43.5" cy="42" r="1.8" fill="#fff"/><circle cx="61.5" cy="42" r="1.8" fill="#fff"/>
+      <ellipse cx="51" cy="54" rx="4" ry="3" fill="#ff4f9a"/>
+      <path d="M44 60q7 6 14 0" stroke="#3a2414" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M26 80q-12-6-6-18" stroke="#8a5636" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="44" cy="35" rx="8" ry="4" fill="rgba(255,255,255,.35)" transform="rotate(-20 44 35)"/>
+    </svg>
+    <div class="bubble">Sonne pur! 12 Tage am Stück 💪</div>
+  </div>
+
+  <div class="banner gloss"><div><small>WOCHE 3 · MUSKELN AUFBAUEN</small><b>Push-Tag</b></div><span style="font-size:26px">📋</span></div>
+
+  <div class="path">
+    <div class="node lock" style="left:96px;top:6px">🔒</div>
+    <div class="ring" style="left:213px;top:66px"></div>
+    <div class="label" style="left:120px;top:100px">HEUTE</div>
+    <div class="node pink gloss" style="left:226px;top:82px">★</div>
+    <div class="node done gloss" style="left:140px;top:170px">✓</div>
+    <div class="node done gloss" style="left:56px;top:244px">✓</div>
+  </div>
+
+  <div class="tasks">
+    <div class="task t-gym gloss"><i>🏋️</i>Gym</div>
+    <div class="task t-look gloss"><i>✨</i>Aussehen</div>
+    <div class="task t-sleep gloss"><i>🌙</i>Schlaf</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on">🏠</div><div class="tab">🌙</div><div class="tab">🍽️</div><div class="tab">🐿️</div>
+  </div>
+</div></body></html>
