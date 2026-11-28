@@ -1,0 +1,57 @@
+# Fitness-App: Konzept (Arbeitstitel offen)
+
+Slogan-Idee: **„The only health app you need“**
+
+## Grundidee
+- Wie Duolingo, nur für Fitness und sich wohlfühlen: spielerisch, jeden Tag kleine Aufgaben, Streaks, ein Maskottchen.
+- Stil: rund, abgerundet, bunt, mit Glanz und Spiegelungen. Inspiriert von Duolingo, **aber nicht kopiert** (keine Eule, nicht deren Grün, nicht deren Schrift).
+- Ton: **positiv und chillig**, nie streng. Keine Kalorien-Pflicht, Pizza ist okay. Tipps statt Vorschriften (genug Schlaf, genug Protein, bewegen).
+
+## Maskottchen
+- Idee: **Eichhörnchen**, braunes Design (noch nicht endgültig).
+- Wird mit der Zeit **besser aussehend und muskulöser**, je mehr man dranbleibt.
+
+## Start: Fragebogen
+- Ziele (mehrere möglich): Muskeln aufbauen, Fett verlieren, mehr bewegen, besser aussehen, besser schlafen …
+- **Wie viel Zeit pro Woche?** Daraus ergibt sich die Zahl der Workouts (z. B. 2× oder 4× Gym pro Woche).
+- Daraus baut die App ein **System** (kein persönlicher Coach-Plan), ähnlich wie ein Duolingo-Kurs.
+
+## Jeden Tag
+- Tagesaufgaben, jede **Kategorie mit eigener Farbe**, z. B. Gym = gelb, Aussehen = lila, Schlaf, Essen, Schritte …
+- Antippen → abhaken → **Erfolgs-Animation** („Geschafft!“).
+- Kurze **Guides** pro Ziel, z. B. „das machst du für dein Gesicht“, „das machst du für deinen Schlaf“.
+
+## Wetter-Startbildschirm
+- Beim Öffnen eine **Wetter-Animation**: gutes Wetter, wenn man regelmäßig da ist und die Aufgaben macht. Wird langsam besser.
+- Wird nie richtig „böse“ (positiv bleiben). Schlaf, Essen und Aufgaben fließen ein.
+
+## Tabs unten
+- **Heute** (Aufgaben, Wetter, Maskottchen)
+- **Schlaf**: Einschlafen und Aufwachen eintragen. Kalender aus kleinen Kästchen, erst Woche, dann Monat, dann Jahr. Farbe grün / gelb / orange / rot je nach Schlafdauer.
+- **Essen**: eintragen, was man isst, locker, kein Kalorienzwang (Protein-Hinweis okay).
+- (weitere später)
+
+## Daten
+- Alles **nur auf dem Handy** speichern (DSGVO, Gesundheitsdaten).
+
+## Geld (später)
+- Erst Nutzer sammeln: Ziel **1.000–10.000**.
+- Dann **Abo** mit Stufen (z. B. Basis, Mittel mit mehr Funktionen und ohne Werbung, Premium). Die meisten sollen das mittlere nehmen.
+- **Werbung erst ganz zum Schluss** und möglichst wenig.
+- Abos über RevenueCat (kostenlos bis zu einem bestimmten Umsatz).
+
+## Technik
+- **Expo / React Native**: eine Codebasis für iPhone und Android.
+- Testen über **Expo Go** am eigenen Handy, App-Store-Build über Expo in der Cloud.
+- Apple Developer Account (99 $/Jahr) und Google Play (25 € einmalig) über die Eltern, erst wenn der Prototyp überzeugt.
+
+## Marketing
+- Social Media wie Duolingo, Videos mit dem Maskottchen.
+- Besitzer ist selbst in der Gym-Szene aktiv und benutzt die App selbst.
+
+## Nächster Schritt
+Klickbarer Prototyp als Expo-App:
+1. Fragebogen (Ziele, Zeit pro Woche)
+2. Heute-Bildschirm mit Wetter, Maskottchen-Platzhalter und farbigen Aufgaben zum Abhaken + Animation + Streak
+3. Schlaf-Tab mit Farbkästchen-Kalender
+4. Einfaches Essen-Tab
