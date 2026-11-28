@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teddy-Entwurf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap">
+<style>
+body{margin:0;background:#fff7ee;font-family:"Nunito",system-ui,sans-serif;color:#3a2414}
+h1{margin:22px 0 4px;text-align:center;font-size:26px}
+p.sub{margin:0 0 10px;text-align:center;color:#8a6a52;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 18px 24px}
+.card{background:#fff;border-radius:22px;box-shadow:inset 0 -6px 0 #ead9c6;padding:10px 6px 14px;text-align:center}
+.card b{display:block;font-size:17px}.card small{color:#8a6a52;font-size:12px}
+svg{width:100%;height:auto;display:block}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-4px) scaleY(1.015)}}
+.blink{animation:blink 4s infinite;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+</style></head><body>
+<h1>Dein Teddy</h1><p class="sub">verändert sich mit deinem Körper, bleibt aber immer süß</p>
+<div class="grid" id="grid"></div>
+<script>
+// Körper-Parameter: h = Größe (0 klein,1 mittel,2 groß), w = Gewicht (0..2), f = Körperfett (0..2), m = Muskeln (0..2)
+function teddy({h,w,f,m}){
+  const H=[0.9,1,1.1][h], bodyW=[34,40,47][w]+f*3, belly=[16,20,26][f], arm=[8,9.5,11][m]+w*.8, sh=m*4, bellyY=f*3;
+  const C={fur:"#8a5636",furD:"#6b4226",belly:"#f3d1a8",ink:"#3a2414",pink:"#ff7aa8"};
+  const cx=80, base=196, bodyH=58*H, bodyTop=base-bodyH-18;
+  return `<svg viewBox="0 0 160 210"><ellipse cx="80" cy="200" rx="${bodyW+8}" ry="7" fill="#000" opacity=".08"/>
+  <g class="bob">
+   <ellipse cx="${cx-bodyW*.5}" cy="${base-6}" rx="13" ry="9" fill="${C.furD}"/><ellipse cx="${cx+bodyW*.5}" cy="${base-6}" rx="13" ry="9" fill="${C.furD}"/>
+   <path d="M${cx-bodyW} ${base-14} C ${cx-bodyW-2} ${bodyTop+10}, ${cx-bodyW*.6-sh} ${bodyTop}, ${cx} ${bodyTop} C ${cx+bodyW*.6+sh} ${bodyTop}, ${cx+bodyW+2} ${bodyTop+10}, ${cx+bodyW} ${base-14} Q ${cx} ${base+2} ${cx-bodyW} ${base-14}Z" fill="${C.fur}"/>
+   <ellipse cx="${cx}" cy="${base-28+bellyY}" rx="${belly}" ry="${belly*0.95+bodyH*.12}" fill="${C.belly}"/>
+   ${m>0?`<path d="M${cx-10} ${bodyTop+16} q10 6 20 0" stroke="${C.furD}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>`:""}
+   ${m>1?`<path d="M${cx-8} ${bodyTop+30} h16 M${cx-8} ${bodyTop+38} h16" stroke="#e2b98d" stroke-width="2" stroke-linecap="round"/>`:""}
+   <path d="M${cx-bodyW+4} ${bodyTop+16} q-${14+sh} 16 -${6} ${30*H}" stroke="${C.fur}" stroke-width="${arm*2}" fill="none" stroke-linecap="round"/>
+   <path d="M${cx+bodyW-4} ${bodyTop+16} q${14+sh} 16 ${6} ${30*H}" stroke="${C.fur}" stroke-width="${arm*2}" fill="none" stroke-linecap="round"/>
+   ${m>1?`<ellipse cx="${cx-bodyW-6}" cy="${bodyTop+24}" rx="${arm*.7}" ry="${arm*.5}" fill="#a8714a"/><ellipse cx="${cx+bodyW+6}" cy="${bodyTop+24}" rx="${arm*.7}" ry="${arm*.5}" fill="#a8714a"/>`:""}
+   <g transform="translate(0 ${bodyTop-50})">
+    <circle cx="${cx-26}" cy="18" r="13" fill="${C.fur}"/><circle cx="${cx+26}" cy="18" r="13" fill="${C.fur}"/>
+    <circle cx="${cx-26}" cy="18" r="7" fill="${C.belly}"/><circle cx="${cx+26}" cy="18" r="7" fill="${C.belly}"/>
+    <ellipse cx="${cx}" cy="40" rx="${33+w*2}" ry="${31+w}" fill="${C.fur}"/>
+    <ellipse cx="${cx}" cy="50" rx="15" ry="11" fill="${C.belly}"/>
+    <g class="blink"><ellipse cx="${cx-12}" cy="36" rx="5" ry="6.5" fill="${C.ink}"/><ellipse cx="${cx+12}" cy="36" rx="5" ry="6.5" fill="${C.ink}"/>
+    <circle cx="${cx-10.5}" cy="33.5" r="2" fill="#fff"/><circle cx="${cx+13.5}" cy="33.5" r="2" fill="#fff"/></g>
+    <ellipse cx="${cx}" cy="46" rx="5" ry="3.6" fill="${C.ink}"/>
+    <path d="M${cx-6} 52 q6 5 12 0" stroke="${C.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="${cx-22}" cy="48" rx="5" ry="3" fill="${C.pink}" opacity=".45"/><ellipse cx="${cx+22}" cy="48" rx="5" ry="3" fill="${C.pink}" opacity=".45"/>
+    <ellipse cx="${cx-14}" cy="20" rx="9" ry="4" fill="#fff" opacity=".28" transform="rotate(-20 ${cx-14} 20)"/>
+   </g>
+  </g></svg>`;
+}
+const list=[["Schlank","klein · leicht · wenig Fett",{h:0,w:0,f:0,m:0}],["Normal","mittel · normal · normal",{h:1,w:1,f:1,m:0}],["Pummelig","mittel · schwerer · mehr Fett",{h:1,w:2,f:2,m:0}],["Muskulös","groß · schwerer · wenig Fett",{h:2,w:2,f:0,m:2}]];
+document.getElementById("grid").innerHTML=list.map(([t,s,p])=>`<div class="card">${teddy(p)}<b>${t}</b><small>${s}</small></div>`).join("");
+</script></body></html>

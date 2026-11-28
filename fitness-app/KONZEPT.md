@@ -72,3 +72,24 @@ Klickbarer Prototyp als Expo-App:
 - Lebenslang (~120 €)
 - Familie
 - Achtung: Rabatte nur echt anzeigen (in der EU sind erfundene „Sale“-Preise verboten).
+
+## Maskottchen: jetzt Teddybär (statt Eichhörnchen)
+- Braun, hellbrauner/beiger Bauch, süße Augen, immer leicht animiert (atmet, blinzelt, wippt), wie ein Lebewesen, das man pflegt.
+- Für alle Altersgruppen süß. Nie beleidigend: „pummelig“ heißt knuffig, nicht dick gemacht.
+
+## Anmeldung (Reihenfolge)
+1. Ziele wählen
+2. Teddy benennen
+3. Werte angeben: Größe, Gewicht, Körperbau (schlank / normal / eher kräftig)
+4. Teddy wird daraus erzeugt, danach „Anpassen“-Knopf zum Feintunen
+
+## Teddy-Körper
+- Drei Werte, jeweils in 3 Stufen (im Hintergrund berechnet): **Größe** (klein/mittel/groß), **Gewicht** im Verhältnis zur Größe (leichter/normal/schwerer), **Körperfett** (wenig/normal/mehr, aus Selbsteinschätzung).
+- Später zusätzlich **Muskeln**, die mit Training wachsen.
+- Der Teddy verändert sich über die Zeit, wenn man fitter wird.
+- Pro-Version (später): Fotos zum Aktualisieren, damit der Teddy realistischer wird.
+
+## Vorsicht beim Körper-Thema
+- Gewicht und Körperbau **freiwillig** („möchte ich nicht angeben“ immer möglich), besonders wegen Kindern und Jugendlichen.
+- Zahlen nicht groß anzeigen, kein Vergleich mit anderen.
+- Der Teddy wird vor allem durch **Gewohnheiten** fitter (dranbleiben, Training, Schlaf), nicht nur durch die Waage.
