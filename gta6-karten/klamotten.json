@@ -3,13 +3,41 @@
   "speicher_name": "shoptour2",
   "detail_radius": 900,
   "kategorien": {
-    "clothing": {"n": "Casual & Streetwear", "col": "#ff5fa2"},
-    "clothing-sportswear": {"n": "Sportbekleidung", "col": "#27d3c3"},
-    "clothing-formal": {"n": "Anzüge & Formell", "col": "#b9a4ff"},
-    "clothing-souvenir": {"n": "Souvenirs & Bademode", "col": "#ffb347"},
-    "clothing-thrift": {"n": "Secondhand", "col": "#c8e06a"},
-    "footwear": {"n": "Schuhe", "col": "#ff8a5c"},
-    "clothing-pickups": {"n": "Outfit-Pickups (gratis)", "col": "#7cc8ff"}
+    "clothing": {
+      "n": "Casual & Streetwear",
+      "col": "#ff5fa2"
+    },
+    "clothing-sportswear": {
+      "n": "Sportbekleidung",
+      "col": "#27d3c3"
+    },
+    "clothing-formal": {
+      "n": "Anzüge & Formell",
+      "col": "#b9a4ff"
+    },
+    "clothing-souvenir": {
+      "n": "Souvenirs & Bademode",
+      "col": "#ffb347"
+    },
+    "clothing-thrift": {
+      "n": "Secondhand",
+      "col": "#c8e06a"
+    },
+    "footwear": {
+      "n": "Schuhe",
+      "col": "#ff8a5c"
+    },
+    "clothing-pickups": {
+      "n": "Outfit-Pickups (gratis)",
+      "col": "#7cc8ff"
+    }
   },
-  "standard_aus": ["clothing-pickups"]
+  "standard_aus": [
+    "clothing-pickups"
+  ],
+  "seo": {
+    "titel": "Leonida Shopping-Tour | GTA 6 Karte aller Klamottenläden",
+    "beschreibung": "Leonida Shopping-Tour: interaktive GTA 6 Karte mit allen 84 Klamotten- und Schuhläden plus 13 Outfit-Pickups. Route von Süd nach Nord oder frei abhaken, kostenlos.",
+    "url": "https://leonida-shopping-tour.netlify.app/"
+  }
 }

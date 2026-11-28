@@ -81,6 +81,12 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
 .leaflet-control-attribution a{color:var(--teal)!important}
 .leaflet-bar a{background:var(--panel)!important;color:var(--fg)!important;border-color:var(--line)!important}
 .confirm{display:flex;gap:6px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:var(--panel);color:var(--muted);border:0;padding:7px 12px;font:500 13px var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#06201d;font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
+.pop a{color:var(--teal);font-size:12px;display:inline-block;margin-bottom:8px}
+.freehint{flex:1;color:var(--muted);font-size:13px}
 @media (max-width:560px){h1{font-size:22px}.next .acts .btn{padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){.drawer,.track i{transition:none}}
 </style>
@@ -89,8 +95,10 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
   <div class="row1">
     <h1>__TITLE__</h1>
     <div class="prog"><div class="track"><i id="fill"></i></div><span class="cnt"><span id="done">0</span> / <span id="total">0</span></span></div>
-    <button class="btn" id="listBtn" type="button">Route &amp; Filter</button>
+    <div class="seg" role="group" aria-label="Modus"><button type="button" id="mRoute" aria-pressed="true">Route</button><button type="button" id="mFree" aria-pressed="false">Frei</button></div>
+    <button class="btn" id="listBtn" type="button">Liste &amp; Filter</button>
   </div>
+  <div class="next" id="freeHint" hidden><span class="freehint">Freier Modus: Tipp irgendeinen Laden auf der Karte an, schau was es dort gibt, und hak ihn mit „Erledigt ✓“ ab.</span></div>
   <div class="next" id="next">
     <div class="badge" id="nBadge">1</div>
     <div class="txt"><div class="lab" id="nLab">Nächster Stopp</div><div class="nm" id="nName">Lädt…</div></div>
@@ -105,7 +113,7 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
   <div id="map" role="application" aria-label="Karte von Leonida: __TITLE__"></div>
   <aside class="drawer" id="drawer" aria-label="Route">
     <div class="dhead">
-      <div class="t"><h2>Deine Route (Süd → Nord)</h2><button class="btn" id="closeBtn" type="button">Schließen</button></div>
+      <div class="t"><h2 id="dTitle">Deine Route (Süd → Nord)</h2><button class="btn" id="closeBtn" type="button">Schließen</button></div>
       <div class="chips" id="chips"></div>
       <div class="opts">
         <button class="btn" id="openOnly" type="button">Erledigte ausblenden</button>
@@ -134,6 +142,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let visited=store.get("__KEY__-visited",{});
 let enabled=store.get("__KEY__-cats",null)||Object.fromEntries(Object.keys(CATS).map(k=>[k,!DEFAULT_OFF.includes(k)]));
 let hideDone=false, route=[], dbRef=null;
+let mode=store.get("__KEY__-mode","route");
 
 /* ---------- route: south -> north, nearest neighbour + 2-opt with fixed ends ---------- */
 function buildRoute(){
@@ -174,19 +183,20 @@ function nextStop(){return route.find(s=>!visited[s.id])}
 function popupHtml(s,i){
   const done=!!visited[s.id];
   return '<div class="pop"><b>'+(i+1)+'. '+esc(s.n)+'</b><div class="meta">'+esc(CATS[s.c].n)+'</div>'+
-    (s.d?'<p>'+esc(s.d)+'</p>':'')+
+    (s.d?'<p><b style="font-size:12px;color:var(--fg)">Was gibt\'s hier:</b> '+esc(s.d)+'</p>':'<p>Noch keine Beschreibung.</p>')+
+    '<a href="https://gtafits.com/map" target="_blank" rel="noopener">Outfits auf gtafits.com ansehen ↗</a>'+
     '<button class="btn '+(done?'':'go')+'" type="button" data-toggle="'+esc(s.id)+'">'+(done?'Doch nicht erledigt':'Erledigt ✓')+'</button></div>';
 }
 function drawMap(){
   layer.clearLayers();markers={};
   const nxt=nextStop();
   const pts=route.map(s=>ll(s.x,s.y));
-  line=L.polyline(pts,{color:"#ff5fa2",weight:3,opacity:.85,dashArray:"6 8"}).addTo(layer);
+  if(mode==="route")line=L.polyline(pts,{color:"#ff5fa2",weight:3,opacity:.85,dashArray:"6 8"}).addTo(layer);
   route.forEach((s,i)=>{
     const done=!!visited[s.id];
     if(hideDone&&done)return;
-    const cls="pin"+(done?" done":"")+(nxt&&nxt.id===s.id?" cur":"")+(DEFAULT_OFF.includes(s.c)?" pick":"");
-    const icon=L.divIcon({className:"",html:'<div class="'+cls+'" style="background:'+CATS[s.c].col+'">'+(done?"✓":(i+1))+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
+    const cls="pin"+(done?" done":"")+(mode==="route"&&nxt&&nxt.id===s.id?" cur":"")+(DEFAULT_OFF.includes(s.c)?" pick":"");
+    const icon=L.divIcon({className:"",html:'<div class="'+cls+'" style="background:'+CATS[s.c].col+'">'+(done?"✓":(mode==="route"?(i+1):"•"))+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
     const m=L.marker(ll(s.x,s.y),{icon,title:(i+1)+". "+s.n,zIndexOffset:nxt&&nxt.id===s.id?1000:(done?-500:0)}).addTo(layer);
     m.bindPopup(()=>popupHtml(s,i));
     markers[s.id]=m;
@@ -210,12 +220,13 @@ function renderChips(){
   });
 }
 function renderList(){
-  const l=$("list");l.textContent="";const nxt=nextStop();
-  route.forEach((s,i)=>{
+  const l=$("list");l.textContent="";const nxt=mode==="route"?nextStop():null;
+  const items=mode==="route"?route.map((s,i)=>[s,i]):route.map((s,i)=>[s,i]).sort((a,b)=>a[0].n.localeCompare(b[0].n,"de"));
+  items.forEach(([s,i])=>{
     const done=!!visited[s.id];
     const it=document.createElement("div");it.className="item"+(done?" done":"")+(nxt&&nxt.id===s.id?" cur":"");it.hidden=hideDone&&done;
     const cb=document.createElement("input");cb.type="checkbox";cb.id="cb-"+s.id;cb.checked=done;cb.setAttribute("aria-label",s.n+" erledigt");cb.onchange=()=>toggle(s.id);
-    const num=document.createElement("span");num.className="num";num.style.background=done?"#5b6078":CATS[s.c].col;num.textContent=i+1;
+    const num=document.createElement("span");num.className="num";num.style.background=done?"#5b6078":CATS[s.c].col;num.textContent=mode==="route"?i+1:"";
     const body=document.createElement("div");body.className="body";
     const nm=document.createElement("div");nm.className="nm";nm.textContent=s.n;
     const meta=document.createElement("div");meta.className="meta";meta.textContent=CATS[s.c].n;
@@ -228,17 +239,22 @@ function renderList(){
 function renderBar(){
   const n=route.length,d=route.filter(s=>visited[s.id]).length;
   $("done").textContent=d;$("total").textContent=n;$("fill").style.width=(n?d/n*100:0)+"%";
+  $("mRoute").setAttribute("aria-pressed",mode==="route");$("mFree").setAttribute("aria-pressed",mode==="free");
+  $("dTitle").textContent=mode==="route"?"Deine Route (Süd → Nord)":"Alle Läden (A–Z)";
+  $("next").hidden=mode!=="route";$("freeHint").hidden=mode==="route";
   const nxt=nextStop();
   if(nxt){const i=route.indexOf(nxt);$("nBadge").textContent=i+1;$("nBadge").style.background=CATS[nxt.c].col;
     $("nLab").textContent="Nächster Stopp · "+CATS[nxt.c].n;$("nName").textContent=nxt.n;$("nShow").disabled=false;$("nDone").disabled=false}
   else{$("nBadge").textContent="★";$("nBadge").style.background="var(--done)";$("nLab").textContent=n?"Fertig":"Keine Kategorie an";
-    $("nName").textContent=n?"Alles erledigt!":"Wähl oben unter „Route & Filter“ eine Kategorie";$("nShow").disabled=true;$("nDone").disabled=true}
+    $("nName").textContent=n?"Alles erledigt!":"Wähl oben unter „Liste & Filter“ eine Kategorie";$("nShow").disabled=true;$("nDone").disabled=true}
   $("openOnly").textContent=hideDone?"Erledigte zeigen":"Erledigte ausblenden";
 }
 function render(){renderChips();renderList();renderBar();drawMap()}
 function fly(s){map.flyTo(ll(s.x,s.y),Math.max(map.getZoom(),5),{duration:.8});setTimeout(()=>markers[s.id]&&markers[s.id].openPopup(),850)}
 function toggle(id){if(visited[id])delete visited[id];else visited[id]=true;store.set("__KEY__-visited",visited);queueSave();render()}
 
+$("mRoute").onclick=()=>{mode="route";store.set("__KEY__-mode",mode);render()};
+$("mFree").onclick=()=>{mode="free";store.set("__KEY__-mode",mode);map.closePopup();render()};
 $("nShow").onclick=()=>{const n=nextStop();if(n)fly(n)};
 $("nDone").onclick=()=>{const n=nextStop();if(!n)return;toggle(n.id);const m=nextStop();if(m)fly(m)};
 const openDrawer=()=>{$("drawer").classList.add("open")},closeDrawer=()=>{$("drawer").classList.remove("open")};

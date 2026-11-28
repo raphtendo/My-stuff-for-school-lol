@@ -147,10 +147,95 @@ def karte(args):
     print("Fertig:", os.path.join(out, "index.html"))
 
 
+def web(args):
+    """Eigenständige Webseite (z. B. für Netlify): Original-Kacheln 256 px ohne Neukomprimierung,
+    Zoom 0-5 komplett, Zoom 6 rund um die Orte, scharf auf Handys (Retina wie bei GTABase)."""
+    import shutil
+    cfg = json.load(open(args.config, encoding="utf-8"))
+    orte = json.load(open(os.path.join(CACHE, "orte.json"), encoding="utf-8"))
+    punkte = [m for m in orte if m["category"] in cfg["kategorien"]]
+    radius6 = cfg.get("detail_radius_web", 700)
+    jobs = set()
+    for z in range(0, 7):
+        x0, y1 = px(X_MIN, Y_MIN, z); x1, y0 = px(X_MAX, Y_MAX, z)
+        if z <= 5:
+            for tx in range(math.floor(x0 / 256), math.floor(x1 / 256) + 1):
+                for ty in range(math.floor(y0 / 256), math.floor(y1 / 256) + 1):
+                    jobs.add((z, tx, ty))
+        else:
+            for m in punkte:
+                a, b = px(m["x"] - radius6, m["y"] + radius6, z); c, d = px(m["x"] + radius6, m["y"] - radius6, z)
+                for tx in range(math.floor(a / 256), math.floor(c / 256) + 1):
+                    for ty in range(math.floor(b / 256), math.floor(d / 256) + 1):
+                        jobs.add((z, tx, ty))
+    raw = lambda z, x, y: os.path.join(CACHE, "raw", str(z), f"{x}_{y}.jpg")
+    fehlt = [j for j in jobs if not os.path.exists(raw(*j))]
+    print(len(jobs), "Kacheln gebraucht,", len(fehlt), "werden geladen")
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda j: curl(TILES.format(z=j[0], x=j[1], y=j[2]), raw(*j)), fehlt))
+    out = args.out
+    if os.path.exists(os.path.join(out, "t")):
+        shutil.rmtree(os.path.join(out, "t"))
+    avail = {}
+    for z, x, y in sorted(jobs):
+        if os.path.exists(raw(z, x, y)):
+            d = os.path.join(out, "t", str(z)); os.makedirs(d, exist_ok=True)
+            shutil.copyfile(raw(z, x, y), os.path.join(d, f"{x}_{y}.jpg"))
+            avail.setdefault(z, []).append(f"{x}_{y}")
+    print("Kacheln:", {z: len(v) for z, v in avail.items()})
+    p = os.path.join(out, "index.html")
+    t = open(os.path.join(args.von, "index.html"), encoding="utf-8").read()
+    shutil.copyfile(os.path.join(CACHE, "package", "dist", "leaflet.js"), os.path.join(out, "leaflet.js"))
+    t = t.replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>', '<script src="leaflet.js"></script>')
+    t = t.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
+    seo = cfg.get("seo")
+    if seo:
+        url = seo["url"]
+        kopf = (f'<title>{seo["titel"]}</title>\n<meta name="description" content="{seo["beschreibung"]}">\n'
+                f'<meta name="robots" content="index,follow">\n<link rel="canonical" href="{url}">\n'
+                f'<meta property="og:type" content="website">\n<meta property="og:title" content="{seo["titel"]}">\n'
+                f'<meta property="og:description" content="{seo["beschreibung"]}">\n<meta property="og:url" content="{url}">\n'
+                f'<meta property="og:image" content="{url}vorschau.jpg">\n<meta name="twitter:card" content="summary_large_image">\n')
+        t = re.sub(r"<title>.*?</title>", lambda m: kopf, t, count=1)
+        open(os.path.join(out, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\n")
+        open(os.path.join(out, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            f'<url><loc>{url}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url></urlset>\n')
+    t = ('<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+         '<style>body{margin:0}[hidden]{display:none!important}</style></head><body>' + t + '</body></html>')
+    t = re.sub(r"const AVAIL=\{.*?\};", lambda m: "const AVAIL=" + json.dumps(avail, separators=(",", ":")) + ";", t, count=1, flags=re.S)
+    alt = t[t.index("new Tiles(\"\",{tileSize:1024"):t.index("const layer=")]
+    neu = ('const RET=(window.devicePixelRatio||1)>=1.5;\n'
+           'new Tiles("",{tileSize:RET?128:256,zoomOffset:RET?1:0,minNativeZoom:RET?-1:0,maxNativeZoom:RET?5:6,minZoom:0,maxZoom:8,errorTileUrl:BLANK,\n'
+           '  attribution:\'Kartenbild <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0) · Orte GTABase\'}).addTo(map);\n')
+    t = t.replace(alt, neu)
+    t = t.replace('"tiles/"+z+"/"+c.x+"_"+c.y+".jpg"', '"t/"+z+"/"+c.x+"_"+c.y+".jpg"')
+    t = t.replace("maxZoom:7,zoomSnap", "maxZoom:8,zoomSnap")
+    # Kachel-Klasse: URL-Zoom beachtet zoomOffset; fehlt eine Kachel, wird die nächstgröbere hochskaliert
+    tiles_js = r"""const Tiles=L.TileLayer.extend({
+  createTile(c,done){
+    const z=this._getZoomForUrl(),s=this.getTileSize().x;
+    let pz=z,px=c.x,py=c.y,k=0;
+    while(pz>0&&!(have[pz]&&have[pz].has(px+"_"+py))){pz--;px>>=1;py>>=1;k++}
+    const d=document.createElement("div");d.style.overflow="hidden";
+    if(!(have[pz]&&have[pz].has(px+"_"+py))){setTimeout(()=>done(null,d),0);return d}
+    const n=1<<k,im=document.createElement("img");im.alt="";im.decoding="async";
+    im.style.cssText="position:absolute;max-width:none;width:"+(s*n)+"px;height:"+(s*n)+"px;left:"+(-(c.x-(px<<k))*s)+"px;top:"+(-(c.y-(py<<k))*s)+"px";
+    im.onload=()=>done(null,d);im.onerror=()=>done(null,d);
+    im.src="t/"+pz+"/"+px+"_"+py+".jpg";d.appendChild(im);return d;
+  }
+});"""
+    i = t.index("const Tiles=L.TileLayer.extend(")
+    j = t.index("\n", i)
+    t = t[:i] + tiles_js + t[j:]
+    open(p, "w", encoding="utf-8").write(t)
+    print("Fertig:", p)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     sp = p.add_subparsers(dest="cmd", required=True)
     sp.add_parser("daten")
     k = sp.add_parser("karte"); k.add_argument("--config", required=True); k.add_argument("--out", required=True)
+    w = sp.add_parser("web"); w.add_argument("--config", required=True); w.add_argument("--von", required=True, help="Ordner aus `karte`"); w.add_argument("--out", required=True)
     a = p.parse_args()
-    {"daten": daten, "karte": karte}[a.cmd](a)
+    {"daten": daten, "karte": karte, "web": web}[a.cmd](a)
