@@ -81,6 +81,8 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
 .leaflet-control-attribution a{color:var(--teal)!important}
 .leaflet-bar a{background:var(--panel)!important;color:var(--fg)!important;border-color:var(--line)!important}
 .confirm{display:flex;gap:6px;align-items:center}
+.mapreset{background:var(--pink);color:#1a0b14;border:0;border-radius:8px;padding:5px 10px;font:700 12px var(--body);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4);margin-top:max(10px,env(safe-area-inset-top,0px))!important;margin-right:max(10px,env(safe-area-inset-right,0px))!important}
+.mapreset:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{background:var(--panel);color:var(--muted);border:0;padding:7px 12px;font:500 13px var(--body);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--teal);color:#06201d;font-weight:700}
@@ -178,6 +180,18 @@ new Tiles("",{tileSize:1024,minNativeZoom:0,maxNativeZoom:4,minZoom:0,maxZoom:7,
 new Tiles("",{tileSize:1024,minNativeZoom:5,maxNativeZoom:5,minZoom:5,maxZoom:7,errorTileUrl:BLANK}).addTo(map);
 
 const layer=L.layerGroup().addTo(map);
+const ResetCtl=L.Control.extend({options:{position:"topright"},onAdd(){
+  const b=L.DomUtil.create("button","mapreset");b.type="button";b.textContent="Reset";b.title="Ganze Route zurücksetzen";
+  L.DomEvent.disableClickPropagation(b);let armed=null;
+  b.onclick=()=>{
+    if(!Object.keys(visited).length)return;
+    if(!armed){b.textContent="Sicher?";armed=setTimeout(()=>{armed=null;b.textContent="Reset"},3000);return}
+    clearTimeout(armed);armed=null;b.textContent="Reset";
+    visited={};store.set("__KEY__-visited",visited);queueSave();map.closePopup();render();
+    const n=nextStop();if(n)map.flyTo(ll(n.x,n.y),Math.max(map.getZoom(),4),{duration:.8});
+  };
+  return b}});
+new ResetCtl().addTo(map);
 let line=null, markers={};
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
