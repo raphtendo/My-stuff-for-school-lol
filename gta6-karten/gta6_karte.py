@@ -227,6 +227,10 @@ def web(args):
     i = t.index("const Tiles=L.TileLayer.extend(")
     j = t.index("\n", i)
     t = t[:i] + tiles_js + t[j:]
+    extra = cfg.get("extra_ordner")
+    if extra:
+        for f in glob.glob(os.path.join(HIER, extra, "*")):
+            shutil.copy(f, out)
     open(p, "w", encoding="utf-8").write(t)
     print("Fertig:", p)
 
