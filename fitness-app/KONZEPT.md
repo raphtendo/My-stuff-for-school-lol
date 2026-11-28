@@ -94,3 +94,6 @@ Klickbarer Prototyp als Expo-App:
 - Gewicht und Körperbau **freiwillig** („möchte ich nicht angeben“ immer möglich), besonders wegen Kindern und Jugendlichen.
 - Zahlen nicht groß anzeigen, kein Vergleich mit anderen.
 - Der Teddy wird vor allem durch **Gewohnheiten** fitter (dranbleiben, Training, Schlaf), nicht nur durch die Waage.
+
+## Offen
+- Teddy-Design überarbeiten (aktueller Entwurf gefällt noch nicht).
