@@ -37,7 +37,8 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
 .next .lab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .next .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .next .acts{display:flex;gap:6px;flex:none}
-.wrap{position:relative;flex:1;min-height:0}
+.wrap{position:relative;flex:1;min-height:0;overflow:hidden}
+html{overflow:hidden}
 #map{position:absolute;inset:0;background:#2c66a5}
 .drawer{position:absolute;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:600;
   display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -81,6 +82,19 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
 .leaflet-control-attribution a{color:var(--teal)!important}
 .leaflet-bar a{background:var(--panel)!important;color:var(--fg)!important;border-color:var(--line)!important}
 .confirm{display:flex;gap:6px;align-items:center}
+/* Startbildschirm */
+.intro{position:fixed;inset:0;z-index:2000;background:var(--bg);display:grid;place-items:center;transition:opacity .45s ease .35s}
+.intro button{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;
+  transition:transform .55s cubic-bezier(.6,-0.4,.7,.2) .2s}
+.intro svg{width:min(46vw,220px);height:auto;transition:transform .2s ease;filter:drop-shadow(0 0 18px rgba(255,255,255,.18))}
+.intro span{font:400 clamp(26px,6vw,44px)/1 var(--display);letter-spacing:.05em;color:#fff;text-align:center}
+.intro button:hover svg{transform:scale(1.05)}
+.intro button:focus-visible{outline:2px solid var(--sun);outline-offset:6px;border-radius:12px}
+.intro.go svg{animation:boop .32s ease}
+.intro.go button{transform:scale(0)}
+.intro.go{opacity:0;pointer-events:none}
+@keyframes boop{0%{transform:scale(1)}40%{transform:scale(1.18)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.intro,.intro button{transition:opacity .2s}.intro.go svg{animation:none}.intro.go button{transform:none}}
 .mapreset{background:var(--pink);color:#1a0b14;border:0;border-radius:8px;padding:5px 10px;font:700 12px var(--body);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4);margin-top:max(10px,env(safe-area-inset-top,0px))!important;margin-right:max(10px,env(safe-area-inset-right,0px))!important}
 .mapreset:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
@@ -93,6 +107,17 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
 @media (prefers-reduced-motion:reduce){.drawer,.track i{transition:none}}
 </style>
 
+<div class="intro" id="intro" hidden>
+  <button type="button" id="introBtn" aria-label="Start your Leonida Shopping Tour!">
+    <svg viewBox="0 0 120 80" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="26" cy="54" r="20"/><circle cx="94" cy="54" r="20"/>
+      <path d="M26 54 L46 24 L78 24 L94 54"/><path d="M46 24 L62 54 L26 54"/><path d="M62 54 L78 24"/>
+      <path d="M40 16 L52 16"/><path d="M46 16 L46 24"/><path d="M78 24 L74 12 L84 12"/>
+      <circle cx="62" cy="54" r="3.5" fill="#fff"/>
+    </svg>
+    <span>Start your Leonida Shopping Tour!</span>
+  </button>
+</div>
 <div class="bar">
   <div class="row1">
     <h1>__TITLE__</h1>
@@ -296,6 +321,12 @@ $("resetBtn").onclick=()=>{$("resetAsk").hidden=false;$("resetBtn").hidden=true}
 $("resetNo").onclick=()=>{$("resetAsk").hidden=true;$("resetBtn").hidden=false};
 $("resetYes").onclick=()=>{visited={};store.set("__KEY__-visited",visited);queueSave();$("resetAsk").hidden=true;$("resetBtn").hidden=false;render()};
 
+(function(){
+  const intro=$("intro");
+  if(store.get("__KEY__-intro",false))return;
+  intro.hidden=false;
+  $("introBtn").onclick=()=>{intro.classList.add("go");store.set("__KEY__-intro",true);setTimeout(()=>{intro.hidden=true;map.invalidateSize()},900)};
+})();
 buildRoute();render();
 map.fitBounds(L.latLngBounds(SHOPS.map(s=>ll(s.x,s.y))),{padding:[20,20]});
 
