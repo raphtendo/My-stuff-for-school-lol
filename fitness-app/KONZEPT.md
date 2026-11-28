@@ -1,5 +1,7 @@
 # Fitness-App: Konzept (Arbeitstitel offen)
 
+> **Leitsatz:** Simpel, produktiv, hilfreich. Leicht zu nutzen, nicht kompliziert. Jede Funktion muss diesen Satz bestehen.
+
 Slogan-Idee: **„The only health app you need“**
 
 ## Grundidee
