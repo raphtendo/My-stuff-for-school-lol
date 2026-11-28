@@ -206,7 +206,7 @@ def web(args):
     alt = t[t.index("new Tiles(\"\",{tileSize:1024"):t.index("const layer=")]
     neu = ('const RET=(window.devicePixelRatio||1)>=1.5;\n'
            'new Tiles("",{tileSize:RET?128:256,zoomOffset:RET?1:0,minNativeZoom:RET?-1:0,maxNativeZoom:RET?5:6,minZoom:0,maxZoom:8,errorTileUrl:BLANK,\n'
-           '  attribution:\'Kartenbild <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0) · Orte GTABase\'}).addTo(map);\n')
+           '  attribution:\'<a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0) · GTABase\'}).addTo(map);\n')
     t = t.replace(alt, neu)
     t = t.replace('"tiles/"+z+"/"+c.x+"_"+c.y+".jpg"', '"t/"+z+"/"+c.x+"_"+c.y+".jpg"')
     t = t.replace("maxZoom:7,zoomSnap", "maxZoom:8,zoomSnap")

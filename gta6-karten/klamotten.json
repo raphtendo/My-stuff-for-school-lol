@@ -5,31 +5,38 @@
   "kategorien": {
     "clothing": {
       "n": "Casual & Streetwear",
-      "col": "#ff5fa2"
+      "col": "#ff5fa2",
+      "en": "Casual & Streetwear"
     },
     "clothing-sportswear": {
       "n": "Sportbekleidung",
-      "col": "#27d3c3"
+      "col": "#27d3c3",
+      "en": "Sportswear"
     },
     "clothing-formal": {
       "n": "Anzüge & Formell",
-      "col": "#b9a4ff"
+      "col": "#b9a4ff",
+      "en": "Suits & Formal"
     },
     "clothing-souvenir": {
       "n": "Souvenirs & Bademode",
-      "col": "#ffb347"
+      "col": "#ffb347",
+      "en": "Souvenirs & Swimwear"
     },
     "clothing-thrift": {
       "n": "Secondhand",
-      "col": "#c8e06a"
+      "col": "#c8e06a",
+      "en": "Thrift"
     },
     "footwear": {
       "n": "Schuhe",
-      "col": "#ff8a5c"
+      "col": "#ff8a5c",
+      "en": "Shoes"
     },
     "clothing-pickups": {
       "n": "Outfit-Pickups (gratis)",
-      "col": "#7cc8ff"
+      "col": "#7cc8ff",
+      "en": "Outfit pickups (free)"
     }
   },
   "standard_aus": [
