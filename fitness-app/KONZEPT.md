@@ -55,3 +55,18 @@ Klickbarer Prototyp als Expo-App:
 2. Heute-Bildschirm mit Wetter, Maskottchen-Platzhalter und farbigen Aufgaben zum Abhaken + Animation + Streak
 3. Schlaf-Tab mit Farbkästchen-Kalender
 4. Einfaches Essen-Tab
+
+## Design (Ergänzung)
+- Farben: **Braun + Orange** als Basis, **Pink** für die antippbaren Punkte.
+- **Tages-Pfad wie bei Duolingo**, aber nach **oben** gehend (man scrollt nach oben). Jeder Tag ist ein pinker Kreis.
+- Stil: **flach und clean**, aber mit **Glanz-Effekt**: klar sichtbare Ränder, ein heller Glanzstreifen, etwas Tiefe. Nicht Frutiger Aero, sondern flache Farbflächen mit Glossy-Wirkung.
+- Animationen so flüssig wie bei Duolingo.
+- **Nur ein Maskottchen.** Keine Juwelen/Währung erstmal (vielleicht später).
+- **Weniger Belohnungs-Spam** als Duolingo: lieber 1–2 Belohnungen, die wirklich etwas bringen. Nicht alles perfekt machen müssen.
+
+## Abo-Ideen (später)
+- Basis: günstig, ohne Werbung
+- Pro (monatlich), Pro (jährlich)
+- Lebenslang (~120 €)
+- Familie
+- Achtung: Rabatte nur echt anzeigen (in der EU sind erfundene „Sale“-Preise verboten).
