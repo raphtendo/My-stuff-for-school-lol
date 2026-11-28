@@ -48,3 +48,8 @@ Mit `daten` werden alle Namen angezeigt. Für Autos zum Beispiel:
 ## Fertige Karten
 
 - Klamotten: https://claude.ai/artifact/9ZHqrSmfHg2Awe6YibsMMm (Config: `klamotten.json`)
+
+## Wünsche für später (vom Besitzer)
+
+- Falls ein Bezahl-Abo kommt: **selbst gebaut** (z. B. PayPal-Abo-API + Netlify Functions), **ohne laufende Extra-Kosten** für Dienste wie Memberstack oder Patreon.
+- Die Ortsdaten von GTABase nicht verkaufen. Bezahlinhalte nur aus eigenen Inhalten.
