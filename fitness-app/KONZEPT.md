@@ -74,13 +74,14 @@ Klickbarer Prototyp als Expo-App:
 - Achtung: Rabatte nur echt anzeigen (in der EU sind erfundene „Sale“-Preise verboten).
 
 ## Maskottchen: jetzt Teddybär (statt Eichhörnchen)
+- Stil wie der Duolingo-Vogel: klar, rund, große weiße Augen, kräftige flache Farben mit dunklerer Schattenseite. Muskeln deutlich sichtbar (Bizeps, Brust, Sixpack).
 - Braun, hellbrauner/beiger Bauch, süße Augen, immer leicht animiert (atmet, blinzelt, wippt), wie ein Lebewesen, das man pflegt.
 - Für alle Altersgruppen süß. Nie beleidigend: „pummelig“ heißt knuffig, nicht dick gemacht.
 
 ## Anmeldung (Reihenfolge)
 1. Ziele wählen
 2. Teddy benennen
-3. Werte angeben: Größe, Gewicht, Körperbau (schlank / normal / eher kräftig)
+3. Werte angeben: **Alter**, Größe, Gewicht, Körperbau (schlank / normal / eher kräftig). Das Alter hilft, Pläne passend zu machen (z. B. für Jugendliche keine harten Diät-Tipps).
 4. Teddy wird daraus erzeugt, danach „Anpassen“-Knopf zum Feintunen
 
 ## Teddy-Körper

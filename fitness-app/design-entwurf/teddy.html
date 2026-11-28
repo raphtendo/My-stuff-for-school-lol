@@ -6,47 +6,69 @@
 body{margin:0;background:#fff7ee;font-family:"Nunito",system-ui,sans-serif;color:#3a2414}
 h1{margin:22px 0 4px;text-align:center;font-size:26px}
 p.sub{margin:0 0 10px;text-align:center;color:#8a6a52;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 18px 24px}
-.card{background:#fff;border-radius:22px;box-shadow:inset 0 -6px 0 #ead9c6;padding:10px 6px 14px;text-align:center}
-.card b{display:block;font-size:17px}.card small{color:#8a6a52;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:10px 18px 24px}
+.card{background:#fff;border-radius:24px;box-shadow:inset 0 -6px 0 #ead9c6;padding:6px 6px 14px;text-align:center}
+.card b{display:block;font-size:18px}.card small{color:#8a6a52;font-size:12px}
 svg{width:100%;height:auto;display:block}
-.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes bob{50%{transform:translateY(-4px) scaleY(1.015)}}
-.blink{animation:blink 4s infinite;transform-origin:center}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-3px) scale(1.01,.99)}}
 </style></head><body>
-<h1>Dein Teddy</h1><p class="sub">verändert sich mit deinem Körper, bleibt aber immer süß</p>
+<h1>Dein Teddy</h1><p class="sub">verändert sich mit dir, bleibt aber immer knuffig</p>
 <div class="grid" id="grid"></div>
 <script>
-// Körper-Parameter: h = Größe (0 klein,1 mittel,2 groß), w = Gewicht (0..2), f = Körperfett (0..2), m = Muskeln (0..2)
-function teddy({h,w,f,m}){
-  const H=[0.9,1,1.1][h], bodyW=[34,40,47][w]+f*3, belly=[16,20,26][f], arm=[8,9.5,11][m]+w*.8, sh=m*4, bellyY=f*3;
-  const C={fur:"#8a5636",furD:"#6b4226",belly:"#f3d1a8",ink:"#3a2414",pink:"#ff7aa8"};
-  const cx=80, base=196, bodyH=58*H, bodyTop=base-bodyH-18;
-  return `<svg viewBox="0 0 160 210"><ellipse cx="80" cy="200" rx="${bodyW+8}" ry="7" fill="#000" opacity=".08"/>
-  <g class="bob">
-   <ellipse cx="${cx-bodyW*.5}" cy="${base-6}" rx="13" ry="9" fill="${C.furD}"/><ellipse cx="${cx+bodyW*.5}" cy="${base-6}" rx="13" ry="9" fill="${C.furD}"/>
-   <path d="M${cx-bodyW} ${base-14} C ${cx-bodyW-2} ${bodyTop+10}, ${cx-bodyW*.6-sh} ${bodyTop}, ${cx} ${bodyTop} C ${cx+bodyW*.6+sh} ${bodyTop}, ${cx+bodyW+2} ${bodyTop+10}, ${cx+bodyW} ${base-14} Q ${cx} ${base+2} ${cx-bodyW} ${base-14}Z" fill="${C.fur}"/>
-   <ellipse cx="${cx}" cy="${base-28+bellyY}" rx="${belly}" ry="${belly*0.95+bodyH*.12}" fill="${C.belly}"/>
-   ${m>0?`<path d="M${cx-10} ${bodyTop+16} q10 6 20 0" stroke="${C.furD}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>`:""}
-   ${m>1?`<path d="M${cx-8} ${bodyTop+30} h16 M${cx-8} ${bodyTop+38} h16" stroke="#e2b98d" stroke-width="2" stroke-linecap="round"/>`:""}
-   <path d="M${cx-bodyW+4} ${bodyTop+16} q-${14+sh} 16 -${6} ${30*H}" stroke="${C.fur}" stroke-width="${arm*2}" fill="none" stroke-linecap="round"/>
-   <path d="M${cx+bodyW-4} ${bodyTop+16} q${14+sh} 16 ${6} ${30*H}" stroke="${C.fur}" stroke-width="${arm*2}" fill="none" stroke-linecap="round"/>
-   ${m>1?`<ellipse cx="${cx-bodyW-6}" cy="${bodyTop+24}" rx="${arm*.7}" ry="${arm*.5}" fill="#a8714a"/><ellipse cx="${cx+bodyW+6}" cy="${bodyTop+24}" rx="${arm*.7}" ry="${arm*.5}" fill="#a8714a"/>`:""}
-   <g transform="translate(0 ${bodyTop-50})">
-    <circle cx="${cx-26}" cy="18" r="13" fill="${C.fur}"/><circle cx="${cx+26}" cy="18" r="13" fill="${C.fur}"/>
-    <circle cx="${cx-26}" cy="18" r="7" fill="${C.belly}"/><circle cx="${cx+26}" cy="18" r="7" fill="${C.belly}"/>
-    <ellipse cx="${cx}" cy="40" rx="${33+w*2}" ry="${31+w}" fill="${C.fur}"/>
-    <ellipse cx="${cx}" cy="50" rx="15" ry="11" fill="${C.belly}"/>
-    <g class="blink"><ellipse cx="${cx-12}" cy="36" rx="5" ry="6.5" fill="${C.ink}"/><ellipse cx="${cx+12}" cy="36" rx="5" ry="6.5" fill="${C.ink}"/>
-    <circle cx="${cx-10.5}" cy="33.5" r="2" fill="#fff"/><circle cx="${cx+13.5}" cy="33.5" r="2" fill="#fff"/></g>
-    <ellipse cx="${cx}" cy="46" rx="5" ry="3.6" fill="${C.ink}"/>
-    <path d="M${cx-6} 52 q6 5 12 0" stroke="${C.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="${cx-22}" cy="48" rx="5" ry="3" fill="${C.pink}" opacity=".45"/><ellipse cx="${cx+22}" cy="48" rx="5" ry="3" fill="${C.pink}" opacity=".45"/>
-    <ellipse cx="${cx-14}" cy="20" rx="9" ry="4" fill="#fff" opacity=".28" transform="rotate(-20 ${cx-14} 20)"/>
-   </g>
+const C={fur:"#9a5b34",furS:"#7a4424",furL:"#b8784c",belly:"#f6d3a4",bellyS:"#e5b47f",ink:"#2b1a10",nose:"#3a2414",pink:"#ff7aa8"};
+// w: Breite 0..2, f: Fett 0..2, m: Muskeln 0..2, h: Größe 0..2
+function teddy({w,f,m,h}){
+  const s=[0.92,1,1.08][h];
+  const tw=[46,54,64][Math.max(w,f)]+m*6;          // halbe Rumpfbreite unten
+  const sh=[38,44,48][w]+m*14;                       // halbe Schulterbreite
+  const by=[0,6,14][f];                              // Bauch nach vorn/unten
+  const top=128, bot=222, cx=100;
+  const torso=`M${cx-sh} ${top+8} C ${cx-sh-4} ${top+40}, ${cx-tw-by} ${bot-34}, ${cx-tw+6} ${bot-6}
+     Q ${cx} ${bot+8+by*.6} ${cx+tw-6} ${bot-6} C ${cx+tw+by} ${bot-34}, ${cx+sh+4} ${top+40}, ${cx+sh} ${top+8}
+     Q ${cx} ${top-12} ${cx-sh} ${top+8}Z`;
+  const bellyW=[22,28,38][f]+(m?2:0), bellyH=[34,38,44][f];
+  const armW=[13,15,17][w]+m*7;
+  let arms;
+  if(m===2){ // Flex-Pose
+    arms=`<path d="M${cx-sh+6} ${top+16} Q ${cx-sh-30} ${top+20} ${cx-sh-34} ${top-14}" stroke="${C.fur}" stroke-width="${armW*2}" fill="none" stroke-linecap="round"/>
+      <path d="M${cx+sh-6} ${top+16} Q ${cx+sh+30} ${top+20} ${cx+sh+34} ${top-14}" stroke="${C.fur}" stroke-width="${armW*2}" fill="none" stroke-linecap="round"/>
+      <ellipse cx="${cx-sh-18}" cy="${top+6}" rx="${armW*.95}" ry="${armW*.75}" fill="${C.furL}"/><ellipse cx="${cx+sh+18}" cy="${top+6}" rx="${armW*.95}" ry="${armW*.75}" fill="${C.furL}"/>
+      <ellipse cx="${cx-sh-22}" cy="${top+1}" rx="${armW*.4}" ry="${armW*.22}" fill="#fff" opacity=".35"/><ellipse cx="${cx+sh+14}" cy="${top+1}" rx="${armW*.4}" ry="${armW*.22}" fill="#fff" opacity=".35"/>
+      <circle cx="${cx-sh-34}" cy="${top-18}" r="${armW*.95}" fill="${C.furS}"/><circle cx="${cx+sh+34}" cy="${top-18}" r="${armW*.95}" fill="${C.furS}"/>`;
+  } else {
+    const ay=top+18, drop=60*s-f*4;
+    arms=`<path d="M${cx-sh+6} ${ay} Q ${cx-sh-16-f*4} ${ay+drop*.5} ${cx-sh-6-f*4} ${ay+drop}" stroke="${C.fur}" stroke-width="${armW*2}" fill="none" stroke-linecap="round"/>
+      <path d="M${cx+sh-6} ${ay} Q ${cx+sh+16+f*4} ${ay+drop*.5} ${cx+sh+6+f*4} ${ay+drop}" stroke="${C.fur}" stroke-width="${armW*2}" fill="none" stroke-linecap="round"/>
+      <circle cx="${cx-sh-6-f*4}" cy="${ay+drop}" r="${armW}" fill="${C.furS}"/><circle cx="${cx+sh+6+f*4}" cy="${ay+drop}" r="${armW}" fill="${C.furS}"/>`;
+  }
+  const abs=m===2?[0,1,2].map(r=>[-1,1].map(sd=>`<rect x="${cx+sd*9-(sd<0?14:0)+(sd<0?5:-5)}" y="${top+44+r*15}" width="14" height="12" rx="5" fill="${C.bellyS}"/>`).join("")).join(""):
+           m===1?`<path d="M${cx} ${top+44} v34" stroke="${C.bellyS}" stroke-width="3" stroke-linecap="round"/><path d="M${cx-12} ${top+60} h24" stroke="${C.bellyS}" stroke-width="3" stroke-linecap="round"/>`:"";
+  const pecs=m===2?`<path d="M${cx-30} ${top+24} q15 14 30 2 q15 12 30 -2" stroke="${C.furS}" stroke-width="4" fill="none" stroke-linecap="round"/>`:"";
+  const head=`<g transform="translate(${cx} ${top-34}) scale(${1+w*0.03})">
+    <circle cx="-38" cy="-36" r="19" fill="${C.fur}"/><circle cx="38" cy="-36" r="19" fill="${C.fur}"/>
+    <circle cx="-38" cy="-36" r="10" fill="${C.belly}"/><circle cx="38" cy="-36" r="10" fill="${C.belly}"/>
+    <ellipse cx="0" cy="0" rx="${56+f*3}" ry="${50+f*2}" fill="${C.fur}"/>
+    <path d="M-${56+f*3} 6 A ${56+f*3} ${50+f*2} 0 0 0 ${56+f*3} 6 Q 0 34 -${56+f*3} 6Z" fill="${C.furS}" opacity=".35"/>
+    <ellipse cx="-19" cy="-8" rx="16" ry="18" fill="#fff"/><ellipse cx="19" cy="-8" rx="16" ry="18" fill="#fff"/>
+    <ellipse cx="-16" cy="-6" rx="8.5" ry="11" fill="${C.ink}"/><ellipse cx="16" cy="-6" rx="8.5" ry="11" fill="${C.ink}"/>
+    <circle cx="-13" cy="-11" r="3.4" fill="#fff"/><circle cx="19" cy="-11" r="3.4" fill="#fff"/>
+    ${m===2?`<path d="M-34 -28 l18 6 M34 -28 l-18 6" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>`:""}
+    <ellipse cx="0" cy="22" rx="24" ry="17" fill="${C.belly}"/>
+    <ellipse cx="0" cy="14" rx="9" ry="6.5" fill="${C.nose}"/><ellipse cx="-3" cy="12" rx="3" ry="1.8" fill="#fff" opacity=".5"/>
+    ${m===2?`<path d="M-11 25 q11 9 22 0 z" fill="${C.ink}"/><path d="M-8 26 h16" stroke="#fff" stroke-width="3"/>`:`<path d="M-9 25 q9 9 18 0" stroke="${C.ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`}
+    <ellipse cx="-40" cy="14" rx="9" ry="5.5" fill="${C.pink}" opacity=".5"/><ellipse cx="40" cy="14" rx="9" ry="5.5" fill="${C.pink}" opacity=".5"/>
+    <ellipse cx="-24" cy="-38" rx="14" ry="6" fill="#fff" opacity=".22" transform="rotate(-18 -24 -38)"/>
+  </g>`;
+  return `<svg viewBox="-34 -40 268 290"><ellipse cx="${cx}" cy="${bot+12}" rx="${tw+20}" ry="9" fill="#000" opacity=".08"/>
+  <g class="bob" transform="translate(${cx} ${bot}) scale(${s}) translate(${-cx} ${-bot})">
+    <ellipse cx="${cx-tw*.55}" cy="${bot+2}" rx="${20+w*2}" ry="11" fill="${C.furS}"/><ellipse cx="${cx+tw*.55}" cy="${bot+2}" rx="${20+w*2}" ry="11" fill="${C.furS}"/>
+    <path d="${torso}" fill="${C.fur}"/>
+    <path d="M${cx-tw+4} ${bot-14} Q ${cx} ${bot+10+by*.6} ${cx+tw-4} ${bot-14} Q ${cx} ${bot-2} ${cx-tw+4} ${bot-14}Z" fill="${C.furS}" opacity=".45"/>
+    <ellipse cx="${cx}" cy="${top+58+by*.7}" rx="${bellyW}" ry="${bellyH}" fill="${C.belly}"/>
+    ${abs}${pecs}${arms}${head}
   </g></svg>`;
 }
-const list=[["Schlank","klein · leicht · wenig Fett",{h:0,w:0,f:0,m:0}],["Normal","mittel · normal · normal",{h:1,w:1,f:1,m:0}],["Pummelig","mittel · schwerer · mehr Fett",{h:1,w:2,f:2,m:0}],["Muskulös","groß · schwerer · wenig Fett",{h:2,w:2,f:0,m:2}]];
+const list=[["Schlank","klein · leicht",{w:0,f:0,m:0,h:0}],["Normal","mittel · normal",{w:1,f:1,m:0,h:1}],["Pummelig","schwerer · mehr Fett",{w:2,f:2,m:0,h:1}],["Muskulös","groß · viel Muskeln",{w:2,f:0,m:2,h:2}]];
 document.getElementById("grid").innerHTML=list.map(([t,s,p])=>`<div class="card">${teddy(p)}<b>${t}</b><small>${s}</small></div>`).join("");
 </script></body></html>
