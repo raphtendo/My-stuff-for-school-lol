@@ -124,7 +124,7 @@ h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1;margi
     </div>
     <div class="list" id="list"></div>
     <div class="foot">
-      <span>Die Route geht vom südlichsten Ort immer zum nächsten bis ganz in den Norden. „Luftlinie“ ist der direkte Weg, „Straße“ der schnellste Weg über Straßen und Autobahnen (Fahrtrichtung und Straßenseite egal). Grau ist die ganze Strecke, pink das Stück bis zum nächsten Laden.</span>
+      <span>Die Route geht vom südlichsten Ort immer zum nächsten bis ganz in den Norden. „Luftlinie“ ist der direkte Weg, „Straße“ der schnellste Weg über Straßen und Autobahnen (Fahrtrichtung und Straßenseite egal). Bei „Straße“ ist die ganze Strecke grau und das Stück bis zum nächsten Laden pink.</span>
       <span>Orte: <a href="https://www.gtabase.com/de/gta-6/karte/" target="_blank" rel="noopener">GTABase-Karte</a>, Stand __DATE__ · Kartenbild: gtadb.org &amp; Mitwirkende, CC BY 4.0</span>
       <span class="save" id="save">Auf diesem Gerät gespeichert</span>
     </div>
@@ -198,7 +198,9 @@ function popupHtml(s,i){
 function drawMap(){
   layer.clearLayers();markers={};
   const nxt=nextStop();
-  if(mode==="route"&&route.length>1){
+  if(mode==="route"&&route.length>1&&!(weg==="road"&&ROAD)){
+    L.polyline(route.map(s=>ll(s.x,s.y)),{color:"#ff5fa2",weight:3,opacity:.85,dashArray:"6 8",interactive:false}).addTo(layer);
+  }else if(mode==="route"&&route.length>1){
     const legs=[];for(let i=1;i<route.length;i++)legs.push(leg(route[i-1],route[i]));
     L.polyline(legs,{color:"#c9cbd6",weight:3,opacity:.4,interactive:false}).addTo(layer);
     const ni=nxt?route.indexOf(nxt):-1;
