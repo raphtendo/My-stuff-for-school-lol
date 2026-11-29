@@ -160,3 +160,17 @@ Je länger jemand dabei ist, desto mehr hat er „investiert“, und desto eher 
 - **Kein Druck zu Übertraining**, kein Kalorien-Zählen als Pflicht, keine Körper-Ranglisten. Ligen gibt es nur für Punkte.
 - Bei Krankheit: Pause ohne Streak-Verlust.
 - Das schützt Nutzer **und** die App: Gesundheits-Apps, die schaden, bekommen schlechte Bewertungen und schlechte Presse.
+
+## 7. Entscheidungen (vom Gründer festgelegt)
+| # | Duolingo | Talilulu |
+|---|---|---|
+| 1 | Ein Fach: Sprachen | **Fitness & Gesundheit** |
+| 2 | Direkter Nutzen: mehr Geld | **Bewegung bringt ein besseres Leben** |
+| 3 | Alles gratis | **Alles gratis, leicht zu benutzen, funktional für alle** |
+| 4 | Werbung + Abo | gleich |
+| 5 | Spiel-Tricks | gleich |
+| 6 | Streak | gleich |
+| 7 | Benachrichtigungen (24 h, KI) | gleich |
+| 8 | Maskottchen Duo | gleich, **deshalb muss der Teddy richtig ansprechend werden** |
+| 9 | 80–90 % reichen | gleich: Spaß wie ein Spiel, den Rest bringt das eigene Ziel |
+| 10 | Wiederholung | gleich |
