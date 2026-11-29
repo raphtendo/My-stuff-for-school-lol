@@ -121,5 +121,9 @@
       "exact": false
     }
   },
-  "outfit_items": "daten/outfit_items.json"
+  "outfit_items": "daten/outfit_items.json",
+  "extra_orte": [
+    "haircut",
+    "tattoo"
+  ]
 }
