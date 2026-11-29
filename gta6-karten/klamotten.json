@@ -126,5 +126,6 @@
     "haircut",
     "tattoo"
   ],
-  "frisuren": "daten/frisuren.json"
+  "frisuren": "daten/frisuren.json",
+  "claude_url": "https://claude.ai/artifact/9ZHqrSmfHg2Awe6YibsMMm"
 }
