@@ -149,6 +149,8 @@ html{overflow:hidden}
 .piece.miss .nm{color:var(--muted)}
 .piece .hd{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0;width:100%}
 .piece .hd .tx{flex:1;min-width:0}
+.piece .thumb{flex:none;width:56px;height:56px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:22px}
+.piece .thumb canvas{width:100%;height:100%;display:block}
 .piece .hd .chev{color:var(--muted);transition:transform .2s}
 .piece.open .hd .chev{transform:rotate(90deg)}
 .piece .det{display:none;flex-direction:column;gap:8px;padding-top:4px}
@@ -632,6 +634,21 @@ function showPlaces(cat){
     L.marker(ll(p.x,p.y),{icon,title:p.n}).bindPopup(()=>{const d=document.createElement("div");d.className="pop";const b=document.createElement("b");b.textContent=p.n;d.appendChild(b);return d}).addTo(extraLayer)});
   if(pts.length)map.flyToBounds(L.latLngBounds(pts.map(p=>ll(p.x,p.y))),{padding:[30,30],duration:1})
 }
+function thumbFor(box){
+  const w=document.createElement("div");w.className="thumb";w.textContent="👕";
+  const img=$("fitImg");
+  if(!Array.isArray(box)||box.length!==4||!img.naturalWidth)return w;
+  let [x,y,bw,bh]=box.map(Number);if([x,y,bw,bh].some(v=>!isFinite(v)))return w;
+  const pad=.08;x-=bw*pad;y-=bh*pad;bw*=1+2*pad;bh*=1+2*pad;
+  const W=img.naturalWidth,H=img.naturalHeight;
+  let sx=Math.max(0,x*W),sy=Math.max(0,y*H),sw=Math.min(W-sx,bw*W),sh=Math.min(H-sy,bh*H);
+  if(sw<4||sh<4)return w;
+  const s=Math.max(sw,sh);sx=Math.max(0,Math.min(W-s,sx+sw/2-s/2));sy=Math.max(0,Math.min(H-s,sy+sh/2-s/2));
+  const side=Math.min(s,W,H);
+  const c=document.createElement("canvas");c.width=112;c.height=112;
+  try{c.getContext("2d").drawImage(img,sx,sy,side,side,0,0,112,112);w.textContent="";w.appendChild(c)}catch(e){}
+  return w;
+}
 function sectionTitle(txt){const h=document.createElement("div");h.className="secttl";h.textContent=txt;return h}
 function renderPieces(list,hair,tattoos){
   const out=$("fitOut");out.textContent="";
@@ -645,7 +662,7 @@ function renderPieces(list,hair,tattoos){
     const tx=document.createElement("div");tx.className="tx";
     const slot=document.createElement("div");slot.className="slot";slot.textContent=String(pc.slot||"")+(it&&pc.exact===false?" · "+tr("similar"):"");
     const nm=document.createElement("div");nm.className="nm";nm.textContent=it?it.n:String(pc.description||"");
-    tx.append(slot,nm);const ch=document.createElement("span");ch.className="chev";ch.textContent="›";hd.append(tx,ch);
+    tx.append(slot,nm);const ch=document.createElement("span");ch.className="chev";ch.textContent="›";hd.append(thumbFor(pc.box),tx,ch);
     const det=document.createElement("div");det.className="det";
     hd.onclick=()=>{const o=card.classList.toggle("open");hd.setAttribute("aria-expanded",String(o));sfx.click()};
     if(it){
@@ -687,7 +704,7 @@ $("fitGo").onclick=async()=>{
     "1) List every visible clothing piece and accessory (headwear, glasses, top, jacket, bottoms, shoes, jewelry, bags, watches).\n"+
     "For each, pick the MOST SIMILAR item from this CATALOG of GTA 6 items (format: id|name|category|character|store|colours). For a real photo, choose the closest look-alike. Use null only if nothing in the catalog is of the same type.\n"+
     "2) Describe the hairstyle in a few words.\n3) List visible tattoos with placement.\n"+
-    "Reply with JSON only: {\"pieces\":[{\"slot\":\"short slot name in "+L2+"\",\"description\":\"short description in "+L2+"\",\"category\":\"catalog category name\",\"color\":\"colour\",\"id\":number|null,\"variant\":\"closest colour name from the catalog or null\",\"exact\":true if it is clearly the same item, false if only similar}],"+
+    "Reply with JSON only: {\"pieces\":[{\"slot\":\"short slot name in "+L2+"\",\"description\":\"short description in "+L2+"\",\"category\":\"catalog category name\",\"color\":\"colour\",\"id\":number|null,\"variant\":\"closest colour name from the catalog or null\",\"exact\":true if it is clearly the same item, false if only similar,\"box\":[x,y,w,h] tight bounding box of this piece in the image as fractions 0..1 of image width/height}],"+
     "\"hair\":{\"description\":\"in "+L2+"\"}|null,\"tattoos\":[{\"placement\":\"in "+L2+"\",\"description\":\"in "+L2+"\"}]}\n\nCATALOG:\n"+catalogText();
   try{
     const res=await SAMPLE.json(prompt,{images:[fitBlob],modelTier:"default"});
