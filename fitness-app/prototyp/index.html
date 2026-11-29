@@ -1,0 +1,597 @@
+<title>Talilulu Prototyp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: ein Handy-Bildschirm, mittig auf großen Bildschirmen, vollflächig auf dem Handy. Bewusst nur ein (helles) Farbschema wie die App. */
+:root{
+  --cream:#fff7ee; --cream-d:#f3e6d6; --paper:#ffffff;
+  --brown:#6b4226; --brown-d:#4a2c18; --ink:#3a2414; --muted:#8a7464;
+  --orange:#ff8a2a; --orange-d:#d96510;
+  --pink:#ff4f9a; --pink-d:#cc2f74;
+  --yellow:#ffc531; --yellow-d:#d69a00;
+  --lila:#a46bff; --lila-d:#7a43d6;
+  --blue:#4aa8ff; --blue-d:#2b7fd0;
+  --teal:#27c3b3; --teal-d:#159488;
+  --green:#2fbf71; --green-d:#1f9455;
+  --grey:#e6ddd3; --grey-d:#c9bcae;
+  --sky1:#7fd3ff; --sky2:#c8eeff;
+  --font:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--cream-d);color:var(--ink);font-family:var(--font);display:flex;justify-content:center;align-items:center;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.phone{width:100%;max-width:420px;height:100%;max-height:880px;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:520px){.phone{border-radius:36px;box-shadow:0 0 0 10px var(--brown-d),0 30px 60px rgba(74,44,24,.25)}body{padding-block:24px}}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+
+/* 3D-Knöpfe: flache Fläche + dunklere Unterkante */
+.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;letter-spacing:.02em;cursor:pointer;background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pink-d);transition:transform .08s,box-shadow .08s;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pink-d)}
+.btn.ghost{background:var(--paper);color:var(--brown);box-shadow:0 4px 0 var(--grey-d);border:2px solid var(--grey)}
+.btn.ghost:active{box-shadow:0 0 0 var(--grey-d)}
+.btn.orange{background:var(--orange);box-shadow:0 5px 0 var(--orange-d)}
+.btn:disabled{background:var(--grey);color:var(--muted);box-shadow:0 5px 0 var(--grey-d);cursor:default}
+.chip{border:2px solid var(--grey);background:var(--paper);border-radius:16px;padding:14px 16px;font-weight:800;font-size:16px;cursor:pointer;text-align:left;box-shadow:0 4px 0 var(--grey);display:flex;align-items:center;gap:12px;width:100%}
+.chip.on{border-color:var(--pink);background:#ffe9f2;box-shadow:0 4px 0 var(--pink);color:var(--pink-d)}
+.chip .dot{width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:26px;font-weight:900;color:var(--brown-d)}
+h2{font-size:20px;font-weight:900;color:var(--brown-d)}
+p{margin:0;line-height:1.45}
+.muted{color:var(--muted);font-weight:700}
+.card{background:var(--paper);border:2px solid var(--grey);border-radius:20px;padding:14px 16px}
+.label{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+input,select{font-family:inherit;font-size:17px;font-weight:800;color:var(--ink);border:2px solid var(--grey);border-radius:14px;padding:12px 14px;background:var(--paper);width:100%}
+.progress{height:16px;border-radius:99px;background:var(--grey);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:99px;box-shadow:inset 0 -4px 0 var(--green-d);transition:width .4s cubic-bezier(.3,1.5,.6,1)}
+
+/* Kopfzeile */
+.top{display:flex;align-items:center;gap:8px;padding:12px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--cream);border-bottom:2px solid var(--cream-d)}
+.stat{display:flex;align-items:center;gap:5px;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.stat svg{width:24px;height:24px}
+.demo{margin-left:auto;border:2px dashed var(--grey-d);background:transparent;border-radius:12px;padding:6px 10px;font-weight:900;font-size:13px;color:var(--muted);cursor:pointer}
+
+/* Wetter */
+.sky{position:relative;height:200px;border-radius:24px;overflow:hidden;flex:none;transition:background .8s}
+.sky .sun{position:absolute;right:24px;top:18px;width:62px;height:62px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 10px rgba(255,197,49,.25);animation:pulse 3s ease-in-out infinite;transition:opacity .8s}
+.cloud{position:absolute;height:26px;border-radius:20px;background:#fff;animation:drift 16s linear infinite}
+.cloud::before{content:"";position:absolute;width:44%;height:150%;left:20%;bottom:30%;border-radius:50%;background:inherit}
+.cloud.c1{width:84px;left:-100px;top:30px}.cloud.c2{width:60px;left:-70px;top:70px;animation-duration:22s;animation-delay:-9s}.cloud.c3{width:100px;left:-120px;top:14px;animation-duration:28s;animation-delay:-4s}
+.sky .teddy{position:absolute;left:4px;bottom:-14px;width:150px;height:150px}
+.bubble{position:absolute;left:150px;right:12px;top:auto;bottom:22px;background:#fff;border-radius:16px;padding:10px 12px;font-weight:800;font-size:14px;line-height:1.3}
+.bubble::before{content:"";position:absolute;left:-8px;bottom:18px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes drift{to{transform:translateX(560px)}}
+
+/* Tages-Pfad (nach oben) */
+.path{position:relative;height:300px;flex:none}
+.node{position:absolute;width:70px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;border:0}
+.node svg{width:28px;height:28px}
+.node.today{background:var(--pink);box-shadow:inset 0 -7px 0 var(--pink-d)}
+.node.done{background:var(--yellow);box-shadow:inset 0 -7px 0 var(--yellow-d)}
+.node.rest{background:var(--blue);box-shadow:inset 0 -7px 0 var(--blue-d)}
+.node.frozen{background:#9fdcff;box-shadow:inset 0 -7px 0 #5bb6ea}
+.node.miss{background:var(--grey);box-shadow:inset 0 -7px 0 var(--grey-d);color:var(--muted)}
+.node.lock{background:var(--grey);box-shadow:inset 0 -7px 0 var(--grey-d);color:var(--muted);opacity:.7}
+.node .gl{position:absolute;left:16%;top:14%;width:28%;height:18%;border-radius:50%;background:rgba(255,255,255,.5);transform:rotate(-18deg)}
+.ring{position:absolute;width:96px;height:96px;border-radius:50%;border:6px dashed rgba(255,79,154,.4);animation:spin 12s linear infinite}
+.tag{position:absolute;background:#fff;border:2px solid var(--grey);border-radius:12px;padding:4px 9px;font-weight:900;font-size:12px;color:var(--pink);white-space:nowrap}
+.trail{position:absolute;inset:0;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Aufgaben */
+.task{display:flex;align-items:center;gap:12px;border:0;border-radius:18px;padding:12px 14px;color:#fff;font-weight:900;font-size:16px;text-align:left;cursor:pointer;width:100%;transition:transform .08s}
+.task:active{transform:translateY(4px)}
+.task .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.25);display:grid;place-items:center;flex:none}
+.task .ic svg{width:24px;height:24px}
+.task small{display:block;font-weight:800;opacity:.85;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.task .chk{margin-left:auto;width:32px;height:32px;border-radius:50%;border:3px solid rgba(255,255,255,.7);flex:none;display:grid;place-items:center}
+.task.done .chk{background:#fff}
+.task.done{opacity:.6}
+.task.pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{40%{transform:scale(1.05)}}
+
+/* Tabs */
+.tabs{display:flex;justify-content:space-around;background:var(--paper);border-top:2px solid var(--grey);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));flex:none}
+.tab{border:0;background:transparent;border-radius:14px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:900;font-size:11px;color:var(--muted);cursor:pointer;min-width:56px}
+.tab svg{width:26px;height:26px}
+.tab.on{background:#ffe3cc;color:var(--orange-d);box-shadow:inset 0 0 0 2px var(--orange)}
+
+/* Overlays */
+.overlay{position:absolute;inset:0;background:var(--cream);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));text-align:center}
+.overlay .big{width:min(300px,80%);aspect-ratio:1;max-width:100%}
+.notif{position:absolute;left:10px;right:10px;top:10px;z-index:30;background:rgba(255,255,255,.97);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 10px 30px rgba(74,44,24,.25);transform:translateY(-140%);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.notif.show{transform:none}
+.notif .app{width:38px;height:38px;border-radius:10px;background:var(--orange);flex:none;overflow:hidden}
+.notif b{display:block;font-size:14px}
+.notif span{font-weight:700;font-size:14px;line-height:1.35}
+.notif .when{margin-left:auto;font-size:12px;color:var(--muted);font-weight:800;white-space:nowrap}
+
+/* Teddy lebt: atmen + blinzeln */
+.breathe{transform-origin:50% 97%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.015,.985)}}
+.blink{transform-origin:50% 34%;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.hop{animation:hop .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes hop{0%{transform:translateY(120%)}60%{transform:translateY(-8%)}100%{transform:none}}
+.rain i{position:absolute;width:4px;height:12px;border-radius:4px;background:var(--blue);animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translateY(0);opacity:1}to{transform:translateY(60px);opacity:0}}
+.fade-in{animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+
+/* Liga, Schlaf */
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:2px solid var(--cream-d);font-weight:800}
+.lrow.me{background:#ffe9f2;border-radius:14px;padding-inline:10px;color:var(--pink-d)}
+.lrow .pos{width:24px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.lrow .av{width:36px;height:36px;border-radius:50%;flex:none}
+.lrow .xp{margin-left:auto;font-variant-numeric:tabular-nums}
+.zone{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--green-d);padding:6px 4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal div{aspect-ratio:1;border-radius:8px;background:var(--grey);max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:800;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.plus{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border:0}
+.plus .label{color:rgba(255,255,255,.85)}
+.feat{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:15px}
+.feat svg{flex:none;width:22px;height:22px;margin-top:1px}
+.toggle{width:52px;height:30px;border-radius:99px;background:var(--grey);border:0;position:relative;cursor:pointer;flex:none}
+.toggle::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle.on{background:var(--green)}.toggle.on::after{left:25px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="phone" id="phone">
+  <div id="app" style="display:contents"></div>
+  <div class="notif" id="notif" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/* =========================================================
+   Talilulu Prototyp: alles, was wir geplant haben, in einer Datei.
+   Daten bleiben nur in diesem Browser (wie in der echten App nur auf dem Handy).
+   ========================================================= */
+const C={fur:"#a8683c",limb:"#93582f",mask:"#c98a5a",muzzle:"#f2d1a4",nose:"#3b2416",eye:"#ffffff",pupil:"#1f1410",feet:"#6f3d1f",star:"#ffc531",pink:"#ff5f9e",teal:"#27c3b3",green:"#2fbf71"};
+
+/* ---------- Speicher ---------- */
+const KEY="talilulu-proto-v1";
+const fresh=()=>({onboarded:false,teddy:"Teddy",goals:[],time:"3-4",age:"",height:"",weight:"",build:"normal",
+  day:0,hist:{},xp:0,plus:false,freezes:0,sleep:{},food:{},lastNotif:null,inactive:0,earned7:false,seenMiss:-1});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Icons (eigene, flach) ---------- */
+const I={
+ flame:`<svg viewBox="0 0 24 28"><path d="M12 1c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 0-4 1-8 2-11z" fill="#ff8a2a"/><path d="M12 13c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="#ffc531"/></svg>`,
+ flameOff:`<svg viewBox="0 0 24 28"><path d="M12 1c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 0-4 1-8 2-11z" fill="#d8cabb"/></svg>`,
+ bolt:`<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffc531"/></svg>`,
+ ice:`<svg viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M21 7 3 17" stroke="#4aa8ff" stroke-width="3" stroke-linecap="round"/></svg>`,
+ home:`<svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>`,
+ moon:`<svg viewBox="0 0 24 24"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z" fill="currentColor"/></svg>`,
+ food:`<svg viewBox="0 0 24 24"><path d="M6 2v8a2 2 0 0 0 2 2v10M10 2v8a2 2 0 0 1-2 2M17 2c-2 2-3 5-3 8h3v12" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ cup:`<svg viewBox="0 0 24 24"><path d="M7 3h10v4a5 5 0 0 1-10 0zM7 5H3a3 3 0 0 0 4 4M17 5h4a3 3 0 0 1-4 4M12 12v5M8 21h8l-1-4H9z" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>`,
+ bear:`<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3.5" fill="currentColor"/><circle cx="18" cy="6" r="3.5" fill="currentColor"/><circle cx="12" cy="13" r="8.5" fill="currentColor"/><circle cx="9" cy="12" r="1.4" fill="#fff"/><circle cx="15" cy="12" r="1.4" fill="#fff"/><ellipse cx="12" cy="16" rx="2" ry="1.4" fill="#fff"/></svg>`,
+ dumbbell:`<svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+ shoe:`<svg viewBox="0 0 24 24"><path d="M3 16c0-3 1-8 3-9l3 3 4-1c1 3 4 4 8 5v3H3z" fill="#fff"/></svg>`,
+ drop:`<svg viewBox="0 0 24 24"><path d="M12 2c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z" fill="#fff"/></svg>`,
+ spark:`<svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="#fff"/></svg>`,
+ bed:`<svg viewBox="0 0 24 24"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z" fill="#fff"/></svg>`,
+ leaf:`<svg viewBox="0 0 24 24"><path d="M4 20C4 9 10 4 21 3c0 11-6 17-15 17zM4 20l8-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`,
+ check:`<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#2fbf71" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ checkW:`<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ lock:`<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>`,
+ star:`<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#fff"/></svg>`,
+ zz:`<svg viewBox="0 0 24 24"><path d="M4 6h7l-7 8h7M13 12h6l-6 7h6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ tick:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2fbf71"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+
+/* ---------- Teddy (Modell 7, etwas pummeliger) ---------- */
+function teddySVG({mood="idle",m=0,build="normal",cls=""}={}){
+  const bw=build==="schlank"?.94:build==="kraeftig"?1.07:1;
+  const arm=40+m*10, bic=m>.15?`<ellipse cx="160" cy="330" rx="${18+m*10}" ry="${16+m*8}" fill="${C.limb}"/><ellipse cx="340" cy="330" rx="${18+m*10}" ry="${16+m*8}" fill="${C.limb}"/>`:"";
+  let eyes,extra="",headY=0,armL="M206 274 Q 166 322 170 386",armR="M294 274 Q 334 322 330 386",hl=[170,392],hr=[330,392];
+  if(mood==="happy"){
+    eyes=`<path d="M184 170 q28 -32 56 0" stroke="${C.pupil}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M260 170 q28 -32 56 0" stroke="${C.pupil}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+    extra=`<path d="M232 238 Q250 262 268 238 Z" fill="${C.nose}"/>`;
+    armL="M206 274 L 150 230 L 120 160";armR="M294 274 L 350 230 L 380 160";hl=[120,156];hr=[380,156];
+  }else if(mood==="sad"){
+    eyes=`<g class="blink"><ellipse cx="212" cy="172" rx="33" ry="34" fill="${C.eye}"/><ellipse cx="288" cy="172" rx="33" ry="34" fill="${C.eye}"/>
+      <ellipse cx="214" cy="186" rx="14" ry="18" fill="${C.pupil}"/><ellipse cx="286" cy="186" rx="14" ry="18" fill="${C.pupil}"/></g>
+      <path d="M180 134 L 236 146" stroke="${C.nose}" stroke-width="8" stroke-linecap="round"/><path d="M320 134 L 264 146" stroke="${C.nose}" stroke-width="8" stroke-linecap="round"/>`;
+    headY=10;
+  }else if(mood==="shrug"){
+    eyes=`<g class="blink"><ellipse cx="212" cy="168" rx="33" ry="38" fill="${C.eye}"/><ellipse cx="288" cy="168" rx="33" ry="38" fill="${C.eye}"/>
+      <ellipse cx="222" cy="170" rx="15" ry="22" fill="${C.pupil}"/><ellipse cx="282" cy="170" rx="15" ry="22" fill="${C.pupil}"/>
+      <circle cx="215" cy="158" r="7" fill="${C.eye}"/><circle cx="275" cy="158" r="7" fill="${C.eye}"/></g>`;
+    extra=`<path d="M236 240 Q250 250 264 240" stroke="${C.nose}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    armL="M206 274 L 130 300 L 110 240";armR="M294 274 L 370 300 L 390 240";hl=[110,236];hr=[390,236];
+  }else{
+    eyes=`<g class="blink"><ellipse cx="212" cy="168" rx="33" ry="38" fill="${C.eye}"/><ellipse cx="288" cy="168" rx="33" ry="38" fill="${C.eye}"/>
+      <ellipse cx="220" cy="176" rx="15" ry="22" fill="${C.pupil}"/><ellipse cx="280" cy="176" rx="15" ry="22" fill="${C.pupil}"/>
+      <circle cx="213" cy="163" r="7" fill="${C.eye}"/><circle cx="273" cy="163" r="7" fill="${C.eye}"/></g>`;
+  }
+  const armsSVG=`<path d="${armL}" stroke="${C.limb}" stroke-width="${arm}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${hl[0]}" cy="${hl[1]}" r="${22+m*4}" fill="${C.feet}"/>
+    <path d="${armR}" stroke="${C.limb}" stroke-width="${arm}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${hr[0]}" cy="${hr[1]}" r="${22+m*4}" fill="${C.feet}"/>`;
+  return `<svg class="${cls}" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${S.teddy}">
+   <g class="breathe"><g transform="translate(250 0) scale(${bw} 1) translate(-250 0)">
+   <path d="M204 252 C 176 266, 140 322, 140 364 C 140 396, 160 414, 180 424 L 180 452 Q 180 472 210 472 Q 240 472 240 452 L 240 430 Q 250 424 260 430 L 260 452 Q 260 472 290 472 Q 320 472 320 452 L 320 424 C 340 414, 360 396, 360 364 C 360 322, 324 266, 296 252 Z" fill="${C.fur}"/>
+   <ellipse cx="250" cy="354" rx="64" ry="48" fill="${C.muzzle}"/>
+   <rect x="166" y="458" width="84" height="27" rx="13.5" fill="${C.feet}"/><rect x="250" y="458" width="84" height="27" rx="13.5" fill="${C.feet}"/>
+   ${mood==="happy"||mood==="shrug"?"":bic}${armsSVG}</g>
+   <g transform="translate(0 ${headY})">
+   <circle cx="160" cy="76" r="41" fill="${C.fur}"/><circle cx="160" cy="76" r="20" fill="${C.muzzle}"/>
+   <circle cx="340" cy="76" r="41" fill="${C.fur}"/><circle cx="340" cy="76" r="20" fill="${C.muzzle}"/>
+   <circle cx="250" cy="160" r="112" fill="${C.fur}"/>
+   <g transform="translate(250 172) scale(1.12) translate(-250 -172)">
+     <path d="M170 168 C 170 120, 236 116, 250 142 C 264 116, 330 120, 330 168 C 330 214, 290 232, 250 222 C 210 232, 170 214, 170 168 Z" fill="${C.mask}"/>
+     ${eyes}
+     <ellipse cx="250" cy="226" rx="35" ry="24" fill="${C.muzzle}"/>
+     <path d="M236 212 Q 250 204 264 212 Q 266 224 250 228 Q 234 224 236 212 Z" fill="${C.nose}"/>
+     ${extra}
+   </g></g></g></svg>`;
+}
+
+/* ---------- Erfolgs-Animation (2 s, aus teddy-animation.html) ---------- */
+const E={inOut:t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,out:t=>1-Math.pow(1-t,3),in:t=>t*t*t,lin:t=>t,
+  back:t=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}};
+function track(k){return t=>{if(t<=k[0][0])return k[0][1];for(let i=0;i<k.length-1;i++){const[a,va,e]=k[i],[b,vb]=k[i+1];if(t<=b){const u=(t-a)/(b-a);return va+(vb-va)*E[e||"inOut"](u)}}return k[k.length-1][1]}}
+const T={
+ y:track([[0,0],[.16,0,"out"],[.42,-92,"out"],[.52,-97,"in"],[.74,0,"lin"],[2,0]]),
+ sx:track([[0,1],[.16,1.12,"out"],[.24,.92,"out"],[.48,.97,"in"],[.74,.97,"lin"],[.78,1.16,"out"],[.96,.97,"back"],[1.12,1,"lin"],[2,1]]),
+ sy:track([[0,1],[.16,.86,"out"],[.24,1.12,"out"],[.48,1.03,"in"],[.74,1.04,"lin"],[.78,.82,"out"],[.96,1.04,"back"],[1.12,1,"lin"],[2,1]]),
+ au:track([[0,104],[.16,122,"out"],[.3,206,"out"],[.74,206,"inOut"],[.92,184,"back"],[2,184]]),
+ af:track([[0,94],[.16,112,"out"],[.3,244,"out"],[.74,244,"inOut"],[.92,268,"back"],[1.22,268,"inOut"],[1.32,286,"out"],[1.44,266,"back"],[1.56,286,"out"],[1.68,268,"back"],[2,268]]),
+ flex:track([[0,0],[.78,0,"out"],[.96,1,"back"],[1.32,1.15,"out"],[1.44,1,"inOut"],[1.56,1.15,"out"],[1.68,1,"inOut"],[2,1]]),
+ happy:track([[0,0],[.2,0,"out"],[.3,1],[1.72,1,"out"],[1.8,0],[2,0]]),
+ blink:track([[0,0],[1.84,0,"in"],[1.88,1,"out"],[1.94,0],[2,0]]),
+ burst:track([[0,0],[.42,0,"out"],[1.05,1],[2,1]]),
+ text:track([[0,0],[.9,0,"back"],[1.08,1],[2,1]])
+};
+const rad=d=>d*Math.PI/180;
+function animArm(sx,sy,au,af,side,flex,th){const a1=side<0?au:180-au,a2=side<0?af:180-af;const ex=sx+Math.cos(rad(a1))*80,ey=sy+Math.sin(rad(a1))*80,hx=ex+Math.cos(rad(a2))*62,hy=ey+Math.sin(rad(a2))*62,mx=(sx+ex)/2,my=(sy+ey)/2;
+  return `<path d="M${sx} ${sy} L${ex} ${ey} L${hx} ${hy}" stroke="${C.limb}" stroke-width="${th}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${flex>.02?`<ellipse cx="${mx}" cy="${my-6*flex}" rx="${24+12*flex}" ry="${18+14*flex}" fill="${C.limb}"/>`:""}<circle cx="${hx}" cy="${hy}" r="${23+6*flex}" fill="${C.feet}"/>`}
+function animEyes(h,b){if(h>.5)return `<path d="M184 170 q28 -32 56 0" stroke="${C.pupil}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M260 170 q28 -32 56 0" stroke="${C.pupil}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  const ry=38*(1-b*.92);return `<ellipse cx="212" cy="168" rx="33" ry="${ry}" fill="#fff"/><ellipse cx="288" cy="168" rx="33" ry="${ry}" fill="#fff"/>${b<.6?`<ellipse cx="220" cy="176" rx="15" ry="${22*(1-b)}" fill="${C.pupil}"/><ellipse cx="280" cy="176" rx="15" ry="${22*(1-b)}" fill="${C.pupil}"/><circle cx="213" cy="163" r="7" fill="#fff"/><circle cx="273" cy="163" r="7" fill="#fff"/>`:""}`}
+function star4(x,y,s,c=C.star,r=0){return `<path transform="rotate(${r} ${x} ${y})" d="M${x} ${y-s} Q${x+s*.2} ${y-s*.2} ${x+s} ${y} Q${x+s*.2} ${y+s*.2} ${x} ${y+s} Q${x-s*.2} ${y+s*.2} ${x-s} ${y} Q${x-s*.2} ${y-s*.2} ${x} ${y-s}Z" fill="${c}"/>`}
+const PARTS=[...Array(14)].map((_,i)=>({a:i/14*Math.PI*2+.3,r:150+(i%3)*30,c:[C.star,C.pink,C.teal,C.star][i%4],k:i%2?"rect":"star",s:10+(i%3)*4}));
+function animFrame(t){
+  const y=T.y(t),sx=T.sx(t),sy=T.sy(t),au=T.au(t),af=T.af(t),fl=T.flex(t),h=T.happy(t),b=T.blink(t),bu=T.burst(t),tx=T.text(t);
+  const vy=T.y(Math.max(0,t-.06))-y,lag=Math.max(-14,Math.min(14,vy*.35));
+  const ear=Math.sin(t*22)*Math.min(1,Math.abs(vy)/10)*10+(t>.74&&t<1.1?Math.sin((t-.74)*30)*8*(1.1-t)/.36:0);
+  const sh=1-Math.min(.5,Math.abs(y)/240);let parts="";
+  if(bu>0&&bu<1)PARTS.forEach(p=>{const r=p.r*E.out(bu),x=250+Math.cos(p.a)*r,yy=250+y*.4+Math.sin(p.a)*r*.8;parts+=`<g opacity="${1-bu}">${p.k==="star"?star4(x,yy,p.s*(1-bu*.4),p.c,bu*90):`<rect x="${x}" y="${yy}" width="${p.s+4}" height="${p.s/2+2}" rx="3" fill="${p.c}" transform="rotate(${bu*200+p.a*57} ${x} ${yy})"/>`}</g>`});
+  const tw=t>1?Math.min(1,(t-1)/.15):0,pu=1+Math.sin(t*14)*.12;
+  const spk=tw?star4(70,150,22*tw*pu)+star4(430,150,18*tw*(2-pu))+star4(110,80,12*tw*pu)+star4(400,90,10*tw):"";
+  const txt=tx>0?`<g transform="translate(250 44) scale(${tx})"><text x="0" y="12" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="44" fill="${C.green}">Geschafft!</text></g>`:"";
+  const body=`<path d="M204 252 C 176 266, 140 322, 140 364 C 140 396, 160 414, 180 424 L 180 452 Q 180 472 210 472 Q 240 472 240 452 L 240 430 Q 250 424 260 430 L 260 452 Q 260 472 290 472 Q 320 472 320 452 L 320 424 C 340 414, 360 396, 360 364 C 360 322, 324 266, 296 252 Z" fill="${C.fur}"/><ellipse cx="250" cy="354" rx="64" ry="48" fill="${C.muzzle}"/><rect x="166" y="458" width="84" height="27" rx="13.5" fill="${C.feet}"/><rect x="250" y="458" width="84" height="27" rx="13.5" fill="${C.feet}"/>`;
+  const head=`<g transform="translate(0 ${lag})"><g transform="rotate(${-ear} 160 112)"><circle cx="160" cy="76" r="41" fill="${C.fur}"/><circle cx="160" cy="76" r="20" fill="${C.muzzle}"/></g><g transform="rotate(${ear} 340 112)"><circle cx="340" cy="76" r="41" fill="${C.fur}"/><circle cx="340" cy="76" r="20" fill="${C.muzzle}"/></g><circle cx="250" cy="160" r="112" fill="${C.fur}"/><g transform="translate(250 172) scale(1.12) translate(-250 -172)"><path d="M170 168 C 170 120, 236 116, 250 142 C 264 116, 330 120, 330 168 C 330 214, 290 232, 250 222 C 210 232, 170 214, 170 168 Z" fill="${C.mask}"/>${animEyes(h,b)}<ellipse cx="250" cy="226" rx="35" ry="24" fill="${C.muzzle}"/><path d="M236 212 Q 250 204 264 212 Q 266 224 250 228 Q 234 224 236 212 Z" fill="${C.nose}"/>${h>.5?`<path d="M232 238 Q250 262 268 238 Z" fill="${C.nose}"/>`:""}</g></g>`;
+  return `${txt}<g transform="translate(250 492) scale(.74) translate(-250 -492)">${spk}<ellipse cx="250" cy="487" rx="${120*sh}" ry="${11*sh}" fill="#000" opacity="${.08*sh+.02}"/>${parts}<g transform="translate(250 485) scale(${sx} ${sy}) translate(-250 -485) translate(0 ${y})">${body}${animArm(204,280,au,af,-1,fl,42)}${animArm(296,280,au,af,1,fl,42)}${head}</g></g>`;
+}
+
+/* ---------- Ton: kleine Sounds (Web Audio, nur nach Tippen) ---------- */
+let AC=null;
+function beep(notes){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;notes.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
+const sfx={tap:()=>beep([[660,.08]]),check:()=>beep([[784,.09],[1047,.14]]),win:()=>beep([[523,.12],[659,.12],[784,.12],[1047,.3]]),sad:()=>beep([[392,.18],[330,.3]])};
+
+/* ---------- Ziele & Aufgaben ---------- */
+const GOALS=[
+ {id:"muskeln",want:"Muskeln aufbauen",name:"Muskeln aufbauen",col:"yellow",ic:"dumbbell"},
+ {id:"fett",want:"Fett verlieren",name:"Fett verlieren",col:"orange",ic:"shoe"},
+ {id:"bewegen",want:"dich mehr bewegen",name:"Mehr bewegen",col:"teal",ic:"shoe"},
+ {id:"schlaf",want:"besser schlafen",name:"Besser schlafen",col:"blue",ic:"bed"},
+ {id:"aussehen",want:"besser aussehen",name:"Besser aussehen",col:"lila",ic:"spark"},
+ {id:"gesund",want:"gesünder leben",name:"Gesünder leben",col:"green",ic:"leaf"},
+];
+const POOL={
+ muskeln:[["Kraft","10 Liegestütze (Knie okay!)"],["Kraft","3 × 12 Kniebeugen"],["Kraft","30 Sek. Plank, 3 Mal"],["Kraft","Gym: Push-Tag"],["Kraft","12 Ausfallschritte pro Bein"]],
+ fett:[["Bewegung","20 Min. zügig gehen"],["Bewegung","6.000 Schritte"],["Bewegung","Treppe statt Aufzug"],["Bewegung","10 Min. Seilspringen oder Hampelmann"]],
+ bewegen:[["Bewegung","15 Min. Spaziergang"],["Bewegung","5 Min. Dehnen"],["Bewegung","1 Lied lang tanzen"],["Bewegung","4.000 Schritte"]],
+ schlaf:[["Schlaf","Vor 23 Uhr ins Bett"],["Schlaf","30 Min. vorm Schlafen kein Handy"],["Schlaf","Zimmer kurz lüften"]],
+ aussehen:[["Aussehen","Gesicht waschen + eincremen"],["Aussehen","Aufrecht sitzen: 3× dran denken"],["Aussehen","Sonnencreme drauf"]],
+ gesund:[["Gesundheit","2 Gläser Wasser extra"],["Gesundheit","1 Portion Obst oder Gemüse"],["Gesundheit","Protein zum Mittag"]],
+};
+const COL={yellow:["--yellow","--yellow-d"],orange:["--orange","--orange-d"],teal:["--teal","--teal-d"],blue:["--blue","--blue-d"],lila:["--lila","--lila-d"],green:["--green","--green-d"]};
+function tasksFor(d){
+  const g=S.goals.length?S.goals:["bewegen","gesund"];
+  const list=[];let i=0;
+  while(list.length<3&&i<12){const gid=g[(d+i)%g.length],p=POOL[gid];const [cat,txt]=p[(d*3+i)%p.length];
+    if(!list.some(x=>x.txt===txt)){const go=GOALS.find(x=>x.id===gid);list.push({id:gid+":"+txt,cat,txt,col:go.col,ic:go.ic})}i++}
+  // eine Gesundheits-Mini-Aufgabe ist immer dabei, wenn Platz
+  if(!list.some(x=>x.cat==="Gesundheit")&&list.length===3){const go=GOALS[5];list[2]={id:"gesund:2 Gläser Wasser extra",cat:"Gesundheit",txt:"2 Gläser Wasser extra",col:go.col,ic:go.ic}}
+  return list;
+}
+const H=d=>S.hist[d]||(S.hist[d]={done:[],rest:false,frozen:false});
+const dayOk=d=>{const h=S.hist[d];if(!h)return false;return h.rest||h.frozen||h.done.length>=3};
+function streak(){let s=0,d=S.day;if(!dayOk(d))d--;while(d>=0&&dayOk(d)){s++;d--}return s}
+function restUsed(){let n=0;for(let d=S.day-6;d<=S.day;d++)if(S.hist[d]&&S.hist[d].rest)n++;return n}
+const REST_MAX=2;
+function weather(){const start=Math.max(0,S.day-6);let ok=0,n=0;for(let d=start;d<S.day;d++){n++;if(dayOk(d))ok++}
+  const today=S.hist[S.day]?(S.hist[S.day].rest?1:S.hist[S.day].done.length/3):0;
+  const r=n?(ok+today)/(n+1):Math.max(.6,today);return r>=.8?"sonne":r>=.45?"wolkig":"grau"}
+const muscle=()=>Math.min(1,streak()/30);
+function dateOf(d){const x=new Date();x.setDate(x.getDate()+d);return x}
+const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
+function weekXP(){let x=0;for(let d=S.day-6;d<=S.day;d++)if(S.hist[d])x+=S.hist[d].done.length*10;return x}
+const goalText=()=>{const g=GOALS.find(x=>x.id===S.goals[0]);return g?g.want:"fitter werden"};
+
+/* ---------- Benachrichtigungen (Regeln aus dem TED-Talk) ---------- */
+const NOTIFS=[
+ s=>`${S.teddy} macht schon Aufwärmübungen. Kommst du?`,
+ s=>`Gestern um diese Zeit hast du's gerockt. Heute wieder? 💪`,
+ s=>s>0?`Dein ${s}-Tage-Streak hält nicht von alleine. ${S.teddy} glaubt an dich!`:`Heute ist ein perfekter Tag für Tag 1. ${S.teddy} ist bereit.`,
+ s=>`Du wolltest ${goalText()}. 3 kleine Aufgaben, mehr nicht.`,
+ s=>`${S.teddy} hat mit einer Hantel aus Kissen trainiert. Allein. Hilf ihm.`,
+ s=>`5 Minuten. Das ist kürzer als ein TikTok-Loch.`,
+];
+const LAST_NOTIF=()=>`Meine Erinnerungen scheinen nicht zu helfen. Ich hör erstmal auf… Ich bin hier, falls du willst. Mit meiner Kissenhantel.`;
+let notifTimer=null;
+function showNotif(text,when="jetzt"){const n=document.getElementById("notif");
+  n.innerHTML=`<div class="app">${teddySVG({})}</div><div class="grow"><b>${S.teddy} von Talilulu</b><span>${text}</span></div><div class="when">${when}</div>`;
+  n.classList.add("show");clearTimeout(notifTimer);notifTimer=setTimeout(()=>n.classList.remove("show"),4200);n.onclick=()=>n.classList.remove("show")}
+
+/* ---------- Router ---------- */
+let tab="heute", ob=0;
+const app=document.getElementById("app");
+function render(){
+  if(!S.onboarded){renderOnboarding();return}
+  const s=streak();
+  app.innerHTML=`
+   <div class="top">
+     <div class="stat" title="Streak">${s>0?I.flame:I.flameOff}<span>${s}</span></div>
+     <div class="stat" title="Punkte diese Woche" style="color:var(--yellow-d)">${I.bolt}<span>${weekXP()}</span></div>
+     <div class="stat" title="Streak-Freezes" style="color:var(--blue-d)">${I.ice}<span>${S.freezes}</span></div>
+     <button class="demo" id="nextDay" title="Nur im Prototyp: einen Tag weiterspringen">Nächster Tag ›</button>
+   </div>
+   <div class="screen" id="scr"></div>
+   <nav class="tabs">${[["heute","Heute",I.home],["schlaf","Schlaf",I.moon],["essen","Essen",I.food],["liga","Liga",I.cup],["profil","Ich",I.bear]].map(([id,n,ic])=>`<button class="tab ${tab===id?"on":""}" data-tab="${id}">${ic}${n}</button>`).join("")}</nav>`;
+  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{sfx.tap();tab=b.dataset.tab;render()});
+  document.getElementById("nextDay").onclick=nextDay;
+  ({heute:renderHeute,schlaf:renderSchlaf,essen:renderEssen,liga:renderLiga,profil:renderProfil})[tab](document.getElementById("scr"));
+}
+
+/* ---------- Onboarding ---------- */
+const OB=[
+ ()=>`<div class="fade-in" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+   <div style="width:240px;height:240px;overflow:hidden"><div class="hop" style="width:100%;height:100%">${teddySVG({mood:"happy"})}</div></div>
+   <h1 style="font-size:40px;color:var(--orange)">Talilulu</h1>
+   <p class="muted" style="font-size:18px">The only health app you need.</p></div>
+   <p class="muted" style="text-align:center;font-size:14px">Für immer gratis. Alle Trainings, alle Aufgaben.</p>
+   <button class="btn" data-next>Los geht's</button>`,
+ ()=>`<h1>Was willst du erreichen?</h1><p class="muted">Wähle so viele, wie du willst.</p>
+   <div style="display:flex;flex-direction:column;gap:10px">${GOALS.map(g=>`<button class="chip ${S.goals.includes(g.id)?"on":""}" data-goal="${g.id}"><span class="dot" style="background:var(${COL[g.col][0]})">${I[g.ic]}</span>${g.name}</button>`).join("")}</div>
+   <button class="btn" data-next ${S.goals.length?"":"disabled"}>Weiter</button>`,
+ ()=>`<h1>Wie viel Zeit hast du?</h1><p class="muted">Pro Woche. Daraus bauen wir dein System.</p>
+   <div style="display:flex;flex-direction:column;gap:10px">${[["1-2","1–2 Trainings pro Woche","Locker anfangen"],["3-4","3–4 Trainings pro Woche","Der Klassiker"],["5+","5+ Trainings pro Woche","Vollgas"]].map(([v,a,b])=>`<button class="chip ${S.time===v?"on":""}" data-time="${v}"><span class="grow">${a}<br><span class="muted" style="font-size:14px">${b}</span></span></button>`).join("")}</div>
+   <p class="muted" style="font-size:14px">An Tagen ohne Training gibt es Mini-Aufgaben. Und bis zu ${REST_MAX} Ruhetage pro Woche zählen für deinen Streak.</p>
+   <button class="btn" data-next>Weiter</button>`,
+ ()=>`<h1>Wie soll dein Teddy heißen?</h1>
+   <div style="width:200px;height:200px;align-self:center">${teddySVG({})}</div>
+   <input id="tname" maxlength="16" value="${S.teddy.replace(/"/g,"&quot;")}" aria-label="Name des Teddys">
+   <button class="btn" data-next>Weiter</button>`,
+ ()=>`<h1>Ein bisschen über dich</h1><p class="muted">Freiwillig. Damit ${S.teddy} zu dir passt. Bleibt nur auf deinem Handy.</p>
+   <div class="row"><label class="grow"><span class="label">Alter</span><input id="age" inputmode="numeric" value="${S.age}" placeholder="z. B. 17"></label>
+   <label class="grow"><span class="label">Größe (cm)</span><input id="height" inputmode="numeric" value="${S.height}" placeholder="z. B. 178"></label></div>
+   <label><span class="label">Gewicht (kg)</span><input id="weight" inputmode="numeric" value="${S.weight}" placeholder="möchte ich nicht angeben"></label>
+   <span class="label">Körperbau</span>
+   <div class="row">${[["schlank","Schlank"],["normal","Normal"],["kraeftig","Eher kräftig"]].map(([v,n])=>`<button class="chip ${S.build===v?"on":""}" data-build="${v}" style="justify-content:center;padding:12px 6px;font-size:15px">${n}</button>`).join("")}</div>
+   <button class="btn" data-next>Weiter</button>`,
+ ()=>`<div class="fade-in" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+   <div style="width:260px;height:260px">${teddySVG({mood:"happy",build:S.build})}</div>
+   <h1>Das ist ${S.teddy}!</h1>
+   <p class="muted">Er wird mit dir zusammen stärker. Je länger dein Streak, desto mehr Muskeln.</p>
+   <div class="card" style="text-align:left;width:100%"><span class="label">Dein Plan</span><p style="font-weight:800;margin-top:4px">Jeden Tag 3 kleine Aufgaben für „${S.goals.map(g=>GOALS.find(x=>x.id===g).name).join(", ")}“ · ${S.time} Trainings pro Woche</p></div>
+   <div class="card" style="text-align:left;width:100%"><span class="label">Erinnerung</span><p style="font-weight:800;margin-top:4px">${S.teddy} meldet sich einmal am Tag, 24 Stunden nach deinem letzten Training. Nach 7 Tagen Pause hört er von selbst auf.</p></div></div>
+   <button class="btn" data-next>Starten</button>`,
+];
+function renderOnboarding(){
+  app.innerHTML=`<div class="screen" style="padding-top:28px">${ob>0?`<div class="progress" aria-label="Fortschritt"><i style="width:${ob/(OB.length-1)*100}%"></i></div>`:""}${OB[ob]()}</div>`;
+  const q=s=>app.querySelectorAll(s);
+  q("[data-goal]").forEach(b=>b.onclick=()=>{sfx.tap();const g=b.dataset.goal;S.goals=S.goals.includes(g)?S.goals.filter(x=>x!==g):[...S.goals,g];save();renderOnboarding()});
+  q("[data-time]").forEach(b=>b.onclick=()=>{sfx.tap();S.time=b.dataset.time;save();renderOnboarding()});
+  q("[data-build]").forEach(b=>b.onclick=()=>{sfx.tap();keepInputs();S.build=b.dataset.build;save();renderOnboarding()});
+  q("[data-next]").forEach(b=>b.onclick=()=>{sfx.tap();keepInputs();if(ob<OB.length-1){ob++;save();renderOnboarding()}else{S.onboarded=true;H(0);save();tab="heute";render();setTimeout(()=>showNotif(`Hi! Ich bin ${S.teddy}. Lass uns heute mit 3 kleinen Aufgaben starten!`),500)}});
+}
+function keepInputs(){const v=id=>{const e=document.getElementById(id);return e?e.value.trim():null};
+  const n=v("tname");if(n!==null)S.teddy=n||"Teddy";["age","height","weight"].forEach(k=>{const x=v(k);if(x!==null)S[k]=x.replace(/[^0-9]/g,"").slice(0,3)})}
+
+/* ---------- Heute ---------- */
+function renderHeute(el){
+  const h=H(S.day),list=tasksFor(S.day),done=h.rest?3:h.done.length,ok=dayOk(S.day),w=weather();
+  const sky={sonne:"linear-gradient(180deg,#7fd3ff,#c8eeff)",wolkig:"linear-gradient(180deg,#a9cfe6,#dcecf5)",grau:"linear-gradient(180deg,#b8c4cc,#e2e7ea)"}[w];
+  const say=ok?(h.rest?`Ruhetag! Erholung ist Training für deine Muskeln.`:`Fertig für heute! Leg das Handy weg. 😎`)
+     :done===0?`Du wolltest ${goalText()}. Heute: 3 kleine Aufgaben!`:done===1?`Stark! Noch 2.`:`Nur noch eine! ${S.teddy} wird nervös.`;
+  el.innerHTML=`
+   <div class="sky" style="background:${sky}">
+     <div class="sun" style="opacity:${w==="sonne"?1:w==="wolkig"?.7:0}"></div>
+     <div class="cloud c1"></div><div class="cloud c2"></div>${w!=="sonne"?`<div class="cloud c3" style="background:${w==="grau"?"#eef1f3":"#fff"}"></div>`:""}
+     <div class="teddy">${teddySVG({mood:ok?"happy":"idle",m:muscle(),build:S.build})}</div>
+     <div class="bubble">${say}</div>
+   </div>
+   <div class="card" style="display:flex;flex-direction:column;gap:8px">
+     <div class="row"><span class="label grow">Heute · ${WD[dateOf(S.day).getDay()]} ${dateOf(S.day).getDate()}.${dateOf(S.day).getMonth()+1}.</span><b style="font-variant-numeric:tabular-nums">${done}/3</b></div>
+     <div class="progress"><i style="width:${done/3*100}%"></i></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:10px" id="tasks">
+     ${h.rest?`<div class="card" style="text-align:center;font-weight:800">${I.moon.replace('fill="currentColor"','fill="#2b7fd0"').replace("<svg","<svg width='30' height='30'")}<br>Ruhetag genommen. Dein Streak ist sicher.</div>`
+      :list.map(t=>{const d=h.done.includes(t.id);return `<button class="task ${d?"done":""}" data-task="${t.id}" style="background:var(${COL[t.col][0]});box-shadow:0 5px 0 var(${COL[t.col][1]})">
+        <span class="ic">${I[t.ic]}</span><span class="grow"><small>${t.cat}</small>${t.txt}</span><span class="chk">${d?I.check:""}</span></button>`}).join("")}
+   </div>
+   ${!ok&&!h.rest&&h.done.length===0?`<button class="btn ghost" id="rest" ${restUsed()>=REST_MAX?"disabled":""}>${restUsed()>=REST_MAX?`Ruhetage diese Woche aufgebraucht`:`Heute Ruhetag nehmen (${REST_MAX-restUsed()} übrig)`}</button>`:""}
+   <span class="label" style="margin-top:6px">Dein Weg</span>
+   ${pathHTML()}
+   <p class="muted" style="font-size:13px;text-align:center">Wetter = wie gut du die letzten 7 Tage dabei warst. Es wird nie richtig böse.</p>`;
+  el.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>toggleTask(b.dataset.task,b));
+  const r=document.getElementById("rest");if(r)r.onclick=()=>{if(restUsed()>=REST_MAX)return;sfx.check();h.rest=true;save();render()};
+}
+function pathHTML(){
+  // von unten (vergangen) nach oben (Zukunft), wie ein Pfad nach oben
+  const days=[];for(let d=S.day-3;d<=S.day+2;d++)days.push(d);
+  const xs=[70,170,250,190,90,160];const W=310;
+  const pts=days.map((d,i)=>({d,x:xs[i]/320*W,y:250-i*46}));
+  const line=pts.map((p,i)=>`${i?"L":"M"}${p.x+35} ${p.y+32}`).join(" ");
+  return `<div class="path" style="width:${W}px;max-width:100%;align-self:center;height:300px">
+   <svg class="trail" viewBox="0 0 ${W} 300" preserveAspectRatio="none"><path d="${line}" stroke="#e6ddd3" stroke-width="10" fill="none" stroke-dasharray="2 16" stroke-linecap="round"/></svg>
+   ${pts.map(p=>{if(p.d<0)return"";const h=S.hist[p.d];let c="lock",ic=I.lock;
+     if(p.d===S.day){c=dayOk(p.d)?(h&&h.rest?"rest":"done"):"today";ic=dayOk(p.d)?(h&&h.rest?I.zz:I.checkW):I.star}
+     else if(p.d<S.day){if(h&&h.rest){c="rest";ic=I.zz}else if(h&&h.frozen){c="frozen";ic=I.ice}else if(dayOk(p.d)){c="done";ic=I.checkW}else{c="miss";ic="–"}}
+     const lbl=p.d===S.day?`<div class="tag" style="left:${p.x+76}px;top:${p.y+20}px">HEUTE</div>`:p.d>S.day?"":`<div class="tag" style="left:${p.x+76}px;top:${p.y+20}px;color:var(--muted);border-color:transparent;background:transparent">${WD[dateOf(p.d).getDay()]}</div>`;
+     return `${p.d===S.day&&!dayOk(p.d)?`<div class="ring" style="left:${p.x-13}px;top:${p.y-16}px"></div>`:""}<div class="node ${c}" style="left:${p.x}px;top:${p.y}px"><span class="gl"></span>${ic}</div>${lbl}`}).join("")}
+  </div>`;
+}
+function toggleTask(id,btn){
+  const h=H(S.day);if(dayOk(S.day)&&!h.done.includes(id))return;
+  if(h.done.includes(id)){h.done=h.done.filter(x=>x!==id);sfx.tap()}else{h.done.push(id);sfx.check();S.xp+=10;S.inactive=0}
+  save();
+  if(h.done.length>=3){render();setTimeout(celebrate,250)}else{render();const b=document.querySelector(`[data-task="${CSS.escape(id)}"]`);if(b)b.classList.add("pop")}
+}
+
+/* ---------- Feier (Tag geschafft) ---------- */
+function celebrate(){
+  const s=streak();let reward="";
+  if(s>=7&&!S.earned7){S.earned7=true;S.freezes++;reward=`<div class="card fade-in" style="display:flex;gap:10px;align-items:center;text-align:left">${I.ice.replace("<svg","<svg width='34' height='34'")}<p style="font-weight:800"><b>7 Tage am Stück!</b> Du hast dir einen Streak-Freeze verdient. Er rettet deinen Streak, falls du mal einen Tag verpasst.</p></div>`;save()}
+  const ov=document.createElement("div");ov.className="overlay";
+  ov.innerHTML=`<svg class="big" viewBox="0 0 500 500" id="anim" aria-label="${S.teddy} feiert"></svg><div id="after" hidden style="display:flex;flex-direction:column;gap:14px;width:100%"></div><p class="muted" style="font-size:13px" id="skip">Tippen zum Überspringen</p>`;
+  document.getElementById("phone").appendChild(ov);
+  const svg=ov.querySelector("#anim");sfx.win();
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let st=null,done=false;
+  const finish=()=>{if(done)return;done=true;svg.innerHTML=animFrame(2);const a=ov.querySelector("#after");a.hidden=false;ov.querySelector("#skip").remove();
+    a.innerHTML=`<h1 class="fade-in" style="font-size:30px">${I.flame.replace("<svg","<svg width='30' height='34' style='vertical-align:-5px'")} ${s} ${s===1?"Tag":"Tage"} Streak!</h1>
+     <p class="muted fade-in">Fertig für heute. Leg das Handy weg, du hast es dir verdient.</p>${reward}
+     <button class="btn fade-in" id="close">Weiter</button>`;
+    a.querySelector("#close").onclick=e=>{e.stopPropagation();sfx.tap();ov.remove()}};
+  const loop=ts=>{if(done)return;if(st===null)st=ts;const t=(ts-st)/1000;if(t>=2){finish();return}svg.innerHTML=animFrame(t);requestAnimationFrame(loop)};
+  if(reduce)finish();else requestAnimationFrame(loop);
+  ov.addEventListener("click",()=>{if(!done)finish()});
+}
+
+/* ---------- Nächster Tag (Simulation: Streak, Freeze, Erinnerung, Misserfolg) ---------- */
+function nextDay(){
+  sfx.tap();const prev=S.day,wasOk=dayOk(prev);
+  let saved=false;
+  if(!wasOk){if(S.freezes>0){H(prev).frozen=true;S.freezes--;saved=true}else{S.inactive++}}
+  if(S.plus&&dateOf(S.day+1).getDay()===1)S.freezes=Math.min(S.freezes+1,3); // Plus: jeden Montag ein Freeze
+  S.day++;H(S.day);save();tab="heute";render();
+  // Erinnerung 24 h nach dem letzten Training
+  const s=streak();
+  setTimeout(()=>{
+    if(S.inactive>=8)return; // nach 7 Tagen: Stille
+    if(S.inactive===7){showNotif(LAST_NOTIF(),"24 h später");return}
+    showNotif(NOTIFS[(S.day+S.inactive)%NOTIFS.length](s),"24 h später");
+  },350);
+  if(!wasOk&&!saved)setTimeout(()=>missed(),1200);
+  if(saved)setTimeout(()=>showNotif(`Puh! Ein Streak-Freeze hat deinen Streak gerettet. ❄️`,"jetzt"),4800);
+}
+function missed(){
+  sfx.sad();const ov=document.createElement("div");ov.className="overlay";
+  ov.innerHTML=`<p class="label">Gestern verpasst</p>
+   <div style="position:relative;width:min(260px,70%);aspect-ratio:1">
+     <div id="cl" style="position:absolute;left:22%;top:-4%;width:56%;height:24%;transition:opacity .6s,transform .6s">
+       <div class="cloud" style="position:absolute;inset:20% 0 0 0;height:auto;animation:none;background:#c9d3da"></div>
+       <div class="rain">${[15,35,55,75].map((x,i)=>`<i style="left:${x}%;top:90%;animation-delay:${i*.17}s"></i>`).join("")}</div></div>
+     <div id="tb" style="width:100%;height:100%">${teddySVG({mood:"sad",m:muscle(),build:S.build})}</div></div>
+   <h1 id="mt">${S.teddy} ist ein bisschen traurig…</h1>
+   <p class="muted" id="ms">Dein Streak startet neu. Das passiert jedem.</p>
+   <button class="btn" id="mb" hidden>Heute zählt!</button>`;
+  document.getElementById("phone").appendChild(ov);
+  setTimeout(()=>{const c=ov.querySelector("#cl");c.style.opacity=0;c.style.transform="translateY(-30px)";
+    ov.querySelector("#tb").innerHTML=teddySVG({mood:"shrug",m:muscle(),build:S.build});
+    ov.querySelector("#mt").textContent="Kein Ding. Heute zählt!";ov.querySelector("#ms").textContent=`${S.teddy} ist schon wieder bereit. Tipp: Mit einem Streak-Freeze wäre dein Streak sicher gewesen.`;
+    ov.querySelector("#mb").hidden=false},1600);
+  ov.querySelector("#mb").onclick=()=>{sfx.tap();ov.remove()};
+}
+
+/* ---------- Schlaf ---------- */
+function sleepHours(d){const x=S.sleep[d];if(x)return x;if(d<0){const r=[8.2,7.4,6.6,8.5,7.9,5.8,8.1,7.1];return r[(-d)%r.length]}return null}
+function sleepCol(h){return h==null?"var(--grey)":h>=8?"var(--green)":h>=7?"var(--yellow)":h>=6?"var(--orange)":"#ff5d5d"}
+function renderSchlaf(el){
+  const today=S.sleep[S.day];
+  el.innerHTML=`<h1>Schlaf</h1>
+   <div class="card" style="display:flex;flex-direction:column;gap:10px">
+     <span class="label">Letzte Nacht</span>
+     <div class="row"><label class="grow"><span class="muted" style="font-size:13px">Eingeschlafen</span><input type="time" id="bed" value="23:00"></label>
+     <label class="grow"><span class="muted" style="font-size:13px">Aufgewacht</span><input type="time" id="wake" value="07:00"></label></div>
+     <button class="btn orange" id="saveSleep">${today?"Aktualisieren":"Eintragen"}</button>
+     ${today?`<p style="font-weight:800;text-align:center">${today.toFixed(1).replace(".",",")} Stunden. ${today>=8?`${S.teddy} ist ausgeschlafen!`:today>=7?"Fast perfekt.":"Heute früher ins Bett?"}</p>`:""}
+   </div>
+   <div class="card" style="display:flex;flex-direction:column;gap:10px">
+     <div class="row"><span class="label grow">Letzte 4 Wochen</span><span class="muted" style="font-size:12px">ältere Kästchen = Beispieldaten</span></div>
+     <div class="cal">${Array.from({length:28},(_,i)=>{const d=S.day-27+i;return `<div title="${sleepHours(d)??"–"} h" style="background:${sleepCol(sleepHours(d))}"></div>`}).join("")}</div>
+     <div class="legend"><span><i style="background:var(--green)"></i>8 h+</span><span><i style="background:var(--yellow)"></i>7 h</span><span><i style="background:var(--orange)"></i>6 h</span><span><i style="background:#ff5d5d"></i>weniger</span></div>
+   </div>
+   <p class="muted" style="font-size:13px">Tipp von ${S.teddy}: Jugendliche brauchen ungefähr 8–10 Stunden, Erwachsene 7–9.</p>`;
+  el.querySelector("#saveSleep").onclick=()=>{const [bh,bm]=el.querySelector("#bed").value.split(":").map(Number),[wh,wm]=el.querySelector("#wake").value.split(":").map(Number);
+    let h=(wh*60+wm-(bh*60+bm))/60;if(h<=0)h+=24;S.sleep[S.day]=Math.round(h*10)/10;sfx.check();save();render()};
+}
+
+/* ---------- Essen ---------- */
+function renderEssen(el){
+  const list=S.food[S.day]||[];
+  el.innerHTML=`<h1>Essen</h1><p class="muted">Einfach eintragen, was du isst. Keine Kalorien. Pizza ist okay.</p>
+   <div class="card" style="display:flex;flex-direction:column;gap:10px">
+     <div class="row" style="flex-wrap:wrap">${["Frühstück","Mittag","Abend","Snack"].map((m,i)=>`<button class="chip ${i===0?"on":""}" data-meal="${m}" style="width:auto;padding:8px 12px;font-size:14px">${m}</button>`).join("")}</div>
+     <input id="foodIn" placeholder="z. B. Müsli mit Banane" maxlength="60">
+     <label class="row" style="font-weight:800"><button class="toggle" id="prot" aria-label="Protein dabei"></button>Protein dabei?</label>
+     <button class="btn orange" id="addFood">Hinzufügen</button>
+   </div>
+   <div class="card"><span class="label">Heute</span>
+     ${list.length?list.map(f=>`<div class="lrow"><span class="grow">${f.t.replace(/</g,"&lt;")}<br><span class="muted" style="font-size:13px">${f.m}</span></span>${f.p?`<span style="color:var(--green-d);font-weight:900;font-size:13px">PROTEIN</span>`:""}</div>`).join(""):`<p class="muted" style="margin-top:6px">Noch nichts eingetragen.</p>`}
+     ${list.length?`<p style="font-weight:800;margin-top:10px">${list.filter(f=>f.p).length>=2?`${S.teddy}: Protein-Profi! 💪`:`${S.teddy}: Bei der nächsten Mahlzeit etwas Protein? Quark, Eier, Linsen…`}</p>`:""}
+   </div>`;
+  let meal="Frühstück",prot=false;
+  el.querySelectorAll("[data-meal]").forEach(b=>b.onclick=()=>{meal=b.dataset.meal;el.querySelectorAll("[data-meal]").forEach(x=>x.classList.toggle("on",x===b))});
+  const pt=el.querySelector("#prot");pt.onclick=e=>{e.preventDefault();prot=!prot;pt.classList.toggle("on",prot)};
+  el.querySelector("#addFood").onclick=()=>{const t=el.querySelector("#foodIn").value.trim();if(!t)return;(S.food[S.day]=S.food[S.day]||[]).push({m:meal,t,p:prot});sfx.check();save();render()};
+}
+
+/* ---------- Liga ---------- */
+function renderLiga(el){
+  const me=weekXP();
+  const others=[["Mia",140],["Jonas",120],["Lea",95],["Ben",80],["Sofia",60],["Elias",45],["Nora",30],["Finn",20],["Ali",10]];
+  const rows=[...others.map(([n,x],i)=>({n,x,c:["#ffc531","#4aa8ff","#a46bff","#27c3b3","#ff8a2a","#2fbf71","#ff4f9a","#c98a5a","#93582f"][i]})),{n:"Du",x:me,me:true,c:"#a8683c"}].sort((a,b)=>b.x-a.x);
+  el.innerHTML=`<div class="row"><h1 class="grow">Bronze-Liga</h1><span class="muted" style="font-size:13px">Neustart Montag</span></div>
+   <p class="muted">Punkte gibt's für jede Aufgabe. Hier zählt nur, wie dran du bleibst, nie Gewicht oder Körper.</p>
+   <div class="card" style="padding-block:6px">
+    ${rows.map((r,i)=>`${i===3?`<div class="zone">↑ Top 3 steigen in die Silber-Liga auf</div>`:""}<div class="lrow ${r.me?"me":""}"><span class="pos">${i+1}</span><span class="av" style="background:${r.c}"></span><span class="grow">${r.n}</span><span class="xp">${r.x} P</span></div>`).join("")}
+   </div><p class="muted" style="font-size:12px;text-align:center">Andere Namen sind Beispiele. Später: echte Liga mit Leuten in deinem Tempo.</p>`;
+}
+
+/* ---------- Profil & Plus ---------- */
+function renderProfil(el){
+  const s=streak();
+  el.innerHTML=`<div class="row"><div style="width:96px;height:96px;flex:none">${teddySVG({m:muscle(),build:S.build})}</div><div class="grow"><h1>${S.teddy}</h1><p class="muted">Muskel-Level ${Math.round(muscle()*100)} % · wächst mit deinem Streak</p></div></div>
+   <div class="row">
+     <div class="card grow" style="text-align:center"><div class="stat" style="justify-content:center">${I.flame}${s}</div><span class="label">Streak</span></div>
+     <div class="card grow" style="text-align:center"><div class="stat" style="justify-content:center">${I.bolt}${S.xp}</div><span class="label">Punkte</span></div>
+     <div class="card grow" style="text-align:center"><div class="stat" style="justify-content:center">${I.ice}${S.freezes}</div><span class="label">Freezes</span></div>
+   </div>
+   <div class="card plus" style="display:flex;flex-direction:column;gap:10px">
+     <span class="label">Talilulu Plus</span>
+     <h2 style="color:#fff">Mehr ${S.teddy}, gleiche Trainings</h2>
+     <div class="feat">${I.ice.replace(/#4aa8ff/g,"#fff")}Jeden Montag ein Streak-Freeze (max. 3)</div>
+     <div class="feat">${I.spark}Teddy-Outfits: Stirnband, Cap, Gym-Shirt</div>
+     <div class="feat">${I.bolt.replace("#ffc531","#fff")}Ausführliche Statistik zu Schlaf und Training</div>
+     <div class="feat">${I.checkW}Später: keine Werbung</div>
+     <div class="row" style="background:rgba(255,255,255,.18);border-radius:14px;padding:10px 12px"><span class="grow" style="font-weight:900">Plus im Prototyp testen</span><button class="toggle ${S.plus?"on":""}" id="plusT" aria-label="Plus testen"></button></div>
+   </div>
+   <div class="card"><span class="label">Unser Versprechen</span><p style="font-weight:800;margin-top:6px">Alle Trainings und Aufgaben sind für immer gratis. Wenn später Werbung kommt, dann nur kurz am Ende des Tages. Wer von Anfang an dabei ist, bekommt den Gründer-Bonus: 1 Jahr werbefrei.</p></div>
+   <div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="label">Erinnerungen</span>
+     <p style="font-weight:700">${S.teddy} schreibt dir einmal am Tag, <b>24 Stunden nach deinem letzten Training</b>. Wer gestern um 17 Uhr Zeit hatte, hat heute meistens auch um 17 Uhr Zeit. Nach 7 Tagen Pause hört er auf.</p>
+     <button class="btn ghost" id="pv">Beispiel ansehen</button><button class="btn ghost" id="pvLast">Letzte Nachricht nach 7 Tagen</button></div>
+   <div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="label">Prototyp</span>
+     <p class="muted" style="font-size:14px">„Nächster Tag ›“ oben springt einen Tag weiter, damit du Streak, Wetter, Erinnerung und den verpassten Tag testen kannst.</p>
+     <button class="btn ghost" id="reset">Alles zurücksetzen</button></div>`;
+  el.querySelector("#plusT").onclick=()=>{sfx.tap();S.plus=!S.plus;if(S.plus&&S.freezes<1)S.freezes=1;save();render()};
+  let k=0;el.querySelector("#pv").onclick=()=>{showNotif(NOTIFS[k++%NOTIFS.length](streak()),"24 h später")};
+  el.querySelector("#pvLast").onclick=()=>showNotif(LAST_NOTIF(),"Tag 7");
+  const rs=el.querySelector("#reset");rs.onclick=()=>{if(rs.dataset.sure){S=fresh();ob=0;save();render()}else{rs.dataset.sure=1;rs.textContent="Wirklich? Nochmal tippen"}};
+}
+
+render();
+</script>
