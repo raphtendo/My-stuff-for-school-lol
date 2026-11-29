@@ -127,7 +127,28 @@ html{overflow:hidden}
 .seg button:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
 .pop a{color:var(--teal);font-size:12px;display:inline-block;margin-bottom:8px}
 .freehint{flex:1;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
 .row1 .spacer{flex:1}
+.toptabs{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:flex-start}
+.toptabs button{background:var(--panel);color:var(--muted);border:0;padding:8px 16px;font:700 14px var(--body);cursor:pointer}
+.toptabs button[aria-pressed="true"]{background:var(--pink);color:#1a0b14}
+.outfits{position:absolute;inset:0;z-index:1100;background:var(--bg);overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px))}
+.outfits .inner{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.outfits h2{margin:0;font:400 30px/1 var(--display);letter-spacing:.04em}
+.outfits p.hint{margin:0;color:var(--muted);font-size:13px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;background:var(--panel);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
+.drop img{max-width:100%;max-height:340px;border-radius:12px}
+.drop span{color:var(--muted);font-size:14px}
+.piece{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.piece .slot{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+.piece .nm{font-weight:700;font-size:16px}
+.piece .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.piece .path span{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.piece .path i{color:var(--muted);font-style:normal}
+.piece .meta{color:var(--muted);font-size:12px}
+.piece.miss .nm{color:var(--muted)}
+.status{color:var(--muted);font-size:13px}
+body.fitsmode #modeSeg,body.fitsmode #wegSeg,body.fitsmode #listBtn,body.fitsmode #next,body.fitsmode #freeHint,body.fitsmode .prog{display:none!important}
 .money{background:rgba(255,255,255,.94);color:#14172a;border-radius:10px;padding:6px 10px 5px;box-shadow:0 2px 8px rgba(0,0,0,.4);line-height:1;min-width:92px;
   margin-top:max(10px,env(safe-area-inset-top,0px))!important;margin-left:max(10px,env(safe-area-inset-left,0px))!important}
 .money b{display:block;font:400 24px/1 var(--display);letter-spacing:.04em;font-variant-numeric:tabular-nums}
@@ -152,6 +173,7 @@ html{overflow:hidden}
 
 <div class="intro" id="intro" hidden><div class="stage" id="stage"></div></div>
 <div class="bar">
+  <div class="toptabs" id="topTabs" hidden><button type="button" id="tabTour" aria-pressed="true" data-t="tabtour"></button><button type="button" id="tabFits" aria-pressed="false" data-t="tabfits"></button></div>
   <div class="row1">
     <h1>__TITLE__</h1>
     <div class="prog"><div class="track"><i id="fill"></i></div><span class="cnt"><span id="done">0</span> / <span id="total">0</span></span></div>
@@ -183,6 +205,14 @@ html{overflow:hidden}
 </div>
 
 <div class="wrap">
+  <section class="outfits" id="outfits" hidden><div class="inner">
+    <h2 data-t="fitsTitle"></h2>
+    <p class="hint" data-t="fitsHint"></p>
+    <label class="drop" id="drop"><input type="file" id="fitFile" accept="image/*" hidden><img id="fitImg" alt="" hidden><span id="dropTxt" data-t="dropTxt"></span></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="fitGo" type="button" data-t="fitGo" disabled></button><span class="status" id="fitStatus"></span></div>
+    <div id="fitOut" style="display:flex;flex-direction:column;gap:10px"></div>
+    <p class="hint" data-t="fitsNote"></p>
+  </div></section>
   <div id="map" role="application" aria-label="__TITLE__"></div>
   <aside class="drawer" id="drawer">
     <div class="dhead">
@@ -209,6 +239,7 @@ const SHOPS=__SHOPS__;
 const AVAIL=__AVAIL__;
 const CATS=__CATS__;
 const DEFAULT_OFF=__DEFAULT_OFF__;
+const ITEMS=__ITEMS__;
 const PRICES=__PREISE__;
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -228,6 +259,7 @@ const TX={
   reset:"Reset",resetsure:"Sure?",resettitle:"Reset the whole route",
   start:"Start your Leonida Shopping Tour!",how:"How do you want to shop?",routeSub:"Follow a route, stop by stop",freeSub:"Explore the map and tick off any shop",
   spent:"spent",nodata:"shops without price data",est:"Estimated for all {n} pieces:",exact:"All {n} pieces:",noprice:"No price data for this store yet.",samebrand:"Same store chain as one you already did, counted once.",paid:"You paid:",congrats:"Congratulations!",allclothes:"You now own every piece of clothing in GTA 6.",youspent:"You spent about",partynote:"Estimate from public price lists, plus what you typed in yourself.",nice:"Nice!",
+  tabtour:"Shopping tour",tabfits:"Outfits",fitsTitle:"Find an outfit",fitsHint:"Upload a picture of a GTA 6 outfit. Claude looks at it and tells you where to find each piece in your wardrobe.",dropTxt:"Tap to choose a picture",fitGo:"Find the pieces",fitBusy:"Claude is looking at the picture…",fitErr:"That didn’t work. Try again in a moment.",fitDenied:"Claude needs your permission to look at pictures. Allow it in this page’s permissions.",fitNone:"No clothing found in the picture.",wardrobe:"Wardrobe",color:"Colour",buyAt:"Buy at",forWho:"for",notInList:"Not in our list yet",guess:"Probably in",showMap:"Show on map",fitsNote:"Our list knows {n} pieces so far (Stock 305, Dr Froogal, Drip Drops and thrift and souvenir shops). Menu names in the game can differ slightly.",
   where:"Where do you start?",bottomSub:"Key Lento, the south",rightSub:"Ocean Beach, the east",leftSub:"Capri, the west",checkdone:"done"},
  de:{route:"Route",free:"Frei",air:"Luftlinie",road:"Straße",list:"Liste & Filter",settings:"Einstellungen",language:"Sprache",sound:"Sound",on:"An",off:"Aus",
   startpoint:"Startpunkt",bottom:"Unten",right:"Rechts",left:"Links",replay:"Startbildschirm zeigen",
@@ -242,6 +274,7 @@ const TX={
   reset:"Reset",resetsure:"Sicher?",resettitle:"Ganze Route zurücksetzen",
   start:"Start your Leonida Shopping Tour!",how:"Wie willst du shoppen?",routeSub:"Einer Route folgen, Stopp für Stopp",freeSub:"Karte erkunden und beliebige Läden abhaken",
   spent:"ausgegeben",nodata:"Läden ohne Preisdaten",est:"Geschätzt für alle {n} Teile:",exact:"Alle {n} Teile:",noprice:"Für diesen Laden gibt es noch keine Preise.",samebrand:"Gleiche Ladenkette wie ein schon erledigter Laden, wird nur einmal gezählt.",paid:"Du hast bezahlt:",congrats:"Herzlichen Glückwunsch!",allclothes:"Du hast jetzt alle Klamotten in GTA 6.",youspent:"Du hast ungefähr ausgegeben:",partynote:"Schätzung aus öffentlichen Preislisten plus deine eigenen Eingaben.",nice:"Geil!",
+  tabtour:"Shopping-Tour",tabfits:"Outfits",fitsTitle:"Outfit finden",fitsHint:"Lade ein Bild von einem GTA-6-Outfit hoch. Claude schaut es sich an und sagt dir, wo du jedes Teil im Kleiderschrank findest.",dropTxt:"Tippen, um ein Bild auszuwählen",fitGo:"Teile finden",fitBusy:"Claude schaut sich das Bild an…",fitErr:"Das hat nicht geklappt. Versuch es gleich nochmal.",fitDenied:"Claude braucht deine Erlaubnis, um Bilder anzuschauen. Erlaube es in den Berechtigungen dieser Seite.",fitNone:"Auf dem Bild wurde keine Kleidung gefunden.",wardrobe:"Kleiderschrank",color:"Farbe",buyAt:"Kaufen bei",forWho:"für",notInList:"Noch nicht in unserer Liste",guess:"Wahrscheinlich unter",showMap:"Auf Karte zeigen",fitsNote:"Unsere Liste kennt bisher {n} Teile (Stock 305, Dr Froogal, Drip Drops sowie Secondhand- und Souvenirläden). Die Menü-Namen im Spiel können leicht anders heißen.",
   where:"Wo startest du?",bottomSub:"Key Lento, im Süden",rightSub:"Ocean Beach, im Osten",leftSub:"Capri, im Westen",checkdone:"erledigt"}
 };
 let lang=store.get("__KEY__-lang","en");
@@ -249,7 +282,7 @@ const tr=k=>(TX[lang]&&TX[lang][k])||TX.en[k]||k;
 const catName=k=>lang==="de"?CATS[k].n:(CATS[k].en||CATS[k].n);
 function applyTexts(){
   document.documentElement.lang=lang;
-  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=tr(el.dataset.t)});
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=tr(el.dataset.t).replace("{n}",ITEMS.length)});
   document.querySelectorAll("[data-t-aria]").forEach(el=>{el.setAttribute("aria-label",tr(el.dataset.tAria));el.title=tr(el.dataset.tAria)});
   $("lEn").setAttribute("aria-pressed",lang==="en");$("lDe").setAttribute("aria-pressed",lang==="de");
 }
@@ -567,6 +600,64 @@ function showIntro(){
   b.onclick=()=>{sfx.boop();intro.classList.add("boop");setTimeout(()=>{intro.classList.remove("boop");askMode()},650)};
   stage.appendChild(b);intro.hidden=false;
 }
+/* ---------- Outfits (nur in der Claude-Version: Bilderkennung über claude.use("sample")) ---------- */
+let SAMPLE=null,fitBlob=null;
+const CATDE={"Hats":"Hüte & Caps","T-shirts":"T-Shirts","Tops":"Tops","Jackets":"Jacken","Hoodies & sweatshirts":"Hoodies & Sweatshirts","Pants":"Hosen","Shorts":"Shorts","Shoes":"Schuhe","Glasses":"Brillen","Masks":"Masken","Jewelry":"Schmuck","Dresses":"Kleider","Skirts":"Röcke","Outfits":"Outfits","Accessories":"Accessoires"};
+const catLabel=c=>lang==="de"?(CATDE[c]||c):c;
+function setTab(t){const f=t==="fits";$("outfits").hidden=!f;$("tabTour").setAttribute("aria-pressed",!f);$("tabFits").setAttribute("aria-pressed",f);
+  document.body.classList.toggle("fitsmode",f);if(!f)map.invalidateSize()}
+$("tabTour").onclick=()=>{sfx.click();setTab("tour")};
+$("tabFits").onclick=()=>{sfx.click();setTab("fits")};
+$("fitFile").onchange=()=>{const f=$("fitFile").files[0];if(!f)return;fitBlob=f;const img=$("fitImg");img.src=URL.createObjectURL(f);img.hidden=false;$("dropTxt").hidden=true;$("fitGo").disabled=false;$("fitOut").textContent="";$("fitStatus").textContent=""};
+function catalogText(){return ITEMS.map((it,i)=>i+"|"+it.n+"|"+(it.cat||"?")+"|"+(it.who||"")+"|"+it.store+"|"+it.v.map(v=>v[0]).join("/")).join("\n")}
+function nearestShopOf(storeName){const names=storeName.split(",").map(x=>x.trim());return SHOPS.find(s=>names.some(n=>s.n.startsWith(n)))}
+function renderPieces(list){
+  const out=$("fitOut");out.textContent="";
+  if(!list.length){const p=document.createElement("p");p.className="status";p.textContent=tr("fitNone");out.appendChild(p);return}
+  list.forEach(pc=>{
+    const it=Number.isInteger(pc.id)&&ITEMS[pc.id]?ITEMS[pc.id]:null;
+    const card=document.createElement("div");card.className="piece"+(it?"":" miss");
+    const slot=document.createElement("div");slot.className="slot";slot.textContent=String(pc.slot||"");
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=it?it.n:String(pc.description||"");
+    card.append(slot,nm);
+    const path=document.createElement("div");path.className="path";
+    const chip=(txt)=>{const s=document.createElement("span");s.textContent=txt;return s},arrow=()=>{const i=document.createElement("i");i.textContent="→";return i};
+    if(it){
+      path.append(chip(tr("wardrobe")),arrow(),chip(catLabel(it.cat||"?")),arrow(),chip(it.n));
+      const col=pc.variant||(it.v[0]&&it.v[0][0]);if(col){path.append(arrow(),chip(tr("color")+": "+col))}
+      card.appendChild(path);
+      const v=it.v.find(x=>x[0]===col)||it.v[0];
+      const meta=document.createElement("div");meta.className="meta";
+      meta.textContent=tr("buyAt")+" "+it.store+(v&&v[1]?" · $"+v[1]:"")+(it.who?" · "+tr("forWho")+" "+it.who:"");
+      card.appendChild(meta);
+      const shop=nearestShopOf(it.store);
+      if(shop){const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=tr("showMap");b.onclick=()=>{setTab("tour");fly(shop)};card.appendChild(b)}
+    }else{
+      const meta=document.createElement("div");meta.className="meta";
+      meta.textContent=tr("notInList")+(pc.category?" · "+tr("guess")+" "+catLabel(String(pc.category)):"")+(pc.color?" · "+tr("color")+": "+String(pc.color):"");
+      card.appendChild(meta);
+    }
+    out.appendChild(card);
+  });
+}
+$("fitGo").onclick=async()=>{
+  if(!SAMPLE||!fitBlob)return;
+  $("fitGo").disabled=true;$("fitStatus").textContent=tr("fitBusy");$("fitOut").textContent="";
+  const prompt="The attached image shows an outfit from the video game GTA 6. List every visible clothing piece (headwear, glasses, top, jacket, bottoms, shoes, accessories).\n"+
+    "For each piece, find the best match in this CATALOG (format: id|name|category|character|store|colours). Only use an id if name/type and look clearly fit; otherwise use null.\n"+
+    "Reply with JSON only: {\"pieces\":[{\"slot\":\"short slot name in "+(lang==="de"?"German":"English")+"\",\"description\":\"short description in "+(lang==="de"?"German":"English")+"\",\"category\":\"catalog category name\",\"color\":\"colour\",\"id\":number|null,\"variant\":\"exact colour name from the catalog or null\"}]}\n\nCATALOG:\n"+catalogText();
+  try{
+    const res=await SAMPLE.json(prompt,{images:[fitBlob],modelTier:"default"});
+    const list=Array.isArray(res&&res.pieces)?res.pieces.slice(0,12):[];
+    $("fitStatus").textContent="";sfx.done();renderPieces(list);
+  }catch(e){$("fitStatus").textContent=(e&&e.code==="not_granted")?tr("fitDenied"):tr("fitErr")}
+  $("fitGo").disabled=false;
+};
+(async()=>{try{if(!window.claude||!window.claude.use)return;const s=await claude.use("sample");if(!s)return;
+  const lim=await s.limits().catch(()=>null);if(!lim||!lim.images)return;SAMPLE=s;
+  if(lim.images.mediaTypes)$("fitFile").accept=lim.images.mediaTypes.join(",");
+  $("topTabs").hidden=false;applyTexts();document.querySelector('[data-t="fitsNote"]').textContent=tr("fitsNote").replace("{n}",ITEMS.length);
+}catch(e){}})();
 if(!store.get("__KEY__-intro",false))showIntro();
 buildRoute();render();
 map.fitBounds(L.latLngBounds(SHOPS.map(s=>ll(s.x,s.y))),{padding:[20,20]});

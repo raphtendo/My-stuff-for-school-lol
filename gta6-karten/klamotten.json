@@ -120,5 +120,6 @@
       "pieces": 3,
       "exact": false
     }
-  }
+  },
+  "outfit_items": "daten/outfit_items.json"
 }
