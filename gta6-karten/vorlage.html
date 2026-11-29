@@ -224,6 +224,19 @@ body:not(.tour) .money,body:not(.tour) .mapreset{display:none!important}
 .piece .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
 .piece .path span{background:#fff;color:var(--btnInk);border:0}
 .secttl{color:var(--fg)!important;font-size:20px!important}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.dot.done{background:#8a8fa6!important;opacity:.7}
+.outfits{padding-bottom:170px!important}
+.outfits .mini{position:fixed;z-index:1700;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:132px;height:132px;max-width:none;margin:0;
+  border-radius:16px;overflow:hidden;border:2px solid #fff;background:#2c66a5;cursor:pointer;transition:all .25s ease}
+.outfits .mini #miniMap{position:absolute;inset:0}
+.outfits .mini.big{width:auto;height:auto;left:max(14px,env(safe-area-inset-left,0px));top:calc(70px + env(safe-area-inset-top,0px));cursor:default}
+.outfits .mini .minilabel{position:absolute;left:6px;right:6px;bottom:6px;z-index:500;background:#fff;color:#14172a;border-radius:8px;padding:3px 6px;font:600 11px var(--body);text-align:center;pointer-events:none}
+.outfits .mini.big .minilabel{font-size:13px;padding:6px 10px;right:auto}
+.outfits .mini .miniclose{position:absolute;top:8px;right:8px;z-index:600;display:none}
+.outfits .mini.big .miniclose{display:grid}
+.outfits .mini:not(.big) .leaflet-control-container{display:none}
+.mpin{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .piece.fmt{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;padding:14px 2px}
 .piece.fmt .hd{align-items:flex-start;gap:14px}
 .numdot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:400 18px/1 var(--display);margin-top:30px}
@@ -312,6 +325,7 @@ body:not(.tour) .money,body:not(.tour) .mapreset{display:none!important}
     <div id="hairList" class="col"></div>
   </div>
   <div id="oMakeup" hidden><div class="col" id="mkList"></div></div>
+  <div class="mini" id="mini"><div id="miniMap"></div><div class="minilabel" id="miniLabel"></div><button class="btn iconbtn miniclose" id="miniClose" type="button" aria-label="Close">✕</button></div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -342,7 +356,7 @@ const TX={
   reset:"Reset",resetsure:"Sure?",resettitle:"Reset the whole route",
   start:"Start your Leonida Shopping Tour!",how:"How do you want to shop?",routeSub:"Follow a route, stop by stop",freeSub:"Explore the map and tick off any shop",
   spent:"spent",nodata:"shops without price data",est:"Estimated for all {n} pieces:",exact:"All {n} pieces:",noprice:"No price data for this store yet.",samebrand:"Same store chain as one you already did, counted once.",paid:"You paid:",congrats:"Congratulations!",allclothes:"You now own every piece of clothing in GTA 6.",youspent:"You spent about",partynote:"Estimate from public price lists, plus what you typed in yourself.",nice:"Nice!",
-  tabtour:"Shopping tour",tabfits:"Outfits",soldAt:"Sold at",fitsIntro:"Search GTA 6 clothes and hairstyles. Tap a piece to see where it is in your wardrobe and which store sells it.",oClothes:"Clothes",oHair:"Hairstyles",oMakeup:"Make-up",searchPh:"Search, e.g. jacket, red, Stock 305",all:"All",pieces:"pieces",from:"from",howFind:"How to find it",colors:"Colours",whereGet:"Where to get it",barber:"Barber",hairstyleRow:"Hairstyle",hairEvery:"At every barber and salon.",hairSpecial:"Vintage Vice City Pack (free, from Chapter 3), at",free0:"free",hairIntro:"Standard styles are at every barber. Signature styles only at certain salons. Magazine styles are unlocked by scanning a style magazine with the WAiNK app; then they show up at salons.",hairMaybeMag:"Not in our list. It may be a magazine style (scan a style magazine with WAiNK) or a salon we have not recorded yet.",tattooWhere:"Tattoo studios:",mk1t:"Home mirror",mk1:"Lucia can put on 3 basic make-up looks for free at the bathroom mirror.",mk2t:"Salons",mk2:"More make-up styles are at hair and beauty salons.",mk3t:"It doesn’t last",mk3:"Make-up fades over time and smears or washes off when Lucia gets wet. It isn’t saved with an outfit.",mk4t:"Magazines",mk4:"Some make-up and hair styles are unlocked by scanning style magazines with the WAiNK app.",pickWhat:"What do you want to do?",fitsSub:"Upload a picture, find the GTA pieces",tourSub:"Visit every clothing store on a route",fitsOff:"Outfits only work on claude.ai.",secClothes:"Clothes & accessories",secHair:"Hairstyle",secTattoo:"Tattoos",hairShops:"Show barbers on map",tattooShops:"Show tattoo studios on map",tapDetails:"Tap for details",similar:"most similar piece",fitsTitle:"Find an outfit",fitsHint:"Upload a GTA 6 screenshot or a photo of a real outfit. Claude finds the most similar GTA pieces, plus accessories, hairstyle and tattoos.",dropTxt:"Tap to choose a picture",fitGo:"Find the pieces",fitBusy:"Claude is looking at the picture…",fitErr:"That didn’t work. Try again in a moment.",fitDenied:"Claude needs your permission to look at pictures. Allow it in this page’s permissions.",fitNone:"No clothing found in the picture.",wardrobe:"Wardrobe",color:"Colour",buyAt:"Buy at",forWho:"for",notInList:"Not in our list yet",guess:"Probably in",showMap:"Show on map",fitsNote:"Our list knows {n} pieces so far (Stock 305, Dr Froogal, Drip Drops and thrift and souvenir shops). Menu names in the game can differ slightly. Prices and pieces: gta6gps.com, op.gg. Hairstyles: howtovideogame.com.",
+  tabtour:"Shopping tour",tabfits:"Outfits",soldAt:"Sold at",places2:"places",miniHint:"Tap a piece to see where to get it",fitsIntro:"Search GTA 6 clothes and hairstyles. Tap a piece to see where it is in your wardrobe and which store sells it.",oClothes:"Clothes",oHair:"Hairstyles",oMakeup:"Make-up",searchPh:"Search, e.g. jacket, red, Stock 305",all:"All",pieces:"pieces",from:"from",howFind:"How to find it",colors:"Colours",whereGet:"Where to get it",barber:"Barber",hairstyleRow:"Hairstyle",hairEvery:"At every barber and salon.",hairSpecial:"Vintage Vice City Pack (free, from Chapter 3), at",free0:"free",hairIntro:"Standard styles are at every barber. Signature styles only at certain salons. Magazine styles are unlocked by scanning a style magazine with the WAiNK app; then they show up at salons.",hairMaybeMag:"Not in our list. It may be a magazine style (scan a style magazine with WAiNK) or a salon we have not recorded yet.",tattooWhere:"Tattoo studios:",mk1t:"Home mirror",mk1:"Lucia can put on 3 basic make-up looks for free at the bathroom mirror.",mk2t:"Salons",mk2:"More make-up styles are at hair and beauty salons.",mk3t:"It doesn’t last",mk3:"Make-up fades over time and smears or washes off when Lucia gets wet. It isn’t saved with an outfit.",mk4t:"Magazines",mk4:"Some make-up and hair styles are unlocked by scanning style magazines with the WAiNK app.",pickWhat:"What do you want to do?",fitsSub:"Upload a picture, find the GTA pieces",tourSub:"Visit every clothing store on a route",fitsOff:"Outfits only work on claude.ai.",secClothes:"Clothes & accessories",secHair:"Hairstyle",secTattoo:"Tattoos",hairShops:"Show barbers on map",tattooShops:"Show tattoo studios on map",tapDetails:"Tap for details",similar:"most similar piece",fitsTitle:"Find an outfit",fitsHint:"Upload a GTA 6 screenshot or a photo of a real outfit. Claude finds the most similar GTA pieces, plus accessories, hairstyle and tattoos.",dropTxt:"Tap to choose a picture",fitGo:"Find the pieces",fitBusy:"Claude is looking at the picture…",fitErr:"That didn’t work. Try again in a moment.",fitDenied:"Claude needs your permission to look at pictures. Allow it in this page’s permissions.",fitNone:"No clothing found in the picture.",wardrobe:"Wardrobe",color:"Colour",buyAt:"Buy at",forWho:"for",notInList:"Not in our list yet",guess:"Probably in",showMap:"Show on map",fitsNote:"Our list knows {n} pieces so far (Stock 305, Dr Froogal, Drip Drops and thrift and souvenir shops). Menu names in the game can differ slightly. Prices and pieces: gta6gps.com, op.gg. Hairstyles: howtovideogame.com.",
   where:"Where do you start?",bottomSub:"Key Lento, the south",rightSub:"Ocean Beach, the east",leftSub:"Capri, the west",checkdone:"done"},
  de:{route:"Route",free:"Frei",air:"Luftlinie",road:"Straße",list:"Liste & Filter",settings:"Einstellungen",language:"Sprache",sound:"Sound",on:"An",off:"Aus",
   startpoint:"Startpunkt",bottom:"Unten",right:"Rechts",left:"Links",replay:"Startbildschirm zeigen",
@@ -357,7 +371,7 @@ const TX={
   reset:"Reset",resetsure:"Sicher?",resettitle:"Ganze Route zurücksetzen",
   start:"Start your Leonida Shopping Tour!",how:"Wie willst du shoppen?",routeSub:"Einer Route folgen, Stopp für Stopp",freeSub:"Karte erkunden und beliebige Läden abhaken",
   spent:"ausgegeben",nodata:"Läden ohne Preisdaten",est:"Geschätzt für alle {n} Teile:",exact:"Alle {n} Teile:",noprice:"Für diesen Laden gibt es noch keine Preise.",samebrand:"Gleiche Ladenkette wie ein schon erledigter Laden, wird nur einmal gezählt.",paid:"Du hast bezahlt:",congrats:"Herzlichen Glückwunsch!",allclothes:"Du hast jetzt alle Klamotten in GTA 6.",youspent:"Du hast ungefähr ausgegeben:",partynote:"Schätzung aus öffentlichen Preislisten plus deine eigenen Eingaben.",nice:"Geil!",
-  tabtour:"Shopping-Tour",tabfits:"Outfits",soldAt:"Erhältlich bei",fitsIntro:"Durchsuche GTA-6-Klamotten und Frisuren. Tipp ein Teil an, dann siehst du, wo es im Kleiderschrank ist und welcher Laden es hat.",oClothes:"Kleidung",oHair:"Frisuren",oMakeup:"Make-up",searchPh:"Suchen, z. B. Jacke, rot, Stock 305",all:"Alle",pieces:"Teile",from:"ab",howFind:"So findest du es",colors:"Farben",whereGet:"Wo du sie bekommst",barber:"Friseur",hairstyleRow:"Hairstyle",hairEvery:"Bei jedem Friseur und Salon.",hairSpecial:"Vintage Vice City Pack (gratis, ab Chapter 3), bei",free0:"gratis",hairIntro:"Standard-Frisuren gibt es bei jedem Friseur. Signature-Frisuren nur in bestimmten Salons. Magazin-Frisuren schaltest du frei, indem du ein Style-Magazin mit der WAiNK-App scannst. Danach sind sie beim Friseur verfügbar.",hairMaybeMag:"Nicht in unserer Liste. Vielleicht eine Magazin-Frisur (Style-Magazin mit WAiNK scannen) oder ein Salon, den wir noch nicht erfasst haben.",tattooWhere:"Tattoo-Studios:",mk1t:"Spiegel zu Hause",mk1:"Lucia kann am Badezimmerspiegel 3 einfache Make-up-Looks gratis auftragen.",mk2t:"Salons",mk2:"Mehr Make-up gibt es in Friseur- und Beauty-Salons.",mk3t:"Hält nicht ewig",mk3:"Make-up verblasst mit der Zeit und verschmiert oder geht ab, wenn Lucia nass wird. Es wird nicht mit dem Outfit gespeichert.",mk4t:"Magazine",mk4:"Manche Make-up- und Frisuren-Styles schaltest du frei, indem du Style-Magazine mit der WAiNK-App scannst.",pickWhat:"Was willst du machen?",fitsSub:"Bild hochladen, GTA-Teile finden",tourSub:"Alle Klamottenläden als Route abfahren",fitsOff:"Outfits funktionieren nur auf claude.ai.",secClothes:"Kleidung & Accessoires",secHair:"Frisur",secTattoo:"Tattoos",hairShops:"Friseure auf der Karte zeigen",tattooShops:"Tattoo-Studios auf der Karte zeigen",tapDetails:"Antippen für Details",similar:"ähnlichstes Teil",fitsTitle:"Outfit finden",fitsHint:"Lade einen GTA-6-Screenshot oder ein Foto von einem echten Outfit hoch. Claude findet die ähnlichsten GTA-Teile, dazu Accessoires, Frisur und Tattoos.",dropTxt:"Tippen, um ein Bild auszuwählen",fitGo:"Teile finden",fitBusy:"Claude schaut sich das Bild an…",fitErr:"Das hat nicht geklappt. Versuch es gleich nochmal.",fitDenied:"Claude braucht deine Erlaubnis, um Bilder anzuschauen. Erlaube es in den Berechtigungen dieser Seite.",fitNone:"Auf dem Bild wurde keine Kleidung gefunden.",wardrobe:"Kleiderschrank",color:"Farbe",buyAt:"Kaufen bei",forWho:"für",notInList:"Noch nicht in unserer Liste",guess:"Wahrscheinlich unter",showMap:"Auf Karte zeigen",fitsNote:"Unsere Liste kennt bisher {n} Teile (Stock 305, Dr Froogal, Drip Drops sowie Secondhand- und Souvenirläden). Die Menü-Namen im Spiel können leicht anders heißen. Preise und Teile: gta6gps.com, op.gg. Frisuren: howtovideogame.com.",
+  tabtour:"Shopping-Tour",tabfits:"Outfits",soldAt:"Erhältlich bei",places2:"Orte",miniHint:"Tipp ein Teil an, dann siehst du hier, wo es das gibt",fitsIntro:"Durchsuche GTA-6-Klamotten und Frisuren. Tipp ein Teil an, dann siehst du, wo es im Kleiderschrank ist und welcher Laden es hat.",oClothes:"Kleidung",oHair:"Frisuren",oMakeup:"Make-up",searchPh:"Suchen, z. B. Jacke, rot, Stock 305",all:"Alle",pieces:"Teile",from:"ab",howFind:"So findest du es",colors:"Farben",whereGet:"Wo du sie bekommst",barber:"Friseur",hairstyleRow:"Hairstyle",hairEvery:"Bei jedem Friseur und Salon.",hairSpecial:"Vintage Vice City Pack (gratis, ab Chapter 3), bei",free0:"gratis",hairIntro:"Standard-Frisuren gibt es bei jedem Friseur. Signature-Frisuren nur in bestimmten Salons. Magazin-Frisuren schaltest du frei, indem du ein Style-Magazin mit der WAiNK-App scannst. Danach sind sie beim Friseur verfügbar.",hairMaybeMag:"Nicht in unserer Liste. Vielleicht eine Magazin-Frisur (Style-Magazin mit WAiNK scannen) oder ein Salon, den wir noch nicht erfasst haben.",tattooWhere:"Tattoo-Studios:",mk1t:"Spiegel zu Hause",mk1:"Lucia kann am Badezimmerspiegel 3 einfache Make-up-Looks gratis auftragen.",mk2t:"Salons",mk2:"Mehr Make-up gibt es in Friseur- und Beauty-Salons.",mk3t:"Hält nicht ewig",mk3:"Make-up verblasst mit der Zeit und verschmiert oder geht ab, wenn Lucia nass wird. Es wird nicht mit dem Outfit gespeichert.",mk4t:"Magazine",mk4:"Manche Make-up- und Frisuren-Styles schaltest du frei, indem du Style-Magazine mit der WAiNK-App scannst.",pickWhat:"Was willst du machen?",fitsSub:"Bild hochladen, GTA-Teile finden",tourSub:"Alle Klamottenläden als Route abfahren",fitsOff:"Outfits funktionieren nur auf claude.ai.",secClothes:"Kleidung & Accessoires",secHair:"Frisur",secTattoo:"Tattoos",hairShops:"Friseure auf der Karte zeigen",tattooShops:"Tattoo-Studios auf der Karte zeigen",tapDetails:"Antippen für Details",similar:"ähnlichstes Teil",fitsTitle:"Outfit finden",fitsHint:"Lade einen GTA-6-Screenshot oder ein Foto von einem echten Outfit hoch. Claude findet die ähnlichsten GTA-Teile, dazu Accessoires, Frisur und Tattoos.",dropTxt:"Tippen, um ein Bild auszuwählen",fitGo:"Teile finden",fitBusy:"Claude schaut sich das Bild an…",fitErr:"Das hat nicht geklappt. Versuch es gleich nochmal.",fitDenied:"Claude braucht deine Erlaubnis, um Bilder anzuschauen. Erlaube es in den Berechtigungen dieser Seite.",fitNone:"Auf dem Bild wurde keine Kleidung gefunden.",wardrobe:"Kleiderschrank",color:"Farbe",buyAt:"Kaufen bei",forWho:"für",notInList:"Noch nicht in unserer Liste",guess:"Wahrscheinlich unter",showMap:"Auf Karte zeigen",fitsNote:"Unsere Liste kennt bisher {n} Teile (Stock 305, Dr Froogal, Drip Drops sowie Secondhand- und Souvenirläden). Die Menü-Namen im Spiel können leicht anders heißen. Preise und Teile: gta6gps.com, op.gg. Frisuren: howtovideogame.com.",
   where:"Wo startest du?",bottomSub:"Key Lento, im Süden",rightSub:"Ocean Beach, im Osten",leftSub:"Capri, im Westen",checkdone:"erledigt"}
 };
 let lang=store.get("__KEY__-lang","en");
@@ -471,9 +485,12 @@ const map=L.map("map",{crs,minZoom:0,maxZoom:7,zoomSnap:0.5,zoomControl:true,att
 const have={};Object.entries(AVAIL).forEach(([z,arr])=>{have[z]=new Set(arr)});
 const BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const Tiles=L.TileLayer.extend({getTileUrl(c){const z=c.z;return have[z]&&have[z].has(c.x+"_"+c.y)?"tiles/"+z+"/"+c.x+"_"+c.y+".jpg":BLANK}});
+function addTiles(m){
 new Tiles("",{tileSize:1024,minNativeZoom:0,maxNativeZoom:4,minZoom:0,maxZoom:7,errorTileUrl:BLANK,
-  attribution:'<a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0) · GTABase'}).addTo(map);
-new Tiles("",{tileSize:1024,minNativeZoom:5,maxNativeZoom:5,minZoom:5,maxZoom:7,errorTileUrl:BLANK}).addTo(map);
+  attribution:'<a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> (CC BY 4.0) · GTABase'}).addTo(m);
+new Tiles("",{tileSize:1024,minNativeZoom:5,maxNativeZoom:5,minZoom:5,maxZoom:7,errorTileUrl:BLANK}).addTo(m);
+}
+addTiles(map);
 
 const layer=L.layerGroup().addTo(map);
 let resetBtnEl=null;
@@ -511,7 +528,7 @@ function priceHtml(s){
 }
 function popupHtml(s,i){
   const done=!!visited[s.id];
-  return '<div class="pop"><b>'+(mode==="route"?(i+1)+'. ':'')+esc(s.n)+'</b><div class="meta">'+esc(catName(s.c))+'</div>'+
+  return '<div class="pop"><b>'+(mode==="route"&&i>=0?(i+1)+'. ':'')+esc(s.n)+'</b><div class="meta">'+esc(catName(s.c))+'</div>'+
     (s.d?'<p><b style="font-size:12px;color:var(--fg)">'+esc(tr("whats"))+'</b> '+esc(s.d)+'</p>':'<p>'+esc(tr("nodesc"))+'</p>')+
     priceHtml(s)+
     '<a href="https://gtafits.com/map" target="_blank" rel="noopener">'+esc(tr("fits"))+'</a>'+
@@ -519,6 +536,12 @@ function popupHtml(s,i){
 }
 function drawMap(){
   layer.clearLayers();markers={};
+  if(!document.body.classList.contains("tour")){
+    SHOPS.filter(s=>enabled[s.c]).forEach(s=>{const done=!!visited[s.id];
+      const icon=L.divIcon({className:"",html:'<div class="dot'+(done?" done":"")+'" style="background:'+CATS[s.c].col+'"></div>',iconSize:[16,16],iconAnchor:[8,8],popupAnchor:[0,-8]});
+      const m=L.marker(ll(s.x,s.y),{icon,title:s.n}).addTo(layer);m.bindPopup(()=>popupHtml(s,-1),{autoPanPaddingTopLeft:L.point(12,90)});markers[s.id]=m});
+    return;
+  }
   const nxt=nextStop();
   if(mode==="route"&&route.length>1&&!(weg==="road"&&ROAD)){
     L.polyline(route.map(s=>ll(s.x,s.y)),{color:"#ff5fa2",weight:3,opacity:.85,dashArray:"6 8",interactive:false}).addTo(layer);
@@ -684,20 +707,47 @@ const CATDE={"Hats":"Hüte & Caps","T-shirts":"T-Shirts","Tops":"Tops","Jackets"
 const catLabel=c=>lang==="de"?(CATDE[c]||c):c;
 const TABDE={Standard:"Standard",Signature:"Signature",Special:"Special","Creative Styles":"Creative Styles"};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-function openFits(){$("outfits").hidden=false;sfx.pop();renderFits()}
+let miniMap=null,miniLayer=null,miniPts=null;
+function ensureMini(){
+  if(miniMap){miniMap.invalidateSize();return}
+  miniMap=L.map("miniMap",{crs,minZoom:0,maxZoom:7,zoomSnap:0.5,attributionControl:false,zoomControl:true,
+    maxBounds:L.latLngBounds(ll(-11500,-9600),ll(10600,11500))});
+  addTiles(miniMap);miniLayer=L.layerGroup().addTo(miniMap);
+  miniMap.fitBounds(L.latLngBounds(SHOPS.map(s=>ll(s.x,s.y))));
+  $("mini").addEventListener("click",e=>{if(!$("mini").classList.contains("big")&&e.target.id!=="miniClose"){$("mini").classList.add("big");sfx.pop();setTimeout(()=>{miniMap.invalidateSize();fitMini()},280)}});
+  $("miniClose").onclick=e=>{e.stopPropagation();$("mini").classList.remove("big");sfx.click();setTimeout(()=>{miniMap.invalidateSize();fitMini()},280)};
+}
+function fitMini(){if(miniPts&&miniPts.length){if(miniPts.length===1)miniMap.setView(ll(miniPts[0].x,miniPts[0].y),4);else miniMap.fitBounds(L.latLngBounds(miniPts.map(p=>ll(p.x,p.y))),{padding:[24,24]})}}
+function showOnMini(pts,icon,label){
+  ensureMini();miniLayer.clearLayers();miniPts=pts;
+  pts.forEach(p=>{const ic=L.divIcon({className:"",html:'<div class="mpin">'+icon+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
+    L.marker(ll(p.x,p.y),{icon:ic,title:p.n}).bindPopup(()=>{const d=el("div","pop");d.appendChild(el("b",null,p.n));return d}).addTo(miniLayer)});
+  $("miniLabel").textContent=label+" · "+pts.length+" "+tr("places2");
+  fitMini();
+}
+const SALON_ALIAS={"captain starling’s":"Captain Starlings Barber Shop","captain starling’s barber shop":"Captain Starlings Barber Shop","pearl hair salon":"Pearl House Hair Salon","au courant":"AU Courant","hair by clair":"Hair By Clair","sara’s unisex salon":"Sara's Unisex Salon"};
+function salonsFor(h){
+  const all=EXTRA.filter(p=>p.c==="haircut");
+  if(h.tab==="Standard"||/every/.test(h.where))return all;
+  const names=h.where.split(/,\s*|\s+and\s+/).map(x=>x.trim().toLowerCase()).filter(Boolean).map(x=>(SALON_ALIAS[x]||x).toLowerCase());
+  return all.filter(p=>names.includes(p.n.toLowerCase()));
+}
+function openFits(){$("outfits").hidden=false;sfx.pop();renderFits();setTimeout(()=>{ensureMini();if(!miniPts)$("miniLabel").textContent=tr("miniHint")},60)}
 function closeFits(){$("outfits").hidden=true;sfx.click();map.invalidateSize()}
 $("fitsBtn").onclick=openFits;$("fitClose").onclick=closeFits;
 document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{oTab=b.dataset.o;sfx.click();renderFits()});
 $("oSearch").oninput=()=>{oQuery=$("oSearch").value.trim().toLowerCase();renderCatalog()};
 $("fitFile").onchange=()=>{const f=$("fitFile").files[0];if(!f)return;fitBlob=f;const img=$("fitImg");img.src=URL.createObjectURL(f);img.hidden=false;$("dropTxt").hidden=true;$("fitGo").disabled=false;$("fitOut").textContent="";$("fitStatus").textContent=""};
 
+const ICO={"Hats":"🧢","Accessories":"🧢","Shoes":"👟","Pants":"👖","Bottoms":"👖","Shorts":"🩳","Glasses":"🕶️","Jewelry":"💍","Dresses":"👗","Skirts":"👗","Jackets":"🧥","Hoodies & sweatshirts":"🧥","Masks":"🎭","Outfits":"🧍"};
+function itemIcon(it){return (it&&ICO[it.cat])||"👕"}
 function itemImg(it){
-  const ICO={"Hats":"🧢","Accessories":"🧢","Shoes":"👟","Pants":"👖","Bottoms":"👖","Shorts":"🩳","Glasses":"🕶️","Jewelry":"💍","Dresses":"👗","Skirts":"👗","Jackets":"🧥","Hoodies & sweatshirts":"🧥","Masks":"🎭","Outfits":"🧍"};
-  const box=el("div","thumb");box.textContent=(it&&ICO[it.cat])||"👕";
+  const box=el("div","thumb");box.textContent=itemIcon(it);
   if(it&&it.img){const im=new Image();im.alt="";im.loading="lazy";im.onload=()=>{box.textContent="";box.appendChild(im)};im.src="fits/"+it.img+".webp"}
   return box;
 }
-function shopsOf(storeName){const names=storeName.split(",").map(x=>x.trim());return SHOPS.filter(s=>names.some(n=>s.n.startsWith(n))).map(s=>s.n)}
+function shopObjs(storeName){const names=storeName.split(",").map(x=>x.trim());return SHOPS.filter(s=>names.some(n=>s.n.startsWith(n)))}
+function shopsOf(storeName){return shopObjs(storeName).map(s=>s.n)}
 function chipRow(parts){const p=el("div","path");parts.forEach((x,i)=>{if(i)p.appendChild(el("i",null,"→"));p.appendChild(el("span",null,x))});return p}
 function itemRow(it,extra,num){
   const card=el("div","piece fmt");
@@ -716,7 +766,7 @@ function itemRow(it,extra,num){
   const col=(extra&&extra.variant)||(it.v[0]&&it.v[0][0]);
   det.appendChild(chipRow([tr("wardrobe"),catLabel(it.cat||"?"),it.n].concat(col?[col]:[])));
   if(it.v.length>1){det.appendChild(el("div","lbl",tr("colors")));det.appendChild(el("div","meta",it.v.map(v=>v[0]+(v[1]?" $"+v[1]:"")).join(" · ")))}
-  hd.onclick=()=>{const o=card.classList.toggle("open");hd.setAttribute("aria-expanded",String(o));sfx.click()};
+  hd.onclick=()=>{const o=card.classList.toggle("open");hd.setAttribute("aria-expanded",String(o));sfx.click();if(o){const pts=shopObjs(it.store);if(pts.length)showOnMini(pts,itemIcon(it),it.n)}};
   card.append(hd,det);return card;
 }
 function hairWhere(h){
@@ -736,7 +786,7 @@ function hairRow(h,extra){
   det.appendChild(chipRow([tr("barber"),tr("hairstyleRow"),h.tab==="Creative Styles"?"Creative Styles":(TABDE[h.tab]||h.tab),h.n]));
   det.appendChild(el("div","lbl",tr("whereGet")));
   det.appendChild(el("div","meta",hairWhere(h)));
-  hd.onclick=()=>{card.classList.toggle("open");sfx.click()};
+  hd.onclick=()=>{const o=card.classList.toggle("open");sfx.click();if(o){const pts=salonsFor(h);if(pts.length)showOnMini(pts,"✂",h.n)}};
   card.append(hd,det);return card;
 }
 function segBtns(id,opts,cur,on){const w=$(id);w.textContent="";opts.forEach(([v,t])=>{const b=el("button",null,t);b.type="button";b.setAttribute("aria-pressed",v===cur);b.onclick=()=>{on(v);sfx.click()};w.appendChild(b)})}
@@ -814,7 +864,7 @@ const sampleReady=(async()=>{try{if(!window.claude||!window.claude.use)return;co
   if(!$("outfits").hidden)renderFits();
 }catch(e){}})();
 /* Shopping-Tour-Leiste ein/aus */
-function setTour(on){document.body.classList.toggle("tour",on);$("tourBtn").setAttribute("aria-pressed",on);store.set("__KEY__-tourOn",on);setTimeout(()=>map.invalidateSize(),50)}
+function setTour(on){document.body.classList.toggle("tour",on);if(typeof drawMap==="function")drawMap();$("tourBtn").setAttribute("aria-pressed",on);store.set("__KEY__-tourOn",on);setTimeout(()=>map.invalidateSize(),50)}
 $("tourBtn").onclick=()=>{sfx.click();setTour(!document.body.classList.contains("tour"))};
 setTour(store.get("__KEY__-tourOn",false));
 
