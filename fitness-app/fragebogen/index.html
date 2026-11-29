@@ -1,0 +1,368 @@
+<title>Gründer-Fragebogen Talilulu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+/* Layout: eine Frage pro Bildschirm (schnell antippen), Kapitel-Übersicht als Startseite. Bewusst ein helles Farbschema wie Talilulu. */
+:root{
+  --cream:#fff7ee; --cream-d:#f3e6d6; --paper:#ffffff;
+  --ink:#3a2414; --brown-d:#4a2c18; --muted:#8a7464;
+  --pink:#ff4f9a; --pink-d:#cc2f74; --pink-l:#ffe9f2;
+  --orange:#ff8a2a; --orange-d:#d96510;
+  --green:#2fbf71; --green-d:#1f9455;
+  --grey:#e6ddd3; --grey-d:#c9bcae;
+  --font:"Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-block:16px 28px;gap:14px}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4aa8ff;outline-offset:2px}
+h1,h2{margin:0;text-wrap:balance;color:var(--brown-d)}
+h1{font-size:28px;font-weight:900}
+h2{font-size:23px;font-weight:900;line-height:1.25}
+p{margin:0;line-height:1.5}
+.muted{color:var(--muted);font-weight:700}
+.label{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:10px}
+.progress{flex:1;height:14px;border-radius:99px;background:var(--grey);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .35s}
+.save{font-size:12px;font-weight:900;color:var(--muted);white-space:nowrap;min-width:84px;text-align:right}
+.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pink-d);transition:transform .08s,box-shadow .08s;width:100%}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pink-d)}
+.btn.ghost{background:var(--paper);color:var(--brown-d);border:2px solid var(--grey);box-shadow:0 4px 0 var(--grey-d)}
+.btn.small{width:auto;padding:10px 14px;font-size:15px}
+.opt{border:2px solid var(--grey);background:var(--paper);border-radius:16px;padding:13px 15px;font-weight:800;font-size:16px;text-align:left;box-shadow:0 4px 0 var(--grey);width:100%;display:flex;gap:10px;align-items:center;line-height:1.3}
+.opt .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--grey-d);flex:none}
+.opt.single .box{border-radius:50%}
+.opt.on{border-color:var(--pink);background:var(--pink-l);box-shadow:0 4px 0 var(--pink);color:var(--pink-d)}
+.opt.on .box{background:var(--pink);border-color:var(--pink)}
+.opts{display:flex;flex-direction:column;gap:9px}
+.scale{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}
+.scale .opt{justify-content:center;padding:14px 0;font-size:18px}
+.scale-l{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);gap:12px}
+input,textarea{font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);border:2px solid var(--grey);border-radius:14px;padding:12px 14px;background:var(--paper);width:100%}
+textarea{min-height:130px;resize:vertical;line-height:1.45}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.nav .btn{flex:1}
+.why{background:var(--paper);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;color:var(--muted);border:2px dashed var(--grey)}
+.chap{display:flex;align-items:center;gap:12px;border:2px solid var(--grey);background:var(--paper);border-radius:18px;padding:12px 14px;text-align:left;width:100%;box-shadow:0 4px 0 var(--grey)}
+.chap .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;font-variant-numeric:tabular-nums}
+.chap b{display:block;font-size:16px}
+.chap small{font-weight:800;color:var(--muted);font-size:13px}
+.chap .st{margin-left:auto;font-weight:900;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chap.full .st{color:var(--green-d)}
+.list{display:flex;flex-direction:column;gap:10px}
+.note{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.fade{animation:fade .25s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ---------- Fragen ----------
+   Typen: s = eine Antwort, m = mehrere, r = Skala, t = kurzer Text, l = langer Text, n = Zahl
+   Jede Frage kann übersprungen werden. "why" = warum ich das frage. */
+const F=[
+{id:"A",name:"Du als Gründer",col:"#ff8a2a",about:"Gründer-Markt-Passung: Was bringst du mit, wie viel Zeit, Geld und Energie hast du?",q:[
+ {id:"A1",t:"n",q:"Wie alt bist du?"},
+ {id:"A2",t:"s",q:"Was machst du gerade hauptsächlich?",o:["Schule","Ausbildung","Studium","Job","Schule + Nebenjob","Etwas anderes"]},
+ {id:"A3",t:"s",q:"Wie viele Stunden pro Woche kannst du realistisch in die App stecken?",o:["Unter 3","3–7","8–15","16–25","Mehr als 25"],why:"Bestimmt, wie groß die erste Version sein darf."},
+ {id:"A4",t:"s",q:"Wie viel Geld kannst du im ersten Jahr insgesamt ausgeben?",o:["0 €","bis 150 €","150–500 €","500–2.000 €","Mehr als 2.000 €"]},
+ {id:"A5",t:"s",q:"Helfen deine Eltern (Konten, Verträge, Geld)? Unter 18 brauchst du sie für App-Store-Konten.",o:["Ja, voll","Wahrscheinlich, muss ich fragen","Eher nicht","Nein","Bin über 18"]},
+ {id:"A6",t:"m",q:"Was kannst du schon selbst?",o:["Programmieren (ein bisschen)","Programmieren (gut)","Design / Zeichnen","Videos schneiden","TikTok/Reels mit Reichweite","Texte schreiben","Verkaufen / Leute überzeugen","Organisieren","Englisch fließend","Nichts davon richtig"]},
+ {id:"A7",t:"s",q:"Machst du das alleine?",o:["Ja, ganz alleine","Mit 1 Freund/in","Mit 2+ Leuten","Suche noch Leute"]},
+ {id:"A8",t:"t",q:"Falls mit anderen: wer ist dabei und was kann die Person?"},
+ {id:"A9",t:"s",q:"Was ist dein wichtigstes Ziel mit der App?",o:["Viel Geld verdienen","Menschen fitter machen","Etwas Eigenes aufbauen und lernen","Berühmt werden / Marke","Alles gleich wichtig"],why:"Ehrlich antworten. Es verändert, welche Idee am besten passt."},
+ {id:"A10",t:"r",q:"Wie gut hältst du durch, wenn etwas 6 Monate lang nichts bringt?",lo:"Gebe schnell auf",hi:"Ziehe es durch",n:5},
+ {id:"A11",t:"r",q:"Wie viel Risiko ist für dich okay?",lo:"Sicher",hi:"Alles oder nichts",n:5},
+ {id:"A12",t:"s",q:"Bis wann soll die erste Version im App Store sein?",o:["In 1 Monat","In 3 Monaten","In 6 Monaten","Bis Januar (Neujahr)","Kein Druck"]},
+ {id:"A13",t:"m",q:"Auf welchen Plattformen bist du aktiv?",o:["TikTok","Instagram","YouTube","Snapchat","Discord","Reddit","Keine"]},
+ {id:"A14",t:"s",q:"Wie viele Follower hast du insgesamt (grob)?",o:["Unter 100","100–1.000","1.000–10.000","10.000–100.000","Mehr"]},
+ {id:"A15",t:"r",q:"Wie wohl fühlst du dich, vor der Kamera zu sprechen?",lo:"Gar nicht",hi:"Sehr",n:5},
+ {id:"A16",t:"l",q:"Was ist dein größtes Talent, das andere nicht haben?",why:"Der unfaire Vorteil. Darauf bauen die besten Startups."},
+ {id:"A17",t:"l",q:"Hast du schon mal etwas Eigenes gestartet (Kanal, Shop, Projekt)? Was ist passiert?"},
+]},
+{id:"B",name:"Deine Gym-Welt",col:"#ffc531",about:"Dein Zugang zur Zielgruppe: Das ist oft wichtiger als die Idee selbst.",q:[
+ {id:"B1",t:"s",q:"Wie lange trainierst du schon?",o:["Unter 6 Monate","6–12 Monate","1–2 Jahre","2–4 Jahre","Mehr als 4 Jahre"]},
+ {id:"B2",t:"s",q:"Wie oft trainierst du pro Woche?",o:["0–1","2","3–4","5–6","Jeden Tag"]},
+ {id:"B3",t:"m",q:"Wo und wie trainierst du?",o:["Fitnessstudio","Zuhause","Calisthenics / draußen","Laufen","Mannschaftssport","Kampfsport","Schwimmen","Anderes"]},
+ {id:"B4",t:"s",q:"Wie viele Leute in deinem Umfeld trainieren regelmäßig?",o:["0–2","3–10","10–30","30–100","Mehr als 100"],why:"Das sind deine ersten Tester und Nutzer."},
+ {id:"B5",t:"s",q:"Kennst du Trainer, Physios oder Gym-Besitzer persönlich?",o:["Ja, mehrere","Ja, eine Person","Nur vom Sehen","Nein"]},
+ {id:"B6",t:"s",q:"Würde dein Gym einen Flyer oder QR-Code für deine App aufhängen?",o:["Sicher","Wahrscheinlich","Weiß nicht","Eher nicht"]},
+ {id:"B7",t:"m",q:"Welche Fitness-Inhalte schaust du?",o:["Gym-TikToks","YouTube-Trainingsvideos","Podcasts","Ernährungs-Content","Looksmaxxing / Aussehen","Motivation / Mindset","Bodybuilding-Wettkämpfe","Keine"]},
+ {id:"B8",t:"t",q:"Welche 3 Fitness-Creator magst du am meisten?"},
+ {id:"B9",t:"l",q:"Was nervt dich und deine Gym-Freunde am meisten am Training?"},
+ {id:"B10",t:"l",q:"Welche Fragen stellen dir Anfänger immer wieder?",why:"Wiederkehrende Fragen = Inhalte, die die App liefern kann."},
+ {id:"B11",t:"s",q:"Bist du in Gym-Gruppen (WhatsApp, Discord, Schule)?",o:["Ja, mehrere","Ja, eine","Nein"]},
+]},
+{id:"C",name:"Deine eigene Erfahrung",col:"#ff4f9a",about:"Nach der „Mom Test“-Methode: echte Erlebnisse statt Meinungen.",q:[
+ {id:"C1",t:"l",q:"Wie hast du mit dem Training angefangen? Was war der Auslöser?"},
+ {id:"C2",t:"l",q:"Was war in den ersten Wochen am schwersten?"},
+ {id:"C3",t:"s",q:"Hast du schon mal aufgehört und wieder angefangen?",o:["Nie aufgehört","1 Mal","2–3 Mal","Ständig"]},
+ {id:"C4",t:"l",q:"Wenn ja: Warum hast du aufgehört, und was hat dich zurückgebracht?"},
+ {id:"C5",t:"m",q:"Welche Apps hast du für Fitness/Gesundheit schon benutzt?",o:["Fito","Finch","Strava","Nike Training Club","MyFitnessPal","Yazio","Freeletics","Hevy / Strong","Apple Fitness / Health","Samsung Health / Google Fit","Gymshark-App","Keine"]},
+ {id:"C6",t:"l",q:"Warum hast du diese Apps wieder gelöscht oder nicht mehr geöffnet?",why:"Die wichtigste Frage: Hier liegt die Lücke."},
+ {id:"C7",t:"s",q:"Hast du schon mal für eine Fitness-App oder einen Plan bezahlt?",o:["Ja, Abo","Ja, einmalig","Ja, Online-Coach","Nein, nie"]},
+ {id:"C8",t:"t",q:"Wenn ja: wofür genau und wie viel?"},
+ {id:"C9",t:"s",q:"Welche App öffnest du jeden Tag, ohne nachzudenken (außer Social Media)?",o:["Duolingo","Eine Spiele-App","Eine Fitness-App","Snapchat-Streaks","Keine"]},
+ {id:"C10",t:"l",q:"Was müsste eine App haben, damit DU sie wirklich jeden Tag öffnest?"},
+ {id:"C11",t:"r",q:"Wie wichtig ist dir dein Duolingo/Snapchat-Streak (falls du einen hast)?",lo:"Egal",hi:"Heilig",n:5},
+ {id:"C12",t:"s",q:"Hast du den Prototyp getestet?",o:["Ja, mehrmals","Ja, kurz","Nein, noch nicht"]},
+ {id:"C13",t:"l",q:"Was hat dir am Prototyp gefallen, was hat genervt, was fehlt?"},
+]},
+{id:"D",name:"Zielgruppe",col:"#a46bff",about:"Wer genau soll die App zuerst lieben? Erst eine kleine Gruppe, dann alle.",q:[
+ {id:"D1",t:"s",q:"Für welches Alter zuerst?",o:["13–15","16–19","20–25","26–35","36+","Alle"]},
+ {id:"D2",t:"s",q:"Eher für wen?",o:["Jungs/Männer","Mädchen/Frauen","Beide gleich"]},
+ {id:"D3",t:"s",q:"Welches Level?",o:["Komplette Anfänger","Leute, die schon mal angefangen und aufgehört haben","Fortgeschrittene","Alle"],why:"Die „Wieder-Anfänger“ sind oft die dankbarste Gruppe."},
+ {id:"D4",t:"s",q:"Wo trainiert die Zielgruppe?",o:["Gym","Zuhause","Draußen","Egal"]},
+ {id:"D5",t:"m",q:"In welchen Ländern zuerst?",o:["Deutschland","Österreich","Schweiz","USA","UK","Ganz Europa","Weltweit"]},
+ {id:"D6",t:"s",q:"Welche Sprache zuerst?",o:["Deutsch","Englisch","Beide ab Tag 1"]},
+ {id:"D7",t:"m",q:"Was wollen diese Leute am meisten?",o:["Muskeln","Abnehmen","Besser aussehen","Mehr Selbstbewusstsein","Gesünder fühlen","Besser schlafen","Sportlicher werden","Stress abbauen"]},
+ {id:"D8",t:"l",q:"Beschreibe eine echte Person, die die perfekte erste Nutzerin/der perfekte erste Nutzer wäre (ohne Namen).",why:"Eine konkrete Person ist besser als „alle zwischen 16 und 30“."},
+ {id:"D9",t:"m",q:"Wo verbringt die Zielgruppe ihre Zeit online?",o:["TikTok","Instagram","YouTube","Snapchat","Discord","Reddit","Twitch","Pinterest"]},
+ {id:"D10",t:"s",q:"Hat die Zielgruppe eine Smartwatch?",o:["Die meisten","Manche","Kaum jemand","Weiß nicht"]},
+ {id:"D11",t:"s",q:"Haben sie Geld für ein Abo (5–8 € im Monat)?",o:["Ja, die meisten","Manche","Nur über Eltern","Eher nicht"]},
+]},
+{id:"E",name:"Das Problem",col:"#4aa8ff",about:"Jobs-to-be-done: Welche „Aufgabe“ soll die App im Leben der Leute erledigen?",q:[
+ {id:"E1",t:"r",q:"Problem: „Ich weiß nicht, WAS ich trainieren soll.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E2",t:"r",q:"Problem: „Ich weiß es, aber bleibe nicht dran.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E3",t:"r",q:"Problem: „Ich habe keine Zeit.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E4",t:"r",q:"Problem: „Ich weiß nicht, was ich essen soll.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E5",t:"r",q:"Problem: „Ich schlafe schlecht oder zu wenig.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E6",t:"r",q:"Problem: „Ich schäme mich im Gym / habe Angst, etwas falsch zu machen.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E7",t:"r",q:"Problem: „Ich sehe keinen Fortschritt.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E8",t:"r",q:"Problem: „Ich habe niemanden zum Trainieren.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E9",t:"r",q:"Problem: „Ich fühle mich mit meinem Aussehen unwohl.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E10",t:"r",q:"Problem: „Ich bin gestresst / mental nicht gut drauf.“",lo:"Kein Problem",hi:"Riesiges Problem",n:5},
+ {id:"E11",t:"s",q:"Welches davon ist DAS wichtigste?",o:["Nicht wissen, was","Nicht dranbleiben","Keine Zeit","Essen","Schlaf","Scham/Angst im Gym","Kein Fortschritt","Niemand zum Trainieren","Aussehen","Stress/Psyche"]},
+ {id:"E12",t:"l",q:"Wann genau im Alltag tritt dieses Problem auf? (Uhrzeit, Situation, Gefühl)"},
+ {id:"E13",t:"l",q:"Was machen die Leute HEUTE dagegen? (z. B. YouTube schauen, Freund fragen, nichts)",why:"Die heutige Lösung ist die echte Konkurrenz."},
+ {id:"E14",t:"r",q:"Wie dringend ist das Problem? Würden sie heute dafür etwas tun?",lo:"Irgendwann mal",hi:"Sofort",n:5},
+]},
+{id:"F",name:"Produkt-Kern",col:"#27c3b3",about:"Was ist die App im Kern? Was kommt in Version 1, was später?",q:[
+ {id:"F1",t:"s",q:"Was soll Talilulu vor allem sein?",o:["Ein Plan, der sagt, was ich heute mache","Ein Tracker, der zählt, was ich gemacht habe","Ein Freund/Maskottchen, das motiviert","Ein Coach mit echten Trainingsplänen"]},
+ {id:"F2",t:"s",q:"Wie lange soll die tägliche Aufgabe dauern?",o:["Unter 2 Minuten","2–5 Minuten","5–15 Minuten","Ein ganzes Training","Selbst wählbar"]},
+ {id:"F3",t:"m",q:"Was MUSS in Version 1 rein?",o:["Tagesaufgaben","Streak","Teddy-Feier","Trainingspläne fürs Gym","Übungs-Anleitungen mit Bild/Video","Schlaf-Tracker","Essen eintragen","Wasser","Liga","Freunde","Apple Health / Watch","Wetter-Bildschirm","Benachrichtigungen"],why:"Weniger ist mehr. Duolingo startete fast nur mit Lektionen."},
+ {id:"F4",t:"m",q:"Was soll auf keinen Fall rein?",o:["Kalorienzählen","Gewicht anzeigen","Körperfotos","Werbung","Bestrafung","Chat mit Fremden","KI-Chatbot"]},
+ {id:"F5",t:"s",q:"Brauchen Übungen Videos?",o:["Ja, kurze Videos","Animierter Teddy zeigt es","Bilder + Text reichen","Nur Text"]},
+ {id:"F6",t:"s",q:"Soll es echte Gym-Trainingspläne geben (Push/Pull/Beine)?",o:["Ja, das ist der Kern","Ja, als Teil davon","Später","Nein, nur kleine Aufgaben"]},
+ {id:"F7",t:"r",q:"Wie wichtig ist Ernährung in der App?",lo:"Unwichtig",hi:"Sehr wichtig",n:5},
+ {id:"F8",t:"r",q:"Wie wichtig ist Schlaf in der App?",lo:"Unwichtig",hi:"Sehr wichtig",n:5},
+ {id:"F9",t:"r",q:"Wie wichtig ist Aussehen (Haut, Haltung, Style)?",lo:"Unwichtig",hi:"Sehr wichtig",n:5},
+ {id:"F10",t:"r",q:"Wie wichtig ist mentale Gesundheit (Stress, Stimmung)?",lo:"Unwichtig",hi:"Sehr wichtig",n:5},
+ {id:"F11",t:"s",q:"Soll die App Fortschritt mit Fotos oder Messungen zeigen?",o:["Ja, Fotos","Ja, Maße/Gewicht","Nur Kraftwerte (z. B. mehr Liegestütze)","Nein, nur Streak & Teddy"]},
+ {id:"F12",t:"s",q:"Soll eine KI eingebaut sein (z. B. Essen per Foto erkennen, Form-Check)?",o:["Ja, ist ein Muss","Später als Plus-Funktion","Nein, zu teuer/kompliziert","Weiß nicht"]},
+ {id:"F13",t:"l",q:"Gibt es EINE Funktion, die keine andere App hat und die du dir wünschst?"},
+]},
+{id:"G",name:"Maskottchen & Marke",col:"#a8683c",about:"Entscheidungen zum Teddy, zum Namen und zum Auftreten, auch wegen Fito.",q:[
+ {id:"G1",t:"s",q:"Fito hat auch einen braunen Bären. Was machen wir?",o:["A) Teddy behalten, aber klar anders (Farbe, Form, Markenzeichen)","B) Anderes Tier","C) Egal, so lassen","Erst Fito anschauen"]},
+ {id:"G2",t:"t",q:"Falls B: welche Tiere fallen dir ein?"},
+ {id:"G3",t:"s",q:"Hauptfarbe des Maskottchens?",o:["Braun (wie jetzt)","Orange","Pink","Hellbraun/Honig","Weiß/Eisbär","Bunte Farbe, die sonst niemand hat"]},
+ {id:"G4",t:"m",q:"Ein Markenzeichen, das man sofort erkennt?",o:["Stirnband","Cap","Kissenhantel","Gym-Shirt mit Logo","Sonnenbrille","Gold-Kette","Kein Accessoire"]},
+ {id:"G5",t:"r",q:"Wie frech darf das Maskottchen sein?",lo:"Nur lieb",hi:"Frech wie Duo",n:5},
+ {id:"G6",t:"s",q:"Bleibt der Name „Talilulu“?",o:["Ja, auf jeden Fall","Ja, wenn nichts Besseres kommt","Nein, neuer Name","Weiß nicht"]},
+ {id:"G7",t:"t",q:"Andere Namensideen?"},
+ {id:"G8",t:"m",q:"Wie soll die Marke wirken?",o:["Süß","Lustig","Cool","Motivierend","Ruhig","Frech","Premium","Jung"]},
+ {id:"G9",t:"s",q:"Wer spricht in der App und auf Social Media?",o:["Das Maskottchen","Du als Gründer","Beide"]},
+ {id:"G10",t:"l",q:"Welche Marke findest du cool (egal welche Branche) und warum?"},
+]},
+{id:"H",name:"Spiel & Motivation",col:"#2fbf71",about:"Welche Duolingo-Tricks passen zu deiner Zielgruppe, und wo ist die Grenze?",q:[
+ {id:"H1",t:"r",q:"Streak",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H2",t:"r",q:"Wochen-Liga mit anderen",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H3",t:"r",q:"Freunde & gemeinsamer Streak",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H4",t:"r",q:"Punkte (XP) & Level",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H5",t:"r",q:"Überraschungs-Belohnungen (Truhen)",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H6",t:"r",q:"Maskottchen wächst / bekommt Muskeln",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H7",t:"r",q:"Outfits für das Maskottchen",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H8",t:"r",q:"Abzeichen / Erfolge",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H9",t:"r",q:"Teilbare Karten („100 Tage!“)",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H10",t:"r",q:"Wetter-Bildschirm",lo:"Brauchen wir nicht",hi:"Muss rein",n:5},
+ {id:"H11",t:"s",q:"Wie oft dürfen Benachrichtigungen kommen?",o:["Nie","1× am Tag","2× am Tag","So oft wie Duolingo","Selbst einstellbar"]},
+ {id:"H12",t:"s",q:"Was passiert, wenn man einen Tag verpasst?",o:["Streak weg (wie Duolingo)","Freeze rettet ihn automatisch","Streak bleibt, wenn man am nächsten Tag doppelt macht","Wochen-Streak statt Tages-Streak"]},
+ {id:"H13",t:"s",q:"Ranglisten nur unter Freunden oder auch mit Fremden?",o:["Nur Freunde","Auch Fremde (anonym)","Beides","Gar keine"]},
+ {id:"H14",t:"l",q:"Wo ist für dich die Grenze? Was wäre „zu süchtig machend“ oder unfair?"},
+]},
+{id:"I",name:"Geld",col:"#ff8a2a",about:"Wer zahlt, wofür, wie viel? Ohne Geld keine App auf Dauer.",q:[
+ {id:"I1",t:"s",q:"Welches Modell zum Start?",o:["Komplett gratis, ohne Abo","Gratis + Plus-Abo mit Extras (wie geplant)","Gratis mit Testphase, dann Abo","Einmalkauf"]},
+ {id:"I2",t:"s",q:"Fairer Monatspreis für Plus in Deutschland?",o:["1,99 €","2,99 €","4,99 €","6,99 €","9,99 €"]},
+ {id:"I3",t:"s",q:"Fairer Jahrespreis?",o:["14,99 €","24,99 €","34,99 €","49,99 €","59,99 €+"]},
+ {id:"I4",t:"m",q:"Wofür würden Leute wirklich zahlen?",o:["Streak-Schutz","Maskottchen-Outfits","Persönlicher Trainingsplan","Statistiken","Keine Werbung","KI-Essens-Scanner","Videos/Kurse","Familien-/Freunde-Abo","Lebenslang-Zugang"]},
+ {id:"I5",t:"s",q:"Werbung später okay?",o:["Ja, am Ende des Tages (Duolingo-Style)","Nur Partner-Angebote (z. B. Gym-Rabatte)","Nie Werbung","Weiß nicht"]},
+ {id:"I6",t:"s",q:"Lebenslang-Kauf anbieten?",o:["Ja","Später","Nein"]},
+ {id:"I7",t:"s",q:"Wie viel Geld müsste die App im Monat bringen, damit du zufrieden bist (erstes Jahr)?",o:["Egal, erst Nutzer","100 €","500 €","2.000 €","10.000 €+"]},
+ {id:"I8",t:"m",q:"Andere Einnahmequellen, die du dir vorstellen kannst?",o:["Merch mit Maskottchen","Kooperationen mit Gyms","Kooperationen mit Marken (Protein etc.)","Bezahlte Challenges","Online-Coaching","Sticker/Emojis","Keine"]},
+]},
+{id:"J",name:"Marketing & Start",col:"#ff4f9a",about:"Wie kommen die ersten 1.000 Nutzer? Das entscheidet über alles.",q:[
+ {id:"J1",t:"m",q:"Auf welchen Kanälen willst du die App bekannt machen?",o:["TikTok","Instagram Reels","YouTube Shorts","Im Gym (Flyer/QR)","In der Schule","Freunde & Familie","Reddit","Fitness-Creator bezahlen","Bezahlte Werbung"]},
+ {id:"J2",t:"s",q:"Wie oft kannst du Videos posten?",o:["Täglich","3–5× pro Woche","1–2× pro Woche","Seltener"]},
+ {id:"J3",t:"m",q:"Welche Video-Art kannst du dir vorstellen?",o:["Maskottchen-Animationen/Memes","Du im Gym","Vorher/Nachher-Geschichten","Tipps für Anfänger","Build in Public (wie die App entsteht)","Trends mit Maskottchen","Skits/Comedy"]},
+ {id:"J4",t:"s",q:"Willst du „Build in Public“ machen (zeigen, wie ein Schüler eine App baut)?",o:["Ja, voll","Vielleicht","Nein, lieber nicht"],why:"Für junge Gründer oft der stärkste Gratis-Kanal."},
+ {id:"J5",t:"n",q:"Wie viele Leute könntest du persönlich fragen, die App zu testen?"},
+ {id:"J6",t:"s",q:"Würdest du vor dem Start eine Warteliste machen?",o:["Ja","Vielleicht","Nein"]},
+ {id:"J7",t:"t",q:"Kennst du Creator, die du anschreiben könntest?"},
+ {id:"J8",t:"l",q:"Was wäre ein Video, das sofort viral gehen könnte?"},
+]},
+{id:"K",name:"Konkurrenz",col:"#6b4226",about:"Wie siehst du die anderen Apps?",q:[
+ {id:"K1",t:"s",q:"Hast du dir Fito angeschaut?",o:["Ja, installiert","Nur Bilder/Videos","Nein"]},
+ {id:"K2",t:"l",q:"Was macht Fito besser als wir, was schlechter?"},
+ {id:"K3",t:"r",q:"Wie sehr entmutigt dich, dass es Fito gibt?",lo:"Gar nicht",hi:"Sehr",n:5},
+ {id:"K4",t:"s",q:"Welcher Unterschied ist für dich der wichtigste?",o:["Plan statt Tracker","Ganze Gesundheit statt nur Sport","Mehr Persönlichkeit/Humor","Jüngere Zielgruppe","Deutsch/Europa","Fairer Gratis-Teil"]},
+ {id:"K5",t:"l",q:"Welche App (egal welche) würdest du am liebsten „schlagen“ und warum?"},
+]},
+{id:"L",name:"Andere Ideen",col:"#4aa8ff",about:"Fitness bleibt der Favorit, aber wir prüfen Nachbar-Ideen und deine 5 Duolingo-Ideen. Wie interessant ist jede für dich?",q:[
+ {id:"L1",t:"r",q:"Gym-Buddy-Finder (Trainingspartner in deinem Gym finden)",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L2",t:"r",q:"KI-Form-Check (Handy filmt Übung, sagt was falsch ist)",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L3",t:"r",q:"Fitness nur für Teenager (sicher, ohne Diät-Druck)",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L4",t:"r",q:"Fitness speziell für Mädchen/Frauen",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L5",t:"r",q:"Calisthenics-Skills lernen (Klimmzug, Handstand) wie Duolingo-Level",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L6",t:"r",q:"Looksmaxxing / Glow-up (Haut, Haltung, Style, Schlaf)",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L7",t:"r",q:"Gym-Anfänger-Guide (Geräte erklären, Angst nehmen)",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L8",t:"r",q:"Workout-Tracker für Fortgeschrittene (wie Hevy, aber lustig)",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L9",t:"r",q:"Schlaf-App mit Maskottchen",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L10",t:"r",q:"Einfache Meal-Prep/Protein-Rezepte für Schüler",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L11",t:"r",q:"Sportverein/Mannschaft: Training & Streak fürs ganze Team",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L12",t:"r",q:"Fitness-Challenges unter Freunden (Wetten, Wochen-Duelle)",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L14",t:"r",q:"Style-Duolingo: 3-Min-Lektionen zu Farben, Passform, Outfits. Quiz „Welcher Fit ist besser?“, tägliche Outfit-Challenge",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L15",t:"r",q:"Design-Duolingo: Farben, Schriften, Logos, Layouts. Aufgabe: „Repariere dieses Design“",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L16",t:"r",q:"Glow-up-Duolingo: tägliche Mini-Gewohnheiten für Pflege, Haltung, Stil, Selbstbewusstsein",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L17",t:"r",q:"Money-Duolingo für Teens: 5-Min-Lektionen zu Geld und Business. Challenge: „Verdiene deine ersten 100 €“",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L18",t:"r",q:"Trend-Liga: jeden Tag tippen, welche Trends groß werden, Punkte bei Treffern",lo:"Langweilig",hi:"Will ich bauen",n:5},
+ {id:"L19",t:"s",q:"Wenn du nur EINE Idee bauen dürftest:",o:["Talilulu (Fitness & Gesundheit)","Glow-up-Duolingo","Style-Duolingo","Design-Duolingo","Money-Duolingo für Teens","Trend-Liga","Eine Fitness-Nachbar-Idee von oben","Mischung aus Fitness + Glow-up"]},
+ {id:"L20",t:"l",q:"Warum genau diese? Und was spricht am meisten dagegen?"},
+ {id:"L13",t:"l",q:"Eigene Idee, die hier fehlt?"},
+]},
+{id:"M",name:"Vision & Grenzen",col:"#a46bff",about:"Wohin soll das gehen, und was willst du nie tun?",q:[
+ {id:"M1",t:"l",q:"Wie sieht Talilulu in 1 Jahr aus, wenn alles gut läuft?"},
+ {id:"M2",t:"l",q:"Und in 5 Jahren?"},
+ {id:"M3",t:"s",q:"Woran merkst du nach 3 Monaten, dass es funktioniert?",o:["100 tägliche Nutzer","1.000 Downloads","Erste zahlende Kunden","Ein Video geht viral","Freunde benutzen es wirklich jeden Tag"]},
+ {id:"M4",t:"l",q:"Was würde dich dazu bringen, aufzuhören?"},
+ {id:"M5",t:"m",q:"Was willst du nie machen?",o:["Kinder/Teenager unter Druck setzen","Diät-/Körper-Scham","Daten verkaufen","Fake-Rabatte","Abo schwer kündbar machen","Aggressive Popups","Nichts davon ist ein Problem"]},
+ {id:"M6",t:"s",q:"Würdest du später Investoren reinnehmen?",o:["Ja, gern","Vielleicht","Nein, lieber selbst wie Finch","Weiß nicht"]},
+ {id:"M7",t:"r",q:"Wie überzeugt bist du gerade von der Idee?",lo:"Zweifle stark",hi:"100 % dabei",n:10},
+ {id:"M8",t:"l",q:"Gibt es noch irgendetwas, das ich wissen sollte?"},
+]},
+];
+const ALL=F.flatMap(c=>c.q.map(q=>({...q,chap:c})));
+
+/* ---------- Speicher: Browser (sofort) + Datenbank (damit Claude es lesen kann) ---------- */
+const LKEY="talilulu-fragebogen-v1";
+let A={};
+try{A=JSON.parse(localStorage.getItem(LKEY)||"{}")||{}}catch(e){A={}}
+let db=null,dbDoc=null,saveState="lokal",timer=null,writing=false,pending=false;
+function setSave(s){saveState=s;const el=document.getElementById("save");if(el)el.textContent=s}
+function persist(){
+  try{localStorage.setItem(LKEY,JSON.stringify(A))}catch(e){}
+  if(!dbDoc){setSave("nur hier gespeichert");return}
+  clearTimeout(timer);setSave("speichert…");timer=setTimeout(flush,700);
+}
+async function flush(){
+  if(writing){pending=true;return}
+  writing=true;
+  try{await dbDoc.set({antworten:A,beantwortet:count(),gesamt:ALL.length,aktualisiert:new Date().toISOString()});setSave("gespeichert ✓")}
+  catch(e){setSave("nur hier gespeichert")}
+  writing=false;if(pending){pending=false;flush()}
+}
+(async()=>{
+  try{
+    db=await claude.use("db");
+    if(!db){setSave("nur hier gespeichert");return}
+    dbDoc=db.doc("fragebogen/antworten");
+    const snap=await dbDoc.get();
+    if(snap.exists){const d=snap.data()||{};if(d.antworten&&typeof d.antworten==="object"){A=Object.assign({},d.antworten,A)}}
+    try{localStorage.setItem(LKEY,JSON.stringify(A))}catch(e){}
+    setSave("gespeichert ✓");render();
+  }catch(e){setSave("nur hier gespeichert")}
+})();
+
+const answered=v=>v!==undefined&&v!==null&&v!==""&&!(Array.isArray(v)&&!v.length);
+const count=()=>ALL.filter(q=>answered(A[q.id])).length;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Ansichten ---------- */
+let view="home",idx=0;
+const app=document.getElementById("app");
+function header(){
+  const c=count();
+  return `<div class="bar"><div class="progress" aria-label="${c} von ${ALL.length} beantwortet"><i style="width:${c/ALL.length*100}%"></i></div><span class="save" id="save">${saveState}</span></div>`;
+}
+function render(){view==="home"?home():view==="end"?end():question()}
+function home(){
+  const c=count();
+  app.innerHTML=`${header()}
+   <div class="fade" style="display:flex;flex-direction:column;gap:8px">
+     <span class="label">Talilulu · Markt-Fragebogen</span>
+     <h1>${c?`${c} von ${ALL.length} beantwortet`:"Lass uns die beste Idee finden"}</h1>
+     <p class="muted">${ALL.length} Fragen in ${F.length} Kapiteln. Meistens nur antippen. Alles kann übersprungen werden, „Weiß nicht“ ist auch eine Antwort. Deine Antworten werden automatisch gespeichert, danach analysiere ich sie.</p>
+   </div>
+   <button class="btn" id="go">${c?"Weitermachen":"Starten"}</button>
+   <div class="list">${F.map((ch,i)=>{const n=ch.q.filter(q=>answered(A[q.id])).length;return `<button class="chap ${n===ch.q.length?"full":""}" data-ch="${i}">
+     <span class="num" style="background:${ch.col}">${ch.id}</span><span style="min-width:0"><b>${ch.name}</b><small>${ch.q.length} Fragen</small></span><span class="st">${n===ch.q.length?"fertig":`${n}/${ch.q.length}`}</span></button>`}).join("")}</div>
+   <button class="btn ghost" id="fin">Zur Zusammenfassung</button>`;
+  document.getElementById("go").onclick=()=>{const first=ALL.findIndex(q=>!answered(A[q.id]));idx=first<0?0:first;view="q";render()};
+  app.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const ch=F[+b.dataset.ch];idx=ALL.findIndex(q=>q.chap===ch);view="q";render()});
+  document.getElementById("fin").onclick=()=>{view="end";render()};
+}
+function question(){
+  const q=ALL[idx],ch=q.chap,pos=ch.q.indexOf(ALL.find(x=>x.id===q.id))+1,v=A[q.id];
+  let body="";
+  if(q.t==="s"||q.t==="m"){
+    const opts=[...q.o,...(q.t==="s"?["Weiß nicht"]:[])];
+    body=`<div class="opts">${opts.map((o,i)=>{const on=q.t==="s"?v===o:Array.isArray(v)&&v.includes(o);return `<button class="opt ${q.t==="s"?"single":""} ${on?"on":""}" data-o="${i}"><span class="box"></span>${esc(o)}</button>`}).join("")}</div>
+      ${q.t==="m"?`<p class="note">Mehrere möglich</p>`:""}`;
+  }else if(q.t==="r"){
+    body=`<div class="scale" style="--n:${q.n}">${Array.from({length:q.n},(_,i)=>`<button class="opt single ${v===i+1?"on":""}" data-r="${i+1}">${i+1}</button>`).join("")}</div>
+      <div class="scale-l"><span>${esc(q.lo)}</span><span style="text-align:right">${esc(q.hi)}</span></div>`;
+  }else if(q.t==="n"){
+    body=`<input id="inp" inputmode="numeric" value="${esc(v??"")}" placeholder="Zahl eingeben">`;
+  }else if(q.t==="t"){
+    body=`<input id="inp" value="${esc(v??"")}" placeholder="Kurz antworten" maxlength="200">`;
+  }else{
+    body=`<textarea id="inp" placeholder="Schreib einfach los. Stichpunkte reichen." maxlength="3000">${esc(v??"")}</textarea>`;
+  }
+  app.innerHTML=`${header()}
+   <button class="btn ghost small" id="back" style="align-self:flex-start">‹ Kapitel</button>
+   <div class="fade" style="display:flex;flex-direction:column;gap:14px">
+     <span class="label" style="color:${ch.col}">${ch.id} · ${esc(ch.name)} · Frage ${pos} von ${ch.q.length}</span>
+     ${pos===1?`<p class="why" style="border-style:solid">${esc(ch.about)}</p>`:""}
+     <h2>${esc(q.q)}</h2>
+     ${q.why?`<p class="why">Warum ich das frage: ${esc(q.why)}</p>`:""}
+     ${body}
+   </div>
+   <div class="nav"><button class="btn ghost" id="prev" ${idx===0?"disabled":""}>Zurück</button><button class="btn" id="next">${answered(v)?"Weiter":"Überspringen"}</button></div>`;
+  const next=()=>{if(idx<ALL.length-1){idx++;render();window.scrollTo(0,0)}else{view="end";render()}};
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+    const opts=[...q.o,...(q.t==="s"?["Weiß nicht"]:[])],o=opts[+b.dataset.o];
+    if(q.t==="s"){A[q.id]=o;persist();render();setTimeout(next,180)}
+    else{const cur=Array.isArray(A[q.id])?A[q.id]:[];A[q.id]=cur.includes(o)?cur.filter(x=>x!==o):[...cur,o];persist();render()}
+  });
+  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{A[q.id]=+b.dataset.r;persist();render();setTimeout(next,180)});
+  const inp=document.getElementById("inp");
+  if(inp){inp.oninput=()=>{const val=q.t==="n"?inp.value.replace(/[^0-9]/g,"").slice(0,6):inp.value;if(q.t==="n"&&inp.value!==val)inp.value=val;A[q.id]=val;persist();document.getElementById("next").textContent=answered(val)?"Weiter":"Überspringen"};
+    inp.onkeydown=e=>{if(e.key==="Enter"&&q.t!=="l"){e.preventDefault();next()}}}
+  document.getElementById("next").onclick=next;
+  document.getElementById("prev").onclick=()=>{if(idx>0){idx--;render()}};
+  document.getElementById("back").onclick=()=>{view="home";render()};
+}
+function end(){
+  const c=count();
+  const open=F.map(ch=>({ch,n:ch.q.filter(q=>!answered(A[q.id])).length})).filter(x=>x.n);
+  app.innerHTML=`${header()}
+   <div class="fade" style="display:flex;flex-direction:column;gap:12px;text-align:center;margin-top:20px">
+     <span class="label">Zusammenfassung</span>
+     <h1>${c===ALL.length?"Alles beantwortet!":`${c} von ${ALL.length} beantwortet`}</h1>
+     <p class="muted">${c>=ALL.length*.6?"Das reicht für eine richtig gute Analyse.":"Je mehr du beantwortest, desto genauer wird die Analyse. Offene Fragen kannst du jederzeit nachholen."}</p>
+     <p style="font-weight:800">Wenn du fertig bist, schreib mir im Chat: <b>„Fragebogen fertig“</b>. Ich lese deine Antworten dann direkt aus.</p>
+   </div>
+   ${open.length?`<div class="list">${open.map(({ch,n})=>`<button class="chap" data-ch="${F.indexOf(ch)}"><span class="num" style="background:${ch.col}">${ch.id}</span><span><b>${esc(ch.name)}</b><small>${n} offen</small></span><span class="st">›</span></button>`).join("")}</div>`:""}
+   <button class="btn ghost" id="home">Zur Übersicht</button>`;
+  app.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{const ch=F[+b.dataset.ch];idx=ALL.findIndex(q=>q.chap===ch&&!answered(A[q.id]));view="q";render()});
+  document.getElementById("home").onclick=()=>{view="home";render()};
+}
+render();
+</script>
