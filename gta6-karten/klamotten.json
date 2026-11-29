@@ -125,5 +125,6 @@
   "extra_orte": [
     "haircut",
     "tattoo"
-  ]
+  ],
+  "frisuren": "daten/frisuren.json"
 }

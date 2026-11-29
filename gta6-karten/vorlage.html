@@ -178,26 +178,58 @@ body.fitsmode #modeSeg,body.fitsmode #wegSeg,body.fitsmode #listBtn,body.fitsmod
 .party small{color:var(--muted);font-size:12px}
 @media (max-width:560px){h1{font-size:22px}.next .acts .btn{padding:7px 9px}.card{padding:14px 8px}.card b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.drawer,.track i{transition:none}.bike svg,.card,.ask,.card.pick,.card.away,.intro.boop .bike svg{animation:none}.intro,.bike{transition:opacity .2s}.intro.boop .bike{transform:none}}
+/* ===== Flach & schlicht: weiße Buttons ===== */
+:root{--btn:#ffffff;--btnInk:#14172a;--btnLine:#d9dbe6}
+h1{display:none}
+.btn,.seg button,.chip,.toptabs button{background:var(--btn)!important;color:var(--btnInk)!important;border:1px solid var(--btnLine)!important;box-shadow:none!important;border-radius:12px;font-weight:600}
+.seg{border:0!important;gap:4px;background:transparent}
+.seg button{border-radius:10px}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"],#tourBtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--pink)!important;color:var(--pink)!important}
+.chip[aria-pressed="false"]{opacity:.55}
+.chip i{border:1px solid rgba(0,0,0,.15)}
+.btn.go{color:#0d7a3a!important}
+.btn:disabled{opacity:.45}
+.bar{display:none}
+body.tour .bar{display:flex}
+body:not(.tour) .money,body:not(.tour) .mapreset{display:none!important}
+.next{background:transparent;border:1px solid var(--line)}
+.track i{background:var(--pink)}
+.topright{position:absolute;z-index:1100;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;gap:6px;align-items:flex-start}
+.topright .btn{padding:9px 14px;font-size:14px}
+.fitsbtn{position:absolute;z-index:1100;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));
+  height:56px;border-radius:16px;border:1px solid var(--btnLine);background:#fff;color:var(--btnInk);font:400 26px/1 var(--display);letter-spacing:.08em;cursor:pointer}
+.fitsbtn:active{transform:scale(.98)}
+.fitsbtn:focus-visible,.topright .btn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.leaflet-top.leaflet-right{top:52px}
+.leaflet-bottom.leaflet-left{bottom:92px}
+.mapreset{background:#fff!important;color:var(--pink)!important;border:1px solid var(--btnLine)!important;box-shadow:none!important}
+.money{box-shadow:none!important;border:1px solid var(--btnLine)}
+.outfits{position:fixed;inset:0;z-index:1600;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column;gap:12px;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.outfits>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto;flex:none}
+.outfits .ohead{display:flex;align-items:center;justify-content:space-between}
+.outfits h2{margin:0;font:400 34px/1 var(--display);letter-spacing:.05em}
+.outfits .hint{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.outfits .otabs button{flex:1;padding:10px}
+.outfits .col{display:flex;flex-direction:column;gap:8px}
+.outfits .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.outfits #oClothes,.outfits #oHair,.outfits #oMakeup{display:flex;flex-direction:column;gap:10px}
+.outfits [hidden]{display:none!important}
+.photobox{display:flex;flex-direction:column;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.search{width:100%;background:#fff;color:var(--btnInk);border:1px solid var(--btnLine);border-radius:12px;padding:11px 14px;font:500 15px var(--body)}
+.drop{border:1px dashed var(--btnLine)!important;background:transparent!important}
+.piece{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px}
+.piece .thumb{width:56px;height:56px;border-radius:10px;background:#fff!important;border:0!important;color:#9aa1c0;display:grid;place-items:center;overflow:hidden;flex:none;font-size:22px}
+.piece .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.piece .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.piece .path span{background:#fff;color:var(--btnInk);border:0}
+.secttl{color:var(--fg)!important;font-size:20px!important}
 </style>
 
 <div class="intro" id="intro" hidden><div class="stage" id="stage"></div></div>
 <div class="bar">
-  <div class="toptabs" id="topTabs" hidden><button type="button" id="tabTour" aria-pressed="true" data-t="tabtour"></button><button type="button" id="tabFits" aria-pressed="false" data-t="tabfits"></button></div>
   <div class="row1">
-    <h1>__TITLE__</h1>
     <div class="prog"><div class="track"><i id="fill"></i></div><span class="cnt"><span id="done">0</span> / <span id="total">0</span></span></div>
-    <div class="menuwrap">
-      <button class="btn iconbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" data-t-aria="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <div class="menu" id="menu" hidden>
-        <label data-t="language"></label>
-        <div class="seg"><button type="button" id="lEn" aria-pressed="true">English</button><button type="button" id="lDe" aria-pressed="false">Deutsch</button></div>
-        <label data-t="sound"></label>
-        <div class="seg"><button type="button" id="sOn" aria-pressed="true" data-t="on"></button><button type="button" id="sOff" aria-pressed="false" data-t="off"></button></div>
-        <button class="btn" id="replayBtn" type="button" data-t="replay"></button>
-      </div>
-    </div>
     <div class="seg" role="group" id="modeSeg"><button type="button" id="mRoute" aria-pressed="true" data-t="route"></button><button type="button" id="mFree" aria-pressed="false" data-t="free"></button></div>
     <div class="seg" role="group" id="wegSeg" hidden><button type="button" id="wAir" aria-pressed="true" data-t="air"></button><button type="button" id="wRoad" aria-pressed="false" data-t="road"></button></div>
     <button class="btn" id="listBtn" type="button" data-t="list"></button>
@@ -207,22 +239,29 @@ body.fitsmode #modeSeg,body.fitsmode #wegSeg,body.fitsmode #listBtn,body.fitsmod
     <div class="badge" id="nBadge">1</div>
     <div class="txt"><div class="lab" id="nLab"></div><div class="nm" id="nName"></div></div>
     <div class="acts">
-      <button class="btn primary" id="nShow" type="button" data-t="show"></button>
+      <button class="btn" id="nShow" type="button" data-t="show"></button>
       <button class="btn go" id="nDone" type="button" data-t="done"></button>
     </div>
   </div>
 </div>
 
 <div class="wrap">
-  <section class="outfits" id="outfits" hidden><div class="inner">
-    <h2 data-t="fitsTitle"></h2>
-    <p class="hint" data-t="fitsHint"></p>
-    <label class="drop" id="drop"><input type="file" id="fitFile" accept="image/*" hidden><img id="fitImg" alt="" hidden><span id="dropTxt" data-t="dropTxt"></span></label>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="fitGo" type="button" data-t="fitGo" disabled></button><span class="status" id="fitStatus"></span></div>
-    <div id="fitOut" style="display:flex;flex-direction:column;gap:10px"></div>
-    <p class="hint" data-t="fitsNote"></p>
-  </div></section>
   <div id="map" role="application" aria-label="__TITLE__"></div>
+  <div class="topright">
+    <button class="btn" id="tourBtn" type="button" aria-pressed="false" data-t="tabtour"></button>
+    <div class="menuwrap">
+      <button class="btn iconbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" data-t-aria="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="menu" id="menu" hidden>
+        <label data-t="language"></label>
+        <div class="seg"><button type="button" id="lEn" aria-pressed="true">English</button><button type="button" id="lDe" aria-pressed="false">Deutsch</button></div>
+        <label data-t="sound"></label>
+        <div class="seg"><button type="button" id="sOn" aria-pressed="true" data-t="on"></button><button type="button" id="sOff" aria-pressed="false" data-t="off"></button></div>
+      </div>
+    </div>
+  </div>
+  <button class="fitsbtn" id="fitsBtn" type="button" data-t="tabfits"></button>
   <aside class="drawer" id="drawer">
     <div class="dhead">
       <div class="t"><h2 id="dTitle"></h2><button class="btn" id="closeBtn" type="button" data-t="close"></button></div>
@@ -242,6 +281,31 @@ body.fitsmode #modeSeg,body.fitsmode #wegSeg,body.fitsmode #listBtn,body.fitsmod
   </aside>
 </div>
 
+<section class="outfits" id="outfits" hidden>
+  <div class="ohead"><h2 data-t="tabfits"></h2><button class="btn iconbtn" id="fitClose" type="button" aria-label="Close">✕</button></div>
+  <p class="hint" data-t="fitsIntro"></p>
+  <div class="seg otabs"><button type="button" data-o="clothes" data-t="oClothes"></button><button type="button" data-o="hair" data-t="oHair"></button><button type="button" data-o="makeup" data-t="oMakeup"></button></div>
+  <div id="oClothes">
+    <div id="photoBox" class="photobox" hidden>
+      <label class="drop" id="drop"><input type="file" id="fitFile" accept="image/*" hidden><img id="fitImg" alt="" hidden><span id="dropTxt" data-t="dropTxt"></span></label>
+      <div class="row"><button class="btn primary" id="fitGo" type="button" data-t="fitGo" disabled></button><span class="status" id="fitStatus"></span></div>
+      <div id="fitOut" class="col"></div>
+    </div>
+    <input class="search" id="oSearch" type="search" autocomplete="off" data-t-ph="searchPh">
+    <div class="seg" id="oWho"></div>
+    <div class="chips" id="oCats"></div>
+    <div class="status" id="catCount"></div>
+    <div id="catList" class="col"></div>
+    <p class="hint" data-t="fitsNote"></p>
+  </div>
+  <div id="oHair" hidden>
+    <p class="hint" data-t="hairIntro"></p>
+    <div class="seg" id="hWho"></div>
+    <div id="hairList" class="col"></div>
+  </div>
+  <div id="oMakeup" hidden><div class="col" id="mkList"></div></div>
+</section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 const SHOPS=__SHOPS__;
@@ -249,6 +313,7 @@ const AVAIL=__AVAIL__;
 const CATS=__CATS__;
 const DEFAULT_OFF=__DEFAULT_OFF__;
 const ITEMS=__ITEMS__;
+const HAIR=__HAIR__;
 const EXTRA=__EXTRA__;
 const PRICES=__PREISE__;
 const $=id=>document.getElementById(id);
@@ -269,7 +334,7 @@ const TX={
   reset:"Reset",resetsure:"Sure?",resettitle:"Reset the whole route",
   start:"Start your Leonida Shopping Tour!",how:"How do you want to shop?",routeSub:"Follow a route, stop by stop",freeSub:"Explore the map and tick off any shop",
   spent:"spent",nodata:"shops without price data",est:"Estimated for all {n} pieces:",exact:"All {n} pieces:",noprice:"No price data for this store yet.",samebrand:"Same store chain as one you already did, counted once.",paid:"You paid:",congrats:"Congratulations!",allclothes:"You now own every piece of clothing in GTA 6.",youspent:"You spent about",partynote:"Estimate from public price lists, plus what you typed in yourself.",nice:"Nice!",
-  tabtour:"Shopping tour",tabfits:"Outfits",pickWhat:"What do you want to do?",fitsSub:"Upload a picture, find the GTA pieces",tourSub:"Visit every clothing store on a route",fitsOff:"Outfits only work on claude.ai.",secClothes:"Clothes & accessories",secHair:"Hairstyle",secTattoo:"Tattoos",hairShops:"Show barbers on map",tattooShops:"Show tattoo studios on map",tapDetails:"Tap for details",similar:"most similar piece",fitsTitle:"Find an outfit",fitsHint:"Upload a GTA 6 screenshot or a photo of a real outfit. Claude finds the most similar GTA pieces, plus accessories, hairstyle and tattoos.",dropTxt:"Tap to choose a picture",fitGo:"Find the pieces",fitBusy:"Claude is looking at the picture…",fitErr:"That didn’t work. Try again in a moment.",fitDenied:"Claude needs your permission to look at pictures. Allow it in this page’s permissions.",fitNone:"No clothing found in the picture.",wardrobe:"Wardrobe",color:"Colour",buyAt:"Buy at",forWho:"for",notInList:"Not in our list yet",guess:"Probably in",showMap:"Show on map",fitsNote:"Our list knows {n} pieces so far (Stock 305, Dr Froogal, Drip Drops and thrift and souvenir shops). Menu names in the game can differ slightly.",
+  tabtour:"Shopping tour",tabfits:"Outfits",fitsIntro:"Search GTA 6 clothes and hairstyles. Tap a piece to see where it is in your wardrobe and which store sells it.",oClothes:"Clothes",oHair:"Hairstyles",oMakeup:"Make-up",searchPh:"Search, e.g. jacket, red, Stock 305",all:"All",pieces:"pieces",from:"from",howFind:"How to find it",colors:"Colours",whereGet:"Where to get it",barber:"Barber",hairstyleRow:"Hairstyle",hairEvery:"At every barber and salon.",hairSpecial:"Vintage Vice City Pack (free, from Chapter 3), at",free0:"free",hairIntro:"Standard styles are at every barber. Signature styles only at certain salons. Magazine styles are unlocked by scanning a style magazine with the WAiNK app; then they show up at salons.",hairMaybeMag:"Not in our list. It may be a magazine style (scan a style magazine with WAiNK) or a salon we have not recorded yet.",tattooWhere:"Tattoo studios:",mk1t:"Home mirror",mk1:"Lucia can put on 3 basic make-up looks for free at the bathroom mirror.",mk2t:"Salons",mk2:"More make-up styles are at hair and beauty salons.",mk3t:"It doesn’t last",mk3:"Make-up fades over time and smears or washes off when Lucia gets wet. It isn’t saved with an outfit.",mk4t:"Magazines",mk4:"Some make-up and hair styles are unlocked by scanning style magazines with the WAiNK app.",pickWhat:"What do you want to do?",fitsSub:"Upload a picture, find the GTA pieces",tourSub:"Visit every clothing store on a route",fitsOff:"Outfits only work on claude.ai.",secClothes:"Clothes & accessories",secHair:"Hairstyle",secTattoo:"Tattoos",hairShops:"Show barbers on map",tattooShops:"Show tattoo studios on map",tapDetails:"Tap for details",similar:"most similar piece",fitsTitle:"Find an outfit",fitsHint:"Upload a GTA 6 screenshot or a photo of a real outfit. Claude finds the most similar GTA pieces, plus accessories, hairstyle and tattoos.",dropTxt:"Tap to choose a picture",fitGo:"Find the pieces",fitBusy:"Claude is looking at the picture…",fitErr:"That didn’t work. Try again in a moment.",fitDenied:"Claude needs your permission to look at pictures. Allow it in this page’s permissions.",fitNone:"No clothing found in the picture.",wardrobe:"Wardrobe",color:"Colour",buyAt:"Buy at",forWho:"for",notInList:"Not in our list yet",guess:"Probably in",showMap:"Show on map",fitsNote:"Our list knows {n} pieces so far (Stock 305, Dr Froogal, Drip Drops and thrift and souvenir shops). Menu names in the game can differ slightly. Prices and pieces: gta6gps.com, op.gg. Hairstyles: howtovideogame.com.",
   where:"Where do you start?",bottomSub:"Key Lento, the south",rightSub:"Ocean Beach, the east",leftSub:"Capri, the west",checkdone:"done"},
  de:{route:"Route",free:"Frei",air:"Luftlinie",road:"Straße",list:"Liste & Filter",settings:"Einstellungen",language:"Sprache",sound:"Sound",on:"An",off:"Aus",
   startpoint:"Startpunkt",bottom:"Unten",right:"Rechts",left:"Links",replay:"Startbildschirm zeigen",
@@ -284,7 +349,7 @@ const TX={
   reset:"Reset",resetsure:"Sicher?",resettitle:"Ganze Route zurücksetzen",
   start:"Start your Leonida Shopping Tour!",how:"Wie willst du shoppen?",routeSub:"Einer Route folgen, Stopp für Stopp",freeSub:"Karte erkunden und beliebige Läden abhaken",
   spent:"ausgegeben",nodata:"Läden ohne Preisdaten",est:"Geschätzt für alle {n} Teile:",exact:"Alle {n} Teile:",noprice:"Für diesen Laden gibt es noch keine Preise.",samebrand:"Gleiche Ladenkette wie ein schon erledigter Laden, wird nur einmal gezählt.",paid:"Du hast bezahlt:",congrats:"Herzlichen Glückwunsch!",allclothes:"Du hast jetzt alle Klamotten in GTA 6.",youspent:"Du hast ungefähr ausgegeben:",partynote:"Schätzung aus öffentlichen Preislisten plus deine eigenen Eingaben.",nice:"Geil!",
-  tabtour:"Shopping-Tour",tabfits:"Outfits",pickWhat:"Was willst du machen?",fitsSub:"Bild hochladen, GTA-Teile finden",tourSub:"Alle Klamottenläden als Route abfahren",fitsOff:"Outfits funktionieren nur auf claude.ai.",secClothes:"Kleidung & Accessoires",secHair:"Frisur",secTattoo:"Tattoos",hairShops:"Friseure auf der Karte zeigen",tattooShops:"Tattoo-Studios auf der Karte zeigen",tapDetails:"Antippen für Details",similar:"ähnlichstes Teil",fitsTitle:"Outfit finden",fitsHint:"Lade einen GTA-6-Screenshot oder ein Foto von einem echten Outfit hoch. Claude findet die ähnlichsten GTA-Teile, dazu Accessoires, Frisur und Tattoos.",dropTxt:"Tippen, um ein Bild auszuwählen",fitGo:"Teile finden",fitBusy:"Claude schaut sich das Bild an…",fitErr:"Das hat nicht geklappt. Versuch es gleich nochmal.",fitDenied:"Claude braucht deine Erlaubnis, um Bilder anzuschauen. Erlaube es in den Berechtigungen dieser Seite.",fitNone:"Auf dem Bild wurde keine Kleidung gefunden.",wardrobe:"Kleiderschrank",color:"Farbe",buyAt:"Kaufen bei",forWho:"für",notInList:"Noch nicht in unserer Liste",guess:"Wahrscheinlich unter",showMap:"Auf Karte zeigen",fitsNote:"Unsere Liste kennt bisher {n} Teile (Stock 305, Dr Froogal, Drip Drops sowie Secondhand- und Souvenirläden). Die Menü-Namen im Spiel können leicht anders heißen.",
+  tabtour:"Shopping-Tour",tabfits:"Outfits",fitsIntro:"Durchsuche GTA-6-Klamotten und Frisuren. Tipp ein Teil an, dann siehst du, wo es im Kleiderschrank ist und welcher Laden es hat.",oClothes:"Kleidung",oHair:"Frisuren",oMakeup:"Make-up",searchPh:"Suchen, z. B. Jacke, rot, Stock 305",all:"Alle",pieces:"Teile",from:"ab",howFind:"So findest du es",colors:"Farben",whereGet:"Wo du sie bekommst",barber:"Friseur",hairstyleRow:"Hairstyle",hairEvery:"Bei jedem Friseur und Salon.",hairSpecial:"Vintage Vice City Pack (gratis, ab Chapter 3), bei",free0:"gratis",hairIntro:"Standard-Frisuren gibt es bei jedem Friseur. Signature-Frisuren nur in bestimmten Salons. Magazin-Frisuren schaltest du frei, indem du ein Style-Magazin mit der WAiNK-App scannst. Danach sind sie beim Friseur verfügbar.",hairMaybeMag:"Nicht in unserer Liste. Vielleicht eine Magazin-Frisur (Style-Magazin mit WAiNK scannen) oder ein Salon, den wir noch nicht erfasst haben.",tattooWhere:"Tattoo-Studios:",mk1t:"Spiegel zu Hause",mk1:"Lucia kann am Badezimmerspiegel 3 einfache Make-up-Looks gratis auftragen.",mk2t:"Salons",mk2:"Mehr Make-up gibt es in Friseur- und Beauty-Salons.",mk3t:"Hält nicht ewig",mk3:"Make-up verblasst mit der Zeit und verschmiert oder geht ab, wenn Lucia nass wird. Es wird nicht mit dem Outfit gespeichert.",mk4t:"Magazine",mk4:"Manche Make-up- und Frisuren-Styles schaltest du frei, indem du Style-Magazine mit der WAiNK-App scannst.",pickWhat:"Was willst du machen?",fitsSub:"Bild hochladen, GTA-Teile finden",tourSub:"Alle Klamottenläden als Route abfahren",fitsOff:"Outfits funktionieren nur auf claude.ai.",secClothes:"Kleidung & Accessoires",secHair:"Frisur",secTattoo:"Tattoos",hairShops:"Friseure auf der Karte zeigen",tattooShops:"Tattoo-Studios auf der Karte zeigen",tapDetails:"Antippen für Details",similar:"ähnlichstes Teil",fitsTitle:"Outfit finden",fitsHint:"Lade einen GTA-6-Screenshot oder ein Foto von einem echten Outfit hoch. Claude findet die ähnlichsten GTA-Teile, dazu Accessoires, Frisur und Tattoos.",dropTxt:"Tippen, um ein Bild auszuwählen",fitGo:"Teile finden",fitBusy:"Claude schaut sich das Bild an…",fitErr:"Das hat nicht geklappt. Versuch es gleich nochmal.",fitDenied:"Claude braucht deine Erlaubnis, um Bilder anzuschauen. Erlaube es in den Berechtigungen dieser Seite.",fitNone:"Auf dem Bild wurde keine Kleidung gefunden.",wardrobe:"Kleiderschrank",color:"Farbe",buyAt:"Kaufen bei",forWho:"für",notInList:"Noch nicht in unserer Liste",guess:"Wahrscheinlich unter",showMap:"Auf Karte zeigen",fitsNote:"Unsere Liste kennt bisher {n} Teile (Stock 305, Dr Froogal, Drip Drops sowie Secondhand- und Souvenirläden). Die Menü-Namen im Spiel können leicht anders heißen. Preise und Teile: gta6gps.com, op.gg. Frisuren: howtovideogame.com.",
   where:"Wo startest du?",bottomSub:"Key Lento, im Süden",rightSub:"Ocean Beach, im Osten",leftSub:"Capri, im Westen",checkdone:"erledigt"}
 };
 let lang=store.get("__KEY__-lang","en");
@@ -293,6 +358,7 @@ const catName=k=>lang==="de"?CATS[k].n:(CATS[k].en||CATS[k].n);
 function applyTexts(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=tr(el.dataset.t).replace("{n}",ITEMS.length)});
+  document.querySelectorAll("[data-t-ph]").forEach(el=>{el.placeholder=tr(el.dataset.tPh)});
   document.querySelectorAll("[data-t-aria]").forEach(el=>{el.setAttribute("aria-label",tr(el.dataset.tAria));el.title=tr(el.dataset.tAria)});
   $("lEn").setAttribute("aria-pressed",lang==="en");$("lDe").setAttribute("aria-pressed",lang==="de");
 }
@@ -416,7 +482,7 @@ const ResetCtl=L.Control.extend({options:{position:"topright"},onAdd(){
   return b}});
 new ResetCtl().addTo(map);
 const MoneyCtl=L.Control.extend({options:{position:"topleft"},onAdd(){const d=L.DomUtil.create("div","money");d.id="money";d.innerHTML="<b>$0</b><small></small>";L.DomEvent.disableClickPropagation(d);return d}});
-new MoneyCtl().addTo(map);map.zoomControl.setPosition("bottomright");
+new MoneyCtl().addTo(map);map.zoomControl.setPosition("bottomleft");
 let markers={};
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -570,7 +636,6 @@ $("lEn").onclick=()=>{lang="en";store.set("__KEY__-lang",lang);sfx.click();rende
 $("lDe").onclick=()=>{lang="de";store.set("__KEY__-lang",lang);sfx.click();render()};
 $("sOn").onclick=()=>{soundOn=true;store.set("__KEY__-sound",true);sfx.pop();render()};
 $("sOff").onclick=()=>{soundOn=false;store.set("__KEY__-sound",false);render()};
-$("replayBtn").onclick=()=>{closeMenu();showIntro()};
 
 /* ---------- Startbildschirm ---------- */
 const ICONS={
@@ -605,95 +670,116 @@ function askMode(){
     const ps=SHOPS.filter(s=>enabled[s.c]);let best=ps[0],bn=-1;ps.forEach(a=>{const n=ps.filter(b=>Math.hypot(a.x-b.x,a.y-b.y)<1500).length;if(n>bn){bn=n;best=a}});const near=ps.filter(b=>Math.hypot(best.x-b.x,best.y-b.y)<1500);map.flyToBounds(L.latLngBounds(near.map(s=>ll(s.x,s.y))),{padding:[30,30],duration:1.2})})})};
   cards.append(r,f);stage.append(q,cards);
 }
-function showIntro(){
-  const intro=$("intro"),stage=$("stage");stage.textContent="";intro.classList.remove("go","boop");intro.hidden=false;
-  if(!(window.claude&&window.claude.use)){askMode();return}
-  const q=document.createElement("div");q.className="ask";q.textContent=tr("pickWhat");
-  const cards=document.createElement("div");cards.className="cards";cards.style.setProperty("--n",2);
-  const f=cardEl("fits",tr("tabfits"),tr("fitsSub"),1,"-2deg"), s=cardEl("tour",tr("tabtour"),tr("tourSub"),2,"2deg");
-  f.onclick=async()=>{sfx.pop();await sampleReady;if(!SAMPLE){f.querySelector("small").textContent=tr("fitsOff");return}leave(stage,f,()=>{setTab("fits");closeIntro()})};
-  s.onclick=()=>{sfx.pop();leave(stage,s,()=>{setTab("tour");askMode()})};
-  cards.append(f,s);stage.append(q,cards);
-}
-/* ---------- Outfits (nur in der Claude-Version: Bilderkennung über claude.use("sample")) ---------- */
-let SAMPLE=null,fitBlob=null;
+/* ---------- Outfits ---------- */
+let SAMPLE=null,fitBlob=null,oTab="clothes",oWho="all",oCat="all",oQuery="",hWho="Jason";
 const CATDE={"Hats":"Hüte & Caps","T-shirts":"T-Shirts","Tops":"Tops","Jackets":"Jacken","Hoodies & sweatshirts":"Hoodies & Sweatshirts","Pants":"Hosen","Shorts":"Shorts","Shoes":"Schuhe","Glasses":"Brillen","Masks":"Masken","Jewelry":"Schmuck","Dresses":"Kleider","Skirts":"Röcke","Outfits":"Outfits","Accessories":"Accessoires"};
 const catLabel=c=>lang==="de"?(CATDE[c]||c):c;
-function setTab(t){const f=t==="fits";$("outfits").hidden=!f;$("tabTour").setAttribute("aria-pressed",!f);$("tabFits").setAttribute("aria-pressed",f);
-  document.body.classList.toggle("fitsmode",f);if(!f)map.invalidateSize()}
-$("tabTour").onclick=()=>{sfx.click();if(extraLayer){extraLayer.remove();extraLayer=null}setTab("tour")};
-$("tabFits").onclick=()=>{sfx.click();setTab("fits")};
+const TABDE={Standard:"Standard",Signature:"Signature",Special:"Special","Creative Styles":"Creative Styles"};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function openFits(){$("outfits").hidden=false;sfx.pop();renderFits()}
+function closeFits(){$("outfits").hidden=true;sfx.click();map.invalidateSize()}
+$("fitsBtn").onclick=openFits;$("fitClose").onclick=closeFits;
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{oTab=b.dataset.o;sfx.click();renderFits()});
+$("oSearch").oninput=()=>{oQuery=$("oSearch").value.trim().toLowerCase();renderCatalog()};
 $("fitFile").onchange=()=>{const f=$("fitFile").files[0];if(!f)return;fitBlob=f;const img=$("fitImg");img.src=URL.createObjectURL(f);img.hidden=false;$("dropTxt").hidden=true;$("fitGo").disabled=false;$("fitOut").textContent="";$("fitStatus").textContent=""};
+
+function itemImg(it){
+  const box=el("div","thumb");box.textContent="👕";
+  if(it&&it.img){const im=new Image();im.alt="";im.loading="lazy";im.onload=()=>{box.textContent="";box.appendChild(im)};im.src="fits/"+it.img+".webp"}
+  return box;
+}
+function shopsOf(storeName){const names=storeName.split(",").map(x=>x.trim());return SHOPS.filter(s=>names.some(n=>s.n.startsWith(n))).map(s=>s.n)}
+function chipRow(parts){const p=el("div","path");parts.forEach((x,i)=>{if(i)p.appendChild(el("i",null,"→"));p.appendChild(el("span",null,x))});return p}
+function itemRow(it,extra){
+  const card=el("div","piece");
+  const hd=el("button","hd");hd.type="button";hd.setAttribute("aria-expanded","false");
+  const tx=el("div","tx");
+  if(extra&&extra.slot)tx.appendChild(el("div","slot",extra.slot+(extra.similar?" · "+tr("similar"):"")));
+  tx.appendChild(el("div","nm",it.n));
+  const low=Math.min(...it.v.map(v=>v[1]||Infinity));
+  tx.appendChild(el("div","meta",catLabel(it.cat||"?")+" · "+it.store+(isFinite(low)?" · "+(it.v.length>1?tr("from")+" ":"")+"$"+low:"")));
+  hd.append(itemImg(it),tx,el("span","chev","›"));
+  const det=el("div","det");
+  det.appendChild(el("div","lbl",tr("howFind")));
+  const col=(extra&&extra.variant)||(it.v[0]&&it.v[0][0]);
+  det.appendChild(chipRow([tr("wardrobe"),catLabel(it.cat||"?"),it.n].concat(col?[col]:[])));
+  if(it.v.length>1){det.appendChild(el("div","lbl",tr("colors")));const cl=el("div","meta");cl.textContent=it.v.map(v=>v[0]+(v[1]?" $"+v[1]:"")).join(" · ");det.appendChild(cl)}
+  det.appendChild(el("div","lbl",tr("buyAt")));
+  const sh=shopsOf(it.store);det.appendChild(el("div","meta",(sh.length?sh.join(" · "):it.store)+(it.who?" · "+tr("forWho")+" "+it.who:"")));
+  hd.onclick=()=>{const o=card.classList.toggle("open");hd.setAttribute("aria-expanded",String(o));sfx.click()};
+  card.append(hd,det);return card;
+}
+function hairWhere(h){
+  if(h.tab==="Standard")return tr("hairEvery");
+  if(h.tab==="Special")return tr("hairSpecial")+" "+h.where;
+  return h.where;
+}
+function hairRow(h,extra){
+  const card=el("div","piece");const hd=el("button","hd");hd.type="button";
+  const tx=el("div","tx");
+  if(extra&&extra.slot)tx.appendChild(el("div","slot",extra.slot));
+  tx.appendChild(el("div","nm",h.n));
+  tx.appendChild(el("div","meta",(TABDE[h.tab]||h.tab)+" · "+(h.price?"$"+h.price:tr("free0"))+" · "+h.who));
+  const box=el("div","thumb");box.textContent="✂";hd.append(box,tx,el("span","chev","›"));
+  const det=el("div","det");
+  det.appendChild(el("div","lbl",tr("howFind")));
+  det.appendChild(chipRow([tr("barber"),tr("hairstyleRow"),h.tab==="Creative Styles"?"Creative Styles":(TABDE[h.tab]||h.tab),h.n]));
+  det.appendChild(el("div","lbl",tr("whereGet")));
+  det.appendChild(el("div","meta",hairWhere(h)));
+  hd.onclick=()=>{card.classList.toggle("open");sfx.click()};
+  card.append(hd,det);return card;
+}
+function segBtns(id,opts,cur,on){const w=$(id);w.textContent="";opts.forEach(([v,t])=>{const b=el("button",null,t);b.type="button";b.setAttribute("aria-pressed",v===cur);b.onclick=()=>{on(v);sfx.click()};w.appendChild(b)})}
+function renderCatalog(){
+  const list=$("catList");list.textContent="";
+  const items=ITEMS.filter(it=>(oWho==="all"||(it.who||"").includes(oWho))&&(oCat==="all"||it.cat===oCat)&&(!oQuery||(it.n+" "+it.store+" "+it.v.map(v=>v[0]).join(" ")).toLowerCase().includes(oQuery)));
+  $("catCount").textContent=items.length+" "+tr("pieces");
+  items.slice(0,120).forEach(it=>list.appendChild(itemRow(it)));
+}
+function renderHair(){
+  segBtns("hWho",[["Jason","Jason"],["Lucia","Lucia"]],hWho,v=>{hWho=v;renderHair()});
+  const list=$("hairList");list.textContent="";
+  ["Standard","Signature","Special","Creative Styles"].forEach(tab=>{
+    const hs=HAIR.filter(h=>h.who===hWho&&h.tab===tab);if(!hs.length)return;
+    list.appendChild(el("div","secttl",TABDE[tab]||tab));
+    hs.forEach(h=>list.appendChild(hairRow(h)));
+  });
+}
+function renderFits(){
+  document.querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===oTab));
+  $("oClothes").hidden=oTab!=="clothes";$("oHair").hidden=oTab!=="hair";$("oMakeup").hidden=oTab!=="makeup";
+  $("photoBox").hidden=!SAMPLE;
+  segBtns("oWho",[["all",tr("all")],["Jason","Jason"],["Lucia","Lucia"]],oWho,v=>{oWho=v;renderFits()});
+  const cats=[...new Set(ITEMS.map(i=>i.cat).filter(Boolean))];
+  const cw=$("oCats");cw.textContent="";[["all",tr("all")]].concat(cats.map(c=>[c,catLabel(c)])).forEach(([v,t])=>{const b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",v===oCat);b.onclick=()=>{oCat=v;sfx.click();renderFits()};cw.appendChild(b)});
+  if(oTab==="clothes")renderCatalog();
+  if(oTab==="hair")renderHair();
+  if(oTab==="makeup"){const m=$("mkList");m.textContent="";["mk1","mk2","mk3","mk4"].forEach(k=>{const c=el("div","piece");c.appendChild(el("div","nm",tr(k+"t")));c.appendChild(el("div","meta",tr(k)));m.appendChild(c)})}
+}
 function catalogText(){return ITEMS.map((it,i)=>i+"|"+it.n+"|"+(it.cat||"?")+"|"+(it.who||"")+"|"+it.store+"|"+it.v.map(v=>v[0]).join("/")).join("\n")}
-function nearestShopOf(storeName){const names=storeName.split(",").map(x=>x.trim());return SHOPS.find(s=>names.some(n=>s.n.startsWith(n)))}
-let extraLayer=null;
-function showPlaces(cat){
-  setTab("tour");if(extraLayer)extraLayer.remove();extraLayer=L.layerGroup().addTo(map);
-  const pts=EXTRA.filter(p=>p.c===cat);
-  pts.forEach(p=>{const icon=L.divIcon({className:"",html:'<div class="pin" style="background:'+(cat==="tattoo"?"#b9a4ff":"#27d3c3")+'">'+(cat==="tattoo"?"✒":"✂")+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]});
-    L.marker(ll(p.x,p.y),{icon,title:p.n}).bindPopup(()=>{const d=document.createElement("div");d.className="pop";const b=document.createElement("b");b.textContent=p.n;d.appendChild(b);return d}).addTo(extraLayer)});
-  if(pts.length)map.flyToBounds(L.latLngBounds(pts.map(p=>ll(p.x,p.y))),{padding:[30,30],duration:1})
-}
-function thumbFor(box){
-  const w=document.createElement("div");w.className="thumb";w.textContent="👕";
-  const img=$("fitImg");
-  if(!Array.isArray(box)||box.length!==4||!img.naturalWidth)return w;
-  let [x,y,bw,bh]=box.map(Number);if([x,y,bw,bh].some(v=>!isFinite(v)))return w;
-  const pad=.08;x-=bw*pad;y-=bh*pad;bw*=1+2*pad;bh*=1+2*pad;
-  const W=img.naturalWidth,H=img.naturalHeight;
-  let sx=Math.max(0,x*W),sy=Math.max(0,y*H),sw=Math.min(W-sx,bw*W),sh=Math.min(H-sy,bh*H);
-  if(sw<4||sh<4)return w;
-  const s=Math.max(sw,sh);sx=Math.max(0,Math.min(W-s,sx+sw/2-s/2));sy=Math.max(0,Math.min(H-s,sy+sh/2-s/2));
-  const side=Math.min(s,W,H);
-  const c=document.createElement("canvas");c.width=112;c.height=112;
-  try{c.getContext("2d").drawImage(img,sx,sy,side,side,0,0,112,112);w.textContent="";w.appendChild(c)}catch(e){}
-  return w;
-}
-function sectionTitle(txt){const h=document.createElement("div");h.className="secttl";h.textContent=txt;return h}
+function hairText(){return HAIR.map((h,i)=>i+"|"+h.n+"|"+h.who+"|"+h.tab).join("\n")}
 function renderPieces(list,hair,tattoos){
   const out=$("fitOut");out.textContent="";
-  if(!list.length&&!hair&&!(tattoos&&tattoos.length)){const p=document.createElement("p");p.className="status";p.textContent=tr("fitNone");out.appendChild(p);return}
-  const chip=(txt)=>{const s=document.createElement("span");s.textContent=txt;return s},arrow=()=>{const i=document.createElement("i");i.textContent="→";return i};
-  if(list.length){out.appendChild(sectionTitle(tr("secClothes")));const h=document.createElement("p");h.className="hint";h.textContent=tr("tapDetails");out.appendChild(h)}
+  if(!list.length&&!hair&&!(tattoos&&tattoos.length)){out.appendChild(el("p","status",tr("fitNone")));return}
+  if(list.length)out.appendChild(el("div","secttl",tr("secClothes")));
   list.forEach(pc=>{
     const it=Number.isInteger(pc.id)&&ITEMS[pc.id]?ITEMS[pc.id]:null;
-    const card=document.createElement("div");card.className="piece"+(it?"":" miss");
-    const hd=document.createElement("button");hd.type="button";hd.className="hd";hd.setAttribute("aria-expanded","false");
-    const tx=document.createElement("div");tx.className="tx";
-    const slot=document.createElement("div");slot.className="slot";slot.textContent=String(pc.slot||"")+(it&&pc.exact===false?" · "+tr("similar"):"");
-    const nm=document.createElement("div");nm.className="nm";nm.textContent=it?it.n:String(pc.description||"");
-    tx.append(slot,nm);const ch=document.createElement("span");ch.className="chev";ch.textContent="›";hd.append(thumbFor(pc.box),tx,ch);
-    const det=document.createElement("div");det.className="det";
-    hd.onclick=()=>{const o=card.classList.toggle("open");hd.setAttribute("aria-expanded",String(o));sfx.click()};
-    if(it){
-      if(pc.description){const dsc=document.createElement("div");dsc.className="meta";dsc.textContent=String(pc.description);det.appendChild(dsc)}
-      const path=document.createElement("div");path.className="path";
-      path.append(chip(tr("wardrobe")),arrow(),chip(catLabel(it.cat||"?")),arrow(),chip(it.n));
-      const col=pc.variant||(it.v[0]&&it.v[0][0]);if(col){path.append(arrow(),chip(tr("color")+": "+col))}
-      det.appendChild(path);
-      const v=it.v.find(x=>x[0]===col)||it.v[0];
-      const meta=document.createElement("div");meta.className="meta";
-      meta.textContent=tr("buyAt")+" "+it.store+(v&&v[1]?" · $"+v[1]:"")+(it.who?" · "+tr("forWho")+" "+it.who:"");
-      det.appendChild(meta);
-      const shop=nearestShopOf(it.store);
-      if(shop){const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=tr("showMap");b.onclick=()=>{setTab("tour");fly(shop)};det.appendChild(b)}
-    }else{
-      const meta=document.createElement("div");meta.className="meta";
-      meta.textContent=tr("notInList")+(pc.category?" · "+tr("guess")+" "+catLabel(String(pc.category)):"")+(pc.color?" · "+tr("color")+": "+String(pc.color):"");
-      det.appendChild(meta);
-    }
-    card.append(hd,det);out.appendChild(card);
+    if(it){out.appendChild(itemRow(it,{slot:String(pc.slot||""),similar:pc.exact===false,variant:pc.variant}));return}
+    const card=el("div","piece miss");const hd=el("div","hd");const tx=el("div","tx");
+    tx.append(el("div","slot",String(pc.slot||"")),el("div","nm",String(pc.description||"")),el("div","meta",tr("notInList")+(pc.category?" · "+tr("guess")+" "+catLabel(String(pc.category)):"")));
+    const box=el("div","thumb");box.textContent="?";hd.append(box,tx);card.appendChild(hd);out.appendChild(card);
   });
-  if(hair&&hair.description){
-    out.appendChild(sectionTitle(tr("secHair")));
-    const card=document.createElement("div");card.className="piece";const nm=document.createElement("div");nm.className="nm";nm.textContent=String(hair.description);
-    const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=tr("hairShops");b.onclick=()=>showPlaces("haircut");card.append(nm,b);out.appendChild(card);
+  if(hair){
+    out.appendChild(el("div","secttl",tr("secHair")));
+    const h=Number.isInteger(hair.id)&&HAIR[hair.id]?HAIR[hair.id]:null;
+    if(h)out.appendChild(hairRow(h,{slot:String(hair.description||"")}));
+    else{const c=el("div","piece miss");c.append(el("div","nm",String(hair.description||"")),el("div","meta",tr("hairMaybeMag")));out.appendChild(c)}
   }
   if(tattoos&&tattoos.length){
-    out.appendChild(sectionTitle(tr("secTattoo")));
-    const card=document.createElement("div");card.className="piece";
-    tattoos.forEach(tt=>{const m=document.createElement("div");m.className="meta";m.textContent=String(tt.placement||"")+": "+String(tt.description||"");card.appendChild(m)});
-    const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=tr("tattooShops");b.onclick=()=>showPlaces("tattoo");card.appendChild(b);out.appendChild(card);
+    out.appendChild(el("div","secttl",tr("secTattoo")));
+    const c=el("div","piece");tattoos.forEach(tt=>c.appendChild(el("div","meta",String(tt.placement||"")+": "+String(tt.description||""))));
+    c.appendChild(el("div","meta",tr("tattooWhere")+" "+EXTRA.filter(p=>p.c==="tattoo").map(p=>p.n).join(" · ")));
+    out.appendChild(c);
   }
 }
 $("fitGo").onclick=async()=>{
@@ -701,11 +787,10 @@ $("fitGo").onclick=async()=>{
   $("fitGo").disabled=true;$("fitStatus").textContent=tr("fitBusy");$("fitOut").textContent="";
   const L2=lang==="de"?"German":"English";
   const prompt="The attached image shows either a screenshot from the video game GTA 6 or a photo of a real-life outfit.\n"+
-    "1) List every visible clothing piece and accessory (headwear, glasses, top, jacket, bottoms, shoes, jewelry, bags, watches).\n"+
-    "For each, pick the MOST SIMILAR item from this CATALOG of GTA 6 items (format: id|name|category|character|store|colours). For a real photo, choose the closest look-alike. Use null only if nothing in the catalog is of the same type.\n"+
-    "2) Describe the hairstyle in a few words.\n3) List visible tattoos with placement.\n"+
-    "Reply with JSON only: {\"pieces\":[{\"slot\":\"short slot name in "+L2+"\",\"description\":\"short description in "+L2+"\",\"category\":\"catalog category name\",\"color\":\"colour\",\"id\":number|null,\"variant\":\"closest colour name from the catalog or null\",\"exact\":true if it is clearly the same item, false if only similar,\"box\":[x,y,w,h] tight bounding box of this piece in the image as fractions 0..1 of image width/height}],"+
-    "\"hair\":{\"description\":\"in "+L2+"\"}|null,\"tattoos\":[{\"placement\":\"in "+L2+"\",\"description\":\"in "+L2+"\"}]}\n\nCATALOG:\n"+catalogText();
+    "1) List every visible clothing piece and accessory. For each, pick the MOST SIMILAR item from CATALOG (id|name|category|character|store|colours). For a real photo choose the closest look-alike; null only if nothing of the same type exists.\n"+
+    "2) Pick the most similar hairstyle from HAIR (id|name|character|tab), or null.\n3) List visible tattoos with placement.\n"+
+    "Reply with JSON only: {\"pieces\":[{\"slot\":\"short slot name in "+L2+"\",\"description\":\"short, in "+L2+"\",\"category\":\"catalog category\",\"id\":number|null,\"variant\":\"closest colour name from the catalog or null\",\"exact\":true|false}],"+
+    "\"hair\":{\"id\":number|null,\"description\":\"short, in "+L2+"\"}|null,\"tattoos\":[{\"placement\":\"in "+L2+"\",\"description\":\"in "+L2+"\"}]}\n\nCATALOG:\n"+catalogText()+"\n\nHAIR:\n"+hairText();
   try{
     const res=await SAMPLE.json(prompt,{images:[fitBlob],modelTier:"default"});
     const list=Array.isArray(res&&res.pieces)?res.pieces.slice(0,14):[];
@@ -716,9 +801,13 @@ $("fitGo").onclick=async()=>{
 const sampleReady=(async()=>{try{if(!window.claude||!window.claude.use)return;const s=await claude.use("sample");if(!s)return;
   const lim=await s.limits().catch(()=>null);if(!lim||!lim.images)return;SAMPLE=s;
   if(lim.images.mediaTypes)$("fitFile").accept=lim.images.mediaTypes.join(",");
-  $("topTabs").hidden=false;applyTexts();document.querySelector('[data-t="fitsNote"]').textContent=tr("fitsNote").replace("{n}",ITEMS.length);
+  if(!$("outfits").hidden)renderFits();
 }catch(e){}})();
-showIntro();
+/* Shopping-Tour-Leiste ein/aus */
+function setTour(on){document.body.classList.toggle("tour",on);$("tourBtn").setAttribute("aria-pressed",on);store.set("__KEY__-tourOn",on);setTimeout(()=>map.invalidateSize(),50)}
+$("tourBtn").onclick=()=>{sfx.click();setTour(!document.body.classList.contains("tour"))};
+setTour(store.get("__KEY__-tourOn",false));
+
 buildRoute();render();
 map.fitBounds(L.latLngBounds(SHOPS.map(s=>ll(s.x,s.y))),{padding:[20,20]});
 

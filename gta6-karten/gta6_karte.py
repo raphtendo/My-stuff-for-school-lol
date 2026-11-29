@@ -140,7 +140,7 @@ def karte(args):
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     t = open(os.path.join(HIER, "vorlage.html"), encoding="utf-8").read()
     t = (t.replace("__LEAFLET_CSS__", open(css).read()).replace("__SHOPS__", j(daten_js)).replace("__AVAIL__", j(avail))
-          .replace("__EXTRA__", j([{"n": m["name"], "c": m["category"], "x": round(m["x"]), "y": round(m["y"])} for m in orte if m["category"] in cfg.get("extra_orte", [])])).replace("__ITEMS__", j(json.load(open(os.path.join(HIER, cfg["outfit_items"]), encoding="utf-8")) if cfg.get("outfit_items") else [])).replace("__CATS__", j(kats)).replace("__PREISE__", j({k: v for k, v in cfg.get("preise", {}).items() if not k.startswith("_")})).replace("__DEFAULT_OFF__", j(cfg.get("standard_aus", [])))
+          .replace("__EXTRA__", j([{"n": m["name"], "c": m["category"], "x": round(m["x"]), "y": round(m["y"])} for m in orte if m["category"] in cfg.get("extra_orte", [])])).replace("__HAIR__", j(json.load(open(os.path.join(HIER, cfg["frisuren"]), encoding="utf-8")) if cfg.get("frisuren") else [])).replace("__ITEMS__", j(json.load(open(os.path.join(HIER, cfg["outfit_items"]), encoding="utf-8")) if cfg.get("outfit_items") else [])).replace("__CATS__", j(kats)).replace("__PREISE__", j({k: v for k, v in cfg.get("preise", {}).items() if not k.startswith("_")})).replace("__DEFAULT_OFF__", j(cfg.get("standard_aus", [])))
           .replace("__TITLE__", cfg["titel"]).replace("__KEY__", cfg["speicher_name"])
           .replace("__DATE__", datetime.date.today().strftime("%d.%m.%Y")))
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(t)
