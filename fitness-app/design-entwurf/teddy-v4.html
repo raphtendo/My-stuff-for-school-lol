@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Talilulu Teddy Modell 4</title>
+<style>body{margin:0;background:#fff}svg{display:block;width:1000px;height:1000px}</style></head>
+<body>
+<script>
+// Flach: keine Schatten, kein Glanz, keine Umrisse. Nur Farbflächen.
+const P={fur:"#a8683c",arm:"#93582f",mask:"#c98a5a",muzzle:"#f2d1a4",nose:"#3b2416",eye:"#ffffff",pupil:"#1f1410",feet:"#7a4423"};
+
+const teddyBody=`
+  <!-- Ohren -->
+  <circle cx="168" cy="92" r="40" fill="${P.fur}"/><circle cx="332" cy="92" r="40" fill="${P.fur}"/>
+  <circle cx="168" cy="92" r="20" fill="${P.muzzle}"/><circle cx="332" cy="92" r="20" fill="${P.muzzle}"/>
+  <!-- Beine direkt am Körper -->
+  <rect x="186" y="360" width="46" height="70" rx="23" fill="${P.fur}"/><rect x="268" y="360" width="46" height="70" rx="23" fill="${P.fur}"/>
+  <rect x="172" y="414" width="72" height="30" rx="15" fill="${P.feet}"/><rect x="256" y="414" width="72" height="30" rx="15" fill="${P.feet}"/>
+  <!-- Kopf + Birnen-Körper als eine Form -->
+  <path d="M144 160 C 144 64, 356 64, 356 160 C 356 220, 404 284, 400 344 C 396 420, 104 420, 100 344 C 96 284, 144 220, 144 160 Z" fill="${P.fur}"/>
+  <!-- Arme (etwas dunkler, flach) -->
+  <path d="M118 262 C 70 286, 62 352, 96 368 C 120 378, 138 330, 140 290 Z" fill="${P.arm}"/>
+  <path d="M382 262 C 430 286, 438 352, 404 368 C 380 378, 362 330, 360 290 Z" fill="${P.arm}"/>
+  <!-- Bauch -->
+  <ellipse cx="250" cy="330" rx="76" ry="58" fill="${P.muzzle}"/>
+  <!-- helle Gesichtsmaske -->
+  <path d="M170 168 C 170 120, 236 116, 250 142 C 264 116, 330 120, 330 168 C 330 214, 290 232, 250 222 C 210 232, 170 214, 170 168 Z" fill="${P.mask}"/>
+  <!-- Augen -->
+  <ellipse cx="212" cy="168" rx="33" ry="38" fill="${P.eye}"/><ellipse cx="288" cy="168" rx="33" ry="38" fill="${P.eye}"/>
+  <ellipse cx="219" cy="176" rx="15" ry="22" fill="${P.pupil}"/><ellipse cx="295" cy="176" rx="15" ry="22" fill="${P.pupil}"/>
+  <circle cx="212" cy="163" r="7" fill="${P.eye}"/><circle cx="288" cy="163" r="7" fill="${P.eye}"/>
+  <!-- Schnauze -->
+  <ellipse cx="250" cy="226" rx="34" ry="23" fill="${P.muzzle}"/>
+  <path d="M236 212 Q 250 204 264 212 Q 266 224 250 228 Q 234 224 236 212 Z" fill="${P.nose}"/>
+  <path d="M240 238 Q 250 246 260 238" stroke="${P.nose}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+
+const icon=`<rect width="500" height="500" fill="${P.fur}"/>
+  <g transform="translate(250 270) scale(2.35) translate(-250 -180)">
+    <circle cx="168" cy="92" r="40" fill="${P.fur}"/><circle cx="332" cy="92" r="40" fill="${P.fur}"/>
+    <path d="M170 168 C 170 120, 236 116, 250 142 C 264 116, 330 120, 330 168 C 330 214, 290 232, 250 222 C 210 232, 170 214, 170 168 Z" fill="${P.mask}"/>
+    <ellipse cx="212" cy="168" rx="33" ry="38" fill="${P.eye}"/><ellipse cx="288" cy="168" rx="33" ry="38" fill="${P.eye}"/>
+    <ellipse cx="219" cy="176" rx="15" ry="22" fill="${P.pupil}"/><ellipse cx="295" cy="176" rx="15" ry="22" fill="${P.pupil}"/>
+    <circle cx="212" cy="163" r="7" fill="${P.eye}"/><circle cx="288" cy="163" r="7" fill="${P.eye}"/>
+    <ellipse cx="250" cy="226" rx="34" ry="23" fill="${P.muzzle}"/>
+    <path d="M236 212 Q 250 204 264 212 Q 266 224 250 228 Q 234 224 236 212 Z" fill="${P.nose}"/>
+  </g>`;
+
+document.body.innerHTML=
+ `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><rect width="500" height="500" fill="#ffffff"/><g transform="translate(0 20)">${teddyBody}</g></svg>`+
+ `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">${icon}</svg>`;
+</script></body></html>
