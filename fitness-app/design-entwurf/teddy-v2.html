@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Talilulu Teddy Modell 2</title>
+<style>body{margin:0;background:#fff}svg{display:block}</style></head>
+<body>
+<script>
+// Nur 3 Farben: Fell, Bauch, Linie
+const F="#a8693f", B="#f4d2a2", K="#3a2418", LW=6;
+const limb=(d,w)=>`<path d="${d}" stroke="${K}" stroke-width="${w+LW*2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${F}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const foot=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="24" ry="13" fill="${F}" stroke="${K}" stroke-width="${LW}"/><ellipse cx="${x}" cy="${y-1}" rx="11" ry="5" fill="${B}"/>`;
+
+function teddy({arms,eyes,mouth,brows="",legs="stand",bob=0}){
+  const L=legs==="jump"?[["M130 318 L 112 382",108,392],["M170 318 L 188 382",192,392]]:[["M130 318 L 126 384",120,394],["M170 318 L 174 384",180,394]];
+  return `<g transform="translate(0 ${-bob})">
+  ${L.map(([d])=>limb(d,26)).join("")}${L.map(([,x,y])=>foot(x,y)).join("")}
+  ${arms.back||""}
+  <!-- Birnen-Oberkörper -->
+  <path d="M130 186 C 110 194, 84 258, 88 296 C 92 332, 208 332, 212 296 C 216 258, 190 194, 170 186 Z" fill="${F}" stroke="${K}" stroke-width="${LW}" stroke-linejoin="round"/>
+  <ellipse cx="150" cy="282" rx="40" ry="34" fill="${B}"/>
+  ${arms.front}
+  <!-- Kopf -->
+  <circle cx="92" cy="64" r="27" fill="${F}" stroke="${K}" stroke-width="${LW}"/><circle cx="208" cy="64" r="27" fill="${F}" stroke="${K}" stroke-width="${LW}"/>
+  <circle cx="92" cy="64" r="13" fill="${B}"/><circle cx="208" cy="64" r="13" fill="${B}"/>
+  <circle cx="150" cy="116" r="76" fill="${F}" stroke="${K}" stroke-width="${LW}"/>
+  ${eyes}${brows}
+  <ellipse cx="150" cy="150" rx="32" ry="23" fill="${B}"/>
+  <ellipse cx="150" cy="139" rx="12" ry="8.5" fill="${K}"/>
+  ${mouth}
+  ${arms.top||""}
+  </g>`;
+}
+const eyesOpen=`<ellipse cx="120" cy="108" rx="19" ry="23" fill="${B}"/><ellipse cx="180" cy="108" rx="19" ry="23" fill="${B}"/>
+  <ellipse cx="124" cy="113" rx="10" ry="13" fill="${K}"/><ellipse cx="184" cy="113" rx="10" ry="13" fill="${K}"/>
+  <circle cx="128" cy="107" r="4" fill="${B}"/><circle cx="188" cy="107" r="4" fill="${B}"/>`;
+const eyesHappy=`<path d="M104 112 q16 -20 32 0" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M164 112 q16 -20 32 0" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+const smile=`<path d="M138 156 q12 10 24 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const bigSmile=`<path d="M132 154 Q150 182 168 154 Z" fill="${K}"/>`;
+const grin=`<path d="M134 154 Q150 172 170 152" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const browsFirm=`<path d="M104 84 l28 8" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M196 84 l-28 8" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`;
+
+const poses=[
+ ["Hallo!",teddy({eyes:eyesOpen,mouth:smile,arms:{
+   front:limb("M124 204 Q 92 260 96 330",22)+`<circle cx="96" cy="334" r="15" fill="${F}" stroke="${K}" stroke-width="${LW}"/>`
+        +limb("M176 204 Q 228 186 236 128",22)+`<circle cx="238" cy="122" r="16" fill="${F}" stroke="${K}" stroke-width="${LW}"/>`}})],
+ ["Jubeln",teddy({eyes:eyesHappy,mouth:bigSmile,legs:"jump",bob:14,arms:{
+   front:"",top:limb("M124 206 Q 62 186 34 104",22)+`<circle cx="32" cy="96" r="16" fill="${F}" stroke="${K}" stroke-width="${LW}"/>`
+        +limb("M176 206 Q 238 186 266 104",22)+`<circle cx="268" cy="96" r="16" fill="${F}" stroke="${K}" stroke-width="${LW}"/>`}})],
+ ["Stark",teddy({eyes:eyesOpen,mouth:grin,brows:browsFirm,arms:{
+   front:"",top:limb("M122 210 L 50 214 L 30 160",26)+`<circle cx="28" cy="150" r="18" fill="${F}" stroke="${K}" stroke-width="${LW}"/><path d="M44 196 q-14 -12 -10 -30" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+        +limb("M178 210 L 250 214 L 270 160",26)+`<circle cx="272" cy="150" r="18" fill="${F}" stroke="${K}" stroke-width="${LW}"/><path d="M256 196 q14 -12 10 -30" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`}})]
+];
+document.body.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="1920" height="940">
+  <rect width="960" height="470" fill="#ffffff"/>
+  ${poses.map(([t,g],i)=>`<g transform="translate(${i*320+10} 18)">${g}
+     <text x="150" y="438" text-anchor="middle" font-family="Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="22" fill="${K}">${t}</text></g>`).join("")}
+</svg>`;
+</script></body></html>
