@@ -164,8 +164,6 @@ html{overflow:hidden}
         <div class="seg"><button type="button" id="lEn" aria-pressed="true">English</button><button type="button" id="lDe" aria-pressed="false">Deutsch</button></div>
         <label data-t="sound"></label>
         <div class="seg"><button type="button" id="sOn" aria-pressed="true" data-t="on"></button><button type="button" id="sOff" aria-pressed="false" data-t="off"></button></div>
-        <label data-t="startpoint"></label>
-        <div class="seg"><button type="button" id="stS" data-t="bottom"></button><button type="button" id="stE" data-t="right"></button><button type="button" id="stW" data-t="left"></button></div>
         <button class="btn" id="replayBtn" type="button" data-t="replay"></button>
       </div>
     </div>
@@ -222,7 +220,7 @@ const TX={
   freehint:"Free mode: tap any shop on the map, see what it sells and tick it off with “Done ✓”.",
   next:"Next stop",loading:"Loading…",show:"Show",done:"Done ✓",undo:"Not done yet",close:"Close",
   hidedone:"Hide done",showdone:"Show done",resetall:"Reset",sure:"Delete everything?",yes:"Yes",no:"No",
-  foot:"The route always goes to the nearest shop, from your start point to the opposite side of the map. “Air” is the direct line, “Road” the fastest way over streets and highways (driving direction and lanes ignored). With “Road” the whole route is grey and the part to your next shop is pink.",
+  foot:"The route starts in the south and always goes to the nearest shop. Each store chain is visited only once: as soon as you have done one location, the other locations of that chain disappear. “Air” is the direct line, “Road” the fastest way over streets and highways (driving direction and lanes ignored). With “Road” the whole route is grey and the part to your next shop is pink.",
   places:"Places:",mapimg:"Map image:",savedDevice:"Saved on this device",savedAcc:"Saved to your account",saving:"Saving…",
   whats:"What's here:",nodesc:"No description yet.",fits:"View outfits on gtafits.com ↗",
   finished:"Finished",alldone:"All done!",nocat:"No category selected",pickcat:"Pick a category under “List & filter”",
@@ -236,7 +234,7 @@ const TX={
   freehint:"Freier Modus: Tipp irgendeinen Laden auf der Karte an, schau was es dort gibt, und hak ihn mit „Erledigt ✓“ ab.",
   next:"Nächster Stopp",loading:"Lädt…",show:"Zeigen",done:"Erledigt ✓",undo:"Doch nicht erledigt",close:"Schließen",
   hidedone:"Erledigte ausblenden",showdone:"Erledigte zeigen",resetall:"Zurücksetzen",sure:"Alles löschen?",yes:"Ja",no:"Nein",
-  foot:"Die Route geht immer zum nächsten Laden, vom Startpunkt bis zur anderen Seite der Karte. „Luftlinie“ ist der direkte Weg, „Straße“ der schnellste Weg über Straßen und Autobahnen (Fahrtrichtung und Straßenseite egal). Bei „Straße“ ist die ganze Strecke grau und das Stück bis zum nächsten Laden pink.",
+  foot:"Die Route startet im Süden und geht immer zum nächsten Laden. Jede Ladenkette wird nur einmal angefahren: Sobald du eine Filiale erledigt hast, verschwinden die anderen Filialen dieser Kette. „Luftlinie“ ist der direkte Weg, „Straße“ der schnellste Weg über Straßen und Autobahnen (Fahrtrichtung und Straßenseite egal). Bei „Straße“ ist die ganze Strecke grau und das Stück bis zum nächsten Laden pink.",
   places:"Orte:",mapimg:"Kartenbild:",savedDevice:"Auf diesem Gerät gespeichert",savedAcc:"In deinem Konto gespeichert",saving:"Speichert…",
   whats:"Was gibt's hier:",nodesc:"Noch keine Beschreibung.",fits:"Outfits auf gtafits.com ansehen ↗",
   finished:"Fertig",alldone:"Alles erledigt!",nocat:"Keine Kategorie an",pickcat:"Wähl unter „Liste & Filter“ eine Kategorie",
@@ -309,22 +307,42 @@ function renderMoney(){
 const DIRS={S:{dx:0,dy:1,key:"dirS"},E:{dx:-1,dy:0,key:"dirE"},W:{dx:1,dy:0,key:"dirW"}};
 
 /* ---------- Route: Startpunkt -> andere Seite, nächster Nachbar + 2-opt mit festen Enden ---------- */
+function brandDone(b){return SHOPS.some(x=>brand(x)===b&&visited[x.id])}
+function freeShops(){return SHOPS.filter(s=>enabled[s.c]&&(visited[s.id]||!brandDone(brand(s))))}
 function buildRoute(){
-  const pts=SHOPS.filter(s=>enabled[s.c]);
-  const D=DIRS[startAt]||DIRS.S, prog=p=>p.x*D.dx+p.y*D.dy;
-  if(pts.length<3){route=pts.slice().sort((a,b)=>prog(a)-prog(b));return}
+  startAt="S";
+  const prog=p=>p.y;
   const air=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const d=(weg==="road"&&ROAD)?(a,b)=>{const v=ROAD.dist[RIDX[a.id]]&&ROAD.dist[RIDX[a.id]][RIDX[b.id]];return v==null?air(a,b)*2.5:v}:air;
-  const start=pts.reduce((m,p)=>prog(p)<prog(m)?p:m), end=pts.reduce((m,p)=>prog(p)>prog(m)?p:m);
-  let rest=pts.filter(p=>p!==start&&p!==end), r=[start], cur=start;
-  while(rest.length){let bi=0,bd=Infinity;rest.forEach((p,i)=>{const v=d(cur,p)+0.15*Math.max(0,prog(cur)-prog(p));if(v<bd){bd=v;bi=i}});cur=rest.splice(bi,1)[0];r.push(cur)}
-  r.push(end);
-  let improved=true,guard=0;
-  while(improved&&guard++<60){improved=false;
-    for(let i=1;i<r.length-2;i++)for(let k=i+1;k<r.length-1;k++){
-      const delta=d(r[i-1],r[k])+d(r[i],r[k+1])-d(r[i-1],r[i])-d(r[k],r[k+1]);
-      if(delta<-0.01){r=r.slice(0,i).concat(r.slice(i,k+1).reverse(),r.slice(k+1));improved=true}
-    }}
+  // Kandidaten pro Kette: schon erledigt -> nur diese Filiale, sonst alle Filialen
+  const groups={};
+  SHOPS.filter(s=>enabled[s.c]).forEach(s=>{const b=brand(s);(groups[b]=groups[b]||[]).push(s)});
+  Object.keys(groups).forEach(b=>{const v=groups[b].filter(s=>visited[s.id]);if(v.length)groups[b]=[v[0]]});
+  const brands=Object.keys(groups);
+  if(!brands.length){route=[];return}
+  const all=brands.flatMap(b=>groups[b]);
+  const start=all.reduce((m,p)=>prog(p)<prog(m)?p:m);
+  const left=new Set(brands);left.delete(brand(start));
+  let r=[start],cur=start;
+  while(left.size){let best=null,bd=Infinity;
+    left.forEach(b=>groups[b].forEach(p=>{const v=d(cur,p)+0.15*Math.max(0,prog(cur)-prog(p));if(v<bd){bd=v;best=p}}));
+    left.delete(brand(best));r.push(best);cur=best}
+  const cost=(a,b)=>a&&b?d(a,b):0;
+  for(let round=0;round<4;round++){
+    let improved=true,guard=0;
+    while(improved&&guard++<60){improved=false;
+      for(let i=1;i<r.length-1;i++)for(let k=i+1;k<r.length;k++){
+        const delta=cost(r[i-1],r[k])+cost(r[i],r[k+1])-cost(r[i-1],r[i])-cost(r[k],r[k+1]);
+        if(delta<-0.01){r=r.slice(0,i).concat(r.slice(i,k+1).reverse(),r.slice(k+1));improved=true}
+      }}
+    // beste Filiale je Kette an ihrer Stelle wählen
+    let swapped=false;
+    for(let i=0;i<r.length;i++){const g=groups[brand(r[i])];if(g.length<2)continue;
+      let best=r[i],bc=cost(r[i-1],r[i])+cost(r[i],r[i+1]);
+      g.forEach(c=>{const v=cost(r[i-1],c)+cost(c,r[i+1]);if(v<bc-0.01){bc=v;best=c}});
+      if(best!==r[i]){r[i]=best;swapped=true}}
+    if(!swapped)break;
+  }
   route=r;
 }
 
@@ -393,7 +411,9 @@ function drawMap(){
     const ni=nxt?route.indexOf(nxt):-1;
     if(ni>0)L.polyline(leg(route[ni-1],nxt),{color:"#ff5fa2",weight:6,opacity:.95,interactive:false}).addTo(layer);
   }
-  route.forEach((s,i)=>{
+  const show=mode==="route"?route:freeShops();
+  show.forEach(s=>{
+    const i=route.indexOf(s);
     const done=!!visited[s.id];
     if(hideDone&&done)return;
     const cls="pin"+(done?" done":"")+(mode==="route"&&nxt&&nxt.id===s.id?" cur":"")+(DEFAULT_OFF.includes(s.c)?" pick":"");
@@ -425,7 +445,7 @@ function renderChips(){
 }
 function renderList(){
   const l=$("list");l.textContent="";const nxt=mode==="route"?nextStop():null;
-  const items=mode==="route"?route.map((s,i)=>[s,i]):route.map((s,i)=>[s,i]).sort((a,b)=>a[0].n.localeCompare(b[0].n,lang));
+  const items=mode==="route"?route.map((s,i)=>[s,i]):freeShops().map(s=>[s,route.indexOf(s)]).sort((a,b)=>a[0].n.localeCompare(b[0].n,lang));
   items.forEach(([s,i])=>{
     const done=!!visited[s.id];
     const it=document.createElement("div");it.className="item"+(done?" done":"")+(nxt&&nxt.id===s.id?" cur":"");it.hidden=hideDone&&done;
@@ -446,7 +466,6 @@ function renderBar(){
   $("mRoute").setAttribute("aria-pressed",mode==="route");$("mFree").setAttribute("aria-pressed",mode==="free");
   $("dTitle").textContent=mode==="route"?tr("yourroute")+" ("+tr((DIRS[startAt]||DIRS.S).key)+")":tr("allshops");
   $("next").hidden=mode!=="route";$("wegSeg").hidden=mode!=="route"||!ROAD;$("wAir").setAttribute("aria-pressed",weg!=="road");$("wRoad").setAttribute("aria-pressed",weg==="road");$("freeHint").hidden=mode==="route";
-  $("stS").setAttribute("aria-pressed",startAt==="S");$("stE").setAttribute("aria-pressed",startAt==="E");$("stW").setAttribute("aria-pressed",startAt==="W");
   $("sOn").setAttribute("aria-pressed",!!soundOn);$("sOff").setAttribute("aria-pressed",!soundOn);
   const nxt=nextStop();
   if(nxt){const i=route.indexOf(nxt);$("nBadge").textContent=i+1;$("nBadge").style.background=CATS[nxt.c].col;
@@ -459,7 +478,7 @@ function renderBar(){
 function render(){applyTexts();renderChips();renderList();renderBar();drawMap();renderMoney()}
 function fly(s){map.flyTo(ll(s.x,s.y),Math.max(map.getZoom(),5),{duration:.8});setTimeout(()=>markers[s.id]&&markers[s.id].openPopup(),850)}
 function toggle(id){const was=route.length&&route.every(s=>visited[s.id]);
-  if(visited[id]){delete visited[id];sfx.undo()}else{visited[id]=true;sfx.done()}store.set("__KEY__-visited",visited);queueSave();render();
+  const inRoute=route.some(s=>s.id===id);if(visited[id]){delete visited[id];sfx.undo()}else{visited[id]=true;sfx.done()}store.set("__KEY__-visited",visited);queueSave();if(!inRoute||!visited[id])buildRoute();render();
   if(!was&&route.length&&route.every(s=>visited[s.id]))setTimeout(party,500)}
 function party(){
   const t=totalSpent(),w=document.createElement("div");w.className="party";
@@ -508,9 +527,6 @@ $("lEn").onclick=()=>{lang="en";store.set("__KEY__-lang",lang);sfx.click();rende
 $("lDe").onclick=()=>{lang="de";store.set("__KEY__-lang",lang);sfx.click();render()};
 $("sOn").onclick=()=>{soundOn=true;store.set("__KEY__-sound",true);sfx.pop();render()};
 $("sOff").onclick=()=>{soundOn=false;store.set("__KEY__-sound",false);render()};
-$("stS").onclick=()=>{sfx.click();setStart("S")};
-$("stE").onclick=()=>{sfx.click();setStart("E")};
-$("stW").onclick=()=>{sfx.click();setStart("W")};
 $("replayBtn").onclick=()=>{closeMenu();showIntro()};
 
 /* ---------- Startbildschirm ---------- */
@@ -539,21 +555,10 @@ function askMode(){
   const q=document.createElement("div");q.className="ask";q.textContent=tr("how");
   const cards=document.createElement("div");cards.className="cards";cards.style.setProperty("--n",2);
   const r=cardEl("route",tr("route"),tr("routeSub"),1,"-2deg"), f=cardEl("free",tr("free"),tr("freeSub"),2,"2deg");
-  r.onclick=()=>{sfx.pop();leave(stage,r,askStart)};
+  r.onclick=()=>{sfx.pop();leave(stage,r,()=>{setMode("route");buildRoute();render();closeIntro(()=>{const n=nextStop();if(n)fly(n)})})};
   f.onclick=()=>{sfx.pop();leave(stage,f,()=>{setMode("free");closeIntro(()=>{
     const ps=SHOPS.filter(s=>enabled[s.c]);let best=ps[0],bn=-1;ps.forEach(a=>{const n=ps.filter(b=>Math.hypot(a.x-b.x,a.y-b.y)<1500).length;if(n>bn){bn=n;best=a}});const near=ps.filter(b=>Math.hypot(best.x-b.x,best.y-b.y)<1500);map.flyToBounds(L.latLngBounds(near.map(s=>ll(s.x,s.y))),{padding:[30,30],duration:1.2})})})};
   cards.append(r,f);stage.append(q,cards);
-}
-function askStart(){
-  const stage=$("stage");stage.textContent="";
-  const q=document.createElement("div");q.className="ask";q.textContent=tr("where");
-  const cards=document.createElement("div");cards.className="cards";cards.style.setProperty("--n",3);
-  [["W","left","leftSub","-2deg"],["S","bottom","bottomSub","0deg"],["E","right","rightSub","2deg"]].forEach(([k,t,s,tilt],i)=>{
-    const c=cardEl(k,tr(t),tr(s),i+1,tilt);
-    c.onclick=()=>{sfx.pop();leave(stage,c,()=>{setMode("route");setStart(k);closeIntro(()=>{const n=nextStop();if(n)fly(n)})})};
-    cards.appendChild(c);
-  });
-  stage.append(q,cards);
 }
 function showIntro(){
   const intro=$("intro"),stage=$("stage");stage.textContent="";intro.classList.remove("go","boop");
