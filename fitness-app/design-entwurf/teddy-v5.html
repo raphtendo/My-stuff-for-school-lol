@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Talilulu Teddy Modell 5</title>
+<style>body{margin:0;background:#fff}svg{display:block;width:1000px;height:1000px}</style></head>
+<body>
+<script>
+// Flach wie Duo: Farbflächen, dunklere Glieder, helle Glanzflecken. Keine Umrisse, keine Verläufe.
+const P={fur:"#a8683c",limb:"#93582f",mask:"#c98a5a",muzzle:"#f2d1a4",nose:"#3b2416",eye:"#ffffff",pupil:"#1f1410",feet:"#6f3d1f",shine:"#d9a275",star:"#ffc531"};
+const cap=(x1,y1,x2,y2,w,c=P.limb)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const curve=(d,w,c=P.limb)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const shine=(x,y,rx,ry,rot=-25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${P.shine}" transform="rotate(${rot} ${x} ${y})"/>`;
+const star=(x,y,s)=>`<path d="M${x} ${y-s} Q${x+s*.2} ${y-s*.2} ${x+s} ${y} Q${x+s*.2} ${y+s*.2} ${x} ${y+s} Q${x-s*.2} ${y+s*.2} ${x-s} ${y} Q${x-s*.2} ${y-s*.2} ${x} ${y-s}Z" fill="${P.star}"/>`;
+
+// Gesicht: Kopf-Mittelpunkt (250,150)
+function face({eyes="open",mouth="cool"}){
+  const lids=eyes==="smug"?`<path d="M180 146 Q212 132 244 146 L244 118 L180 118Z" fill="${P.mask}"/><path d="M256 146 Q288 132 320 146 L320 118 L256 118Z" fill="${P.mask}"/>
+      <path d="M178 140 L244 132" stroke="${P.nose}" stroke-width="6" stroke-linecap="round"/><path d="M322 140 L256 132" stroke="${P.nose}" stroke-width="6" stroke-linecap="round"/>`:"";
+  const m=mouth==="cool"?`<path d="M238 222 Q252 228 266 216" stroke="${P.nose}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+         :`<path d="M236 220 Q250 226 266 214" stroke="${P.nose}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
+  return `
+   <path d="M170 152 C 170 104, 236 100, 250 126 C 264 100, 330 104, 330 152 C 330 198, 290 216, 250 206 C 210 216, 170 198, 170 152 Z" fill="${P.mask}"/>
+   <ellipse cx="212" cy="152" rx="32" ry="37" fill="${P.eye}"/><ellipse cx="288" cy="152" rx="32" ry="37" fill="${P.eye}"/>
+   <ellipse cx="219" cy="${eyes==="smug"?162:160}" rx="15" ry="21" fill="${P.pupil}"/><ellipse cx="295" cy="${eyes==="smug"?162:160}" rx="15" ry="21" fill="${P.pupil}"/>
+   <circle cx="212" cy="${eyes==="smug"?155:147}" r="6.5" fill="${P.eye}"/><circle cx="288" cy="${eyes==="smug"?155:147}" r="6.5" fill="${P.eye}"/>
+   ${lids}
+   <ellipse cx="250" cy="208" rx="33" ry="22" fill="${P.muzzle}"/>
+   <path d="M235 194 Q250 185 265 194 Q268 207 250 212 Q232 207 235 194 Z" fill="${P.nose}"/>
+   <ellipse cx="243" cy="195" rx="6" ry="3" fill="${P.shine}" transform="rotate(-15 243 195)"/>
+   ${m}`;
+}
+function head(opts){return `
+   <circle cx="168" cy="72" r="38" fill="${P.fur}"/><circle cx="332" cy="72" r="38" fill="${P.fur}"/>
+   <circle cx="168" cy="72" r="19" fill="${P.muzzle}"/><circle cx="332" cy="72" r="19" fill="${P.muzzle}"/>
+   <circle cx="250" cy="150" r="104" fill="${P.fur}"/>
+   ${shine(186,88,16,7)}${shine(170,108,6,4)}
+   ${face(opts)}`}
+// Birnen-Körper: oben schmal (Hals), unten breit
+const torso=(belly)=>`<path d="M206 236 C 182 250, 148 318, 148 362 C 148 424, 352 424, 352 362 C 352 318, 318 250, 294 236 Z" fill="${P.fur}"/>${belly}`;
+const legs=`${cap(214,392,208,452,46)}${cap(286,392,292,452,46)}
+   <rect x="168" y="440" width="76" height="30" rx="15" fill="${P.feet}"/><rect x="256" y="440" width="76" height="30" rx="15" fill="${P.feet}"/>`;
+
+// 1) Stehend: lange Arme locker am Körper
+const stand=`${legs}
+  ${torso(`<ellipse cx="250" cy="360" rx="62" ry="46" fill="${P.muzzle}"/>`)}
+  ${curve("M200 262 Q 160 318 166 382",40)}<circle cx="166" cy="388" r="22" fill="${P.feet}"/>
+  ${curve("M300 262 Q 340 318 334 382",40)}<circle cx="334" cy="388" r="22" fill="${P.feet}"/>
+  ${shine(186,300,10,5,-60)}
+  ${head({eyes:"open",mouth:"cool"})}`;
+
+// 2) Muskelpose wie Duo: Oberarme waagerecht, Unterarme hoch, dicke Bizeps, selbstsicherer Blick, Sterne
+const flex=`${star(70,90,26)}${star(118,52,14)}${star(430,330,22)}${star(452,110,16)}
+  ${legs}
+  ${torso(`<ellipse cx="216" cy="300" rx="32" ry="20" fill="${P.muzzle}"/><ellipse cx="284" cy="300" rx="32" ry="20" fill="${P.muzzle}"/>
+     <rect x="222" y="330" width="24" height="18" rx="8" fill="${P.muzzle}"/><rect x="254" y="330" width="24" height="18" rx="8" fill="${P.muzzle}"/>
+     <rect x="224" y="354" width="22" height="16" rx="7" fill="${P.muzzle}"/><rect x="254" y="354" width="22" height="16" rx="7" fill="${P.muzzle}"/>`)}
+  ${curve("M196 262 L 108 270 L 92 170",50)}${curve("M304 262 L 392 270 L 408 170",50)}
+  <ellipse cx="124" cy="236" rx="40" ry="34" fill="${P.limb}"/><ellipse cx="376" cy="236" rx="40" ry="34" fill="${P.limb}"/>
+  <circle cx="92" cy="156" r="30" fill="${P.feet}"/><circle cx="408" cy="156" r="30" fill="${P.feet}"/>
+  ${shine(112,222,12,6)}${shine(364,222,12,6,25)}${shine(84,146,7,4)}${shine(400,146,7,4,25)}
+  ${head({eyes:"smug",mouth:"cool"})}`;
+
+document.body.innerHTML=
+ `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><rect width="500" height="500" fill="#ffffff"/><g transform="translate(0 6)">${stand}</g></svg>`+
+ `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><rect width="500" height="500" fill="#ffffff"/><g transform="translate(0 6)">${flex}</g></svg>`;
+</script></body></html>
