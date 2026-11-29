@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Talilulu Teddy Modell 3</title>
+<style>body{margin:0;background:#fff7ee}svg{display:block;width:1080px;height:1080px}</style></head>
+<body>
+<script>
+const C={fur:"#a0623a",furD:"#7c4526",furL:"#c07d50",belly:"#f7d6a8",ink:"#2a1810",pink:"#ff6fa5"};
+// Glied mit dunklerer Kante, damit es sich ohne schwarze Umrisse vom Körper abhebt
+const limb=(d,w=22,col=C.fur)=>`<path d="${d}" stroke="${C.furD}" stroke-width="${w+5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const paw=(x,y,r=15)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.furD}"/><circle cx="${x-4}" cy="${y-4}" r="${r*.35}" fill="#fff" opacity=".2"/>`;
+const foot=(x,y,rot=0)=>`<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="24" ry="12" fill="${C.furD}"/><ellipse cx="${x}" cy="${y-2}" rx="11" ry="5" fill="${C.belly}"/></g>`;
+
+// Teddy: großer Kopf, Birnen-Oberkörper, lange Arme und Beine
+function teddy({tilt=0,lift=0,legs,armsBack="",armsFront,face,headTilt=0,neck="",extra=""}){
+  return `<g transform="translate(0 ${-lift}) rotate(${tilt} 200 300)">
+   ${legs}
+   ${armsBack}
+   <path d="M178 192 C 158 200, 136 250, 140 280 C 144 306, 256 306, 260 280 C 264 250, 242 200, 222 192 Z" fill="${C.fur}"/>
+   <path d="M140 280 C 144 306, 256 306, 260 280 C 236 296, 164 296, 140 280Z" fill="${C.furD}" opacity=".5"/>
+   <ellipse cx="200" cy="262" rx="36" ry="27" fill="${C.belly}"/>
+   <ellipse cx="188" cy="252" rx="13" ry="6" fill="#fff" opacity=".35" transform="rotate(-20 188 252)"/>
+   ${neck}
+   <g transform="rotate(${headTilt} 200 180)">
+     <circle cx="146" cy="66" r="27" fill="${C.fur}"/><circle cx="254" cy="66" r="27" fill="${C.fur}"/>
+     <circle cx="146" cy="66" r="14" fill="${C.belly}"/><circle cx="254" cy="66" r="14" fill="${C.belly}"/>
+     <circle cx="200" cy="122" r="74" fill="${C.fur}"/>
+     <path d="M126 130 A74 74 0 0 0 274 130 Q200 170 126 130Z" fill="${C.furD}" opacity=".35"/>
+     <ellipse cx="166" cy="76" rx="30" ry="13" fill="${C.furL}" opacity=".6" transform="rotate(-24 166 76)"/>
+     ${face}
+   </g>
+   ${armsFront}
+   ${extra}
+  </g>`;
+}
+const muzzle=(mouth)=>`<ellipse cx="200" cy="158" rx="34" ry="24" fill="${C.belly}"/>
+  <ellipse cx="200" cy="146" rx="13" ry="9" fill="${C.ink}"/><ellipse cx="196" cy="143" rx="4.5" ry="2.4" fill="#fff" opacity=".55"/>${mouth}`;
+const blush=`<ellipse cx="140" cy="150" rx="14" ry="8" fill="${C.pink}" opacity=".5"/><ellipse cx="260" cy="150" rx="14" ry="8" fill="${C.pink}" opacity=".5"/>`;
+const eyesOpen=(dx=0,dy=0)=>`<ellipse cx="170" cy="116" rx="20" ry="24" fill="#fff"/><ellipse cx="230" cy="116" rx="20" ry="24" fill="#fff"/>
+  <ellipse cx="${173+dx}" cy="${121+dy}" rx="10.5" ry="13" fill="${C.ink}"/><ellipse cx="${233+dx}" cy="${121+dy}" rx="10.5" ry="13" fill="${C.ink}"/>
+  <circle cx="${177+dx}" cy="${115+dy}" r="4.2" fill="#fff"/><circle cx="${237+dx}" cy="${115+dy}" r="4.2" fill="#fff"/>`;
+function scene(bg,deco,body,label){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/>${deco}
+  <ellipse cx="200" cy="372" rx="96" ry="12" fill="#000" opacity=".1"/>${body}
+  <text x="200" y="392" text-anchor="middle" font-family="Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="14" fill="${C.ink}" opacity=".55">${label}</text></svg>`}
+
+// 1) JUBELN: Sprung, Knie angezogen, Arme weit hoch
+const confetti=[[52,60,"#ff6fa5",20],[338,52,"#ffb347",-15],[36,170,"#27c3b3",35],[360,160,"#ff6fa5",10],[90,118,"#ffd34d",-30],[318,112,"#27c3b3",50],[60,262,"#ffb347",15],[344,250,"#ffd34d",-20]]
+  .map(([x,y,c,r])=>`<rect x="${x}" y="${y}" width="16" height="8" rx="4" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join("")
+  +`<path d="M150 372 q-6 -12 0 -22" stroke="#f0a35a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M250 372 q6 -12 0 -22" stroke="#f0a35a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>`;
+const happy=teddy({lift:26,
+  legs:limb("M182 290 Q 150 318 152 342",24)+limb("M218 290 Q 250 318 248 342",24)+foot(146,346,20)+foot(254,346,-20),
+  armsFront:limb("M174 206 Q 118 178 92 96",22)+paw(90,88)+limb("M226 206 Q 282 178 308 96",22)+paw(310,88),
+  face:`<path d="M152 120 q18 -22 36 0" stroke="${C.ink}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M212 120 q18 -22 36 0" stroke="${C.ink}" stroke-width="8" fill="none" stroke-linecap="round"/>
+        ${muzzle(`<path d="M180 160 Q200 194 220 160 Z" fill="${C.ink}"/><path d="M190 174 Q200 186 210 174 Q200 170 190 174Z" fill="${C.pink}"/>`)}${blush}`});
+
+// 2) COOL: lässig, Beine gekreuzt, Hand in der Hüfte, Daumen hoch, Sonnenbrille, Kopf schief
+const sparkle=(x,y,s)=>`<path d="M${x} ${y-s} Q${x} ${y} ${x+s} ${y} Q${x} ${y} ${x} ${y+s} Q${x} ${y} ${x-s} ${y} Q${x} ${y} ${x} ${y-s}Z" fill="#fff" opacity=".85"/>`;
+const coolDeco=sparkle(64,80,18)+sparkle(334,118,13)+sparkle(330,290,16)+sparkle(58,250,11)+`<circle cx="338" cy="58" r="40" fill="#ffd34d" opacity=".35"/>`;
+const cool=teddy({tilt:-4,headTilt:-8,
+  legs:limb("M188 290 Q 196 326 222 352",24)+limb("M214 290 Q 200 326 176 354",24)+foot(228,358,-10)+foot(170,360,10),
+  armsBack:limb("M178 208 Q 132 236 156 268",22)+paw(158,270),
+  armsFront:limb("M224 206 Q 284 200 292 140",22)+`<g transform="translate(292 132)"><circle r="17" fill="${C.furD}"/><rect x="-7" y="-36" width="14" height="26" rx="7" fill="${C.furD}"/><circle cx="-4" cy="-4" r="5" fill="#fff" opacity=".2"/></g>`,
+  face:`<path d="M144 106 Q170 90 196 106 L196 124 Q170 140 144 124Z" fill="${C.ink}"/><path d="M204 106 Q230 90 256 106 L256 124 Q230 140 204 124Z" fill="${C.ink}"/>
+        <path d="M194 110 L206 110" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
+        <path d="M154 108 l13 -5" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M214 108 l13 -5" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        ${muzzle(`<path d="M182 166 Q204 178 222 160" stroke="${C.ink}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`)}${blush}`});
+
+// 3) ERSCHÖPFT ABER STOLZ: Knie leicht gebeugt, Arme hängen lang, Handtuch, Schweiß, keucht
+const drop=(x,y,s=1)=>`<path d="M${x} ${y} q${8*s} ${14*s} 0 ${20*s} q${-8*s} ${-6*s} 0 ${-20*s}Z" fill="#7cc8ff"/>`;
+const tiredDeco=`<g transform="translate(286 330) rotate(-8)"><rect x="0" y="12" width="76" height="10" rx="5" fill="#5a5f74"/><rect x="-4" y="0" width="18" height="34" rx="7" fill="#3a3f52"/><rect x="62" y="0" width="18" height="34" rx="7" fill="#3a3f52"/></g>`;
+const tired=teddy({headTilt:6,
+  legs:limb("M182 290 Q 172 320 178 350",24)+limb("M218 290 Q 228 320 222 350",24)+foot(174,356,8)+foot(226,356,-8),
+  armsFront:limb("M174 208 Q 146 260 150 318",22)+paw(150,322)+limb("M226 208 Q 254 260 250 318",22)+paw(250,322),
+
+  face:`<ellipse cx="170" cy="116" rx="20" ry="23" fill="#fff"/><ellipse cx="230" cy="116" rx="20" ry="23" fill="#fff"/>
+        <ellipse cx="171" cy="125" rx="9.5" ry="11" fill="${C.ink}"/><ellipse cx="229" cy="125" rx="9.5" ry="11" fill="${C.ink}"/>
+        <circle cx="175" cy="121" r="3.5" fill="#fff"/><circle cx="233" cy="121" r="3.5" fill="#fff"/>
+        <path d="M148 113 Q170 101 192 113 L192 92 L148 92Z" fill="${C.fur}"/><path d="M208 113 Q230 101 252 113 L252 92 L208 92Z" fill="${C.fur}"/>
+        <path d="M150 113 Q170 103 190 113" stroke="${C.furD}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M210 113 Q230 103 250 113" stroke="${C.furD}" stroke-width="4" fill="none" stroke-linecap="round"/>
+        ${muzzle(`<ellipse cx="200" cy="170" rx="10" ry="8" fill="${C.ink}"/><ellipse cx="200" cy="173" rx="6" ry="3.5" fill="${C.pink}"/>`)}${blush}`,
+  extra:`<path d="M150 194 Q200 222 250 194 L248 214 Q200 242 152 214Z" fill="#ff8a3d"/><path d="M154 202 Q200 228 246 202" stroke="#fff" stroke-width="3.5" fill="none" opacity=".5"/><path d="M226 212 l8 50 l18 -3 l-4 -48Z" fill="#ff8a3d"/>`+drop(126,90)+drop(272,96,.8)+drop(282,60,.6)});
+
+const names=["jubeln","cool","erschoepft"];
+document.body.innerHTML=[scene("#ffe2c2",confetti,happy,"JUBELN"),scene("#ffd3e5",coolDeco,cool,"COOL"),scene("#d6f1ee",tiredDeco,tired,"ERSCHÖPFT, ABER STOLZ")].join("");
+</script></body></html>
