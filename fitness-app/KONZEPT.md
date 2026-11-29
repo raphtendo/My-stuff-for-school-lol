@@ -1,8 +1,10 @@
-# Fitness-App: Konzept (Arbeitstitel offen)
+# Talilulu: Konzept der Fitness-App (Name vorläufig)
 
 > **Leitsatz:** Simpel, produktiv, hilfreich. Leicht zu nutzen, nicht kompliziert. Jede Funktion muss diesen Satz bestehen.
 
 Slogan-Idee: **„The only health app you need“**
+
+> Recherche zu Animation, Art-Style und System von Duolingo: siehe `DUOLINGO-RECHERCHE.md`.
 
 ## Grundidee
 - Wie Duolingo, nur für Fitness und sich wohlfühlen: spielerisch, jeden Tag kleine Aufgaben, Streaks, ein Maskottchen.
