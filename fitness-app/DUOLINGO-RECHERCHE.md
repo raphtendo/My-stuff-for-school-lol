@@ -138,3 +138,15 @@ Laut Design-Analysen (nicht offiziell):
 - [Uladzimir Shauchenka: Duolingo case study](https://www.uladshauchenka.com/p/duolingo-case-study-the-gamification)
 - [NoGood: Duolingo PLG strategy](https://nogood.io/2023/10/09/duolingo-case-study)
 - [Uni Oulu: Keeping the streak alive (Abschlussarbeit)](https://oulurepo.oulu.fi/bitstream/10024/54117/1/nbnfioulu-202502121605.pdf)
+
+## Wer hat Duolingos Design gemacht? (vom Nutzer eingefügte Google-KI-Übersicht, nicht einzeln geprüft)
+- **Duo & Figuren:** Greg Hartman (Head of Art), Redesign 2019, dazu die Figuren-Welt (Lily, Zari, Oscar). Die Eulen-Idee kam von den Gründern Luis von Ahn und Severin Hacker.
+- **Marke, Logo, Schrift (2019):** Agentur Johnson Banks (London, Michael Johnson). Die eigene Schrift **Feather Bold** kam von Fontsmith/Monotype, die Buchstaben sind von Duos Federn inspiriert.
+- **App & UX:** Ryan Sims (Design-Chef, Design-Team wurde zur zweitgrößten Abteilung), Jack Morgan (erstes Duolingo Design System), Tyler Murphy (Design-Richtlinien).
+
+**Was Talilulu daraus mitnimmt:**
+1. **Erst das Maskottchen, dann die Marke.** Bei Duolingo bestimmt Duo den Ton der ganzen Marke. Bei uns soll der Teddy Farben, Formen und Schrift vorgeben.
+2. **Eine eigene, runde, fette Schrift.** Für den Anfang nehmen wir eine kostenlose (z. B. Nunito Black oder Fredoka). Später passen wir sie an, mit runden Enden wie Teddy-Pfoten.
+3. **Ein Design System von Anfang an:** feste Farben, Knöpfe, Abstände und Formen in einer Datei, damit alles zusammenpasst.
+4. **Später eine kleine Figuren-Welt** (Freunde vom Teddy, z. B. für Schlaf, Essen, Laufen). Das ist erst nach dem Start sinnvoll.
+5. **Design ist Chefsache.** Duolingo hat sehr viel in Design investiert. Bei uns gilt: Lieber weniger Funktionen, die dafür richtig schön sind.
