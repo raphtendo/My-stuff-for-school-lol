@@ -3,17 +3,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@800;900&display=swap">
 <style>
 body{margin:0;background:#fff;font-family:Nunito,sans-serif}
-#sheet{width:1500px;height:620px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff}
+#sheet{width:1500px;height:760px;display:grid;grid-template-columns:2fr 1fr;background:#fff}
 .v{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border-right:1.5px solid #f1e9ea}
 .v:last-child{border:0}
 .cap{font-size:14px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8d8285}
-.wm{font-family:Fredoka;font-weight:700;font-size:64px;color:#ff2d3d;line-height:1}
+.wm{font-family:Fredoka;font-weight:600;font-size:120px;color:#ff2d3d;line-height:1}
 </style></head><body>
 <div id="sheet"></div>
 <script>
 // Schlanke Nachtigall-Proportionen: kleiner runder Kopf, schlanker Körper, langer Schwanz, dünner spitzer Schnabel
-function bird({wing=true,legs=true,beak="#1d1416",tail="#ff2d3d",branch=false}={}){return `<svg viewBox="0 0 320 240" width="380" height="285">
- ${branch?`<path d="M70 222 Q170 214 270 224" stroke="#1d1416" stroke-width="7" stroke-linecap="round" fill="none"/>`:""}
+function bird({wing=true,legs=true,beak="#1d1416",tail="#ff2d3d",branch=false,w=380}={}){return `<svg viewBox="0 0 320 240" width="${w}" height="${w*.75}">
+ ${branch?`<path d="M70 225 Q170 219 270 227" stroke="#1d1416" stroke-width="7" stroke-linecap="round" fill="none"/>`:""}
  ${legs?`<path d="M152 172 L148 216 M148 216 l-9 4 M148 216 l9 3 M172 172 L174 216 M174 216 l-9 4 M174 216 l9 3" stroke="#1d1416" stroke-width="4.5" stroke-linecap="round" fill="none"/>`:""}
  <path d="M226 134 L302 182 L292 198 L208 166 Z" fill="${tail}"/>
  <path d="M66 90 C68 62 112 50 126 78 C152 94 200 106 234 134 C240 146 230 160 214 166 C190 178 142 180 114 158 C90 142 70 120 66 100 Z" fill="#ff2d3d"/>
@@ -21,11 +21,7 @@ function bird({wing=true,legs=true,beak="#1d1416",tail="#ff2d3d",branch=false}={
  <path d="M68 88 L36 95 L68 101 Z" fill="${beak}"/>
  <circle cx="92" cy="85" r="7" fill="#1d1416"/><circle cx="94.5" cy="82.5" r="2" fill="#fff"/>
 </svg>`}
-const V=[
- ["A · ganz schlicht",bird({wing:false})],
- ["B · mit Flügel (Empfehlung)",bird({tail:"#d81726"})],
- ["C · auf einem Ast",bird({tail:"#d81726",branch:true})],
-];
-document.getElementById("sheet").innerHTML=V.map(([c,s],i)=>`<div class="v">${s}${i===1?`<div class="wm">artify</div>`:""}<div class="cap">${c}</div></div>`).join("");
+document.getElementById("sheet").innerHTML=`<div class="v">${bird({wing:false,w:620})}<div class="wm">artify</div><div class="cap">Hauptlogo · Variante A groß · Schrift etwas dünner</div></div>
+<div class="v">${bird({tail:"#d81726",branch:true,w:400})}<div class="cap">Variante C · Füße wie A</div></div>`;
 window.birdB=bird({tail:"#d81726"});
 </script></body></html>
