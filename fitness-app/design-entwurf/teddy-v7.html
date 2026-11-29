@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Talilulu Teddy Modell 7</title>
+<style>body{margin:0;background:#fff}svg{display:block;width:1000px;height:1000px}</style></head>
+<body>
+<script>
+// Flach, keine Umrisse, keine Spiegelungen. Gesicht wie beim App-Icon (Modell 4).
+const P={fur:"#a8683c",limb:"#93582f",mask:"#c98a5a",muzzle:"#f2d1a4",nose:"#3b2416",eye:"#ffffff",pupil:"#1f1410",feet:"#6f3d1f",star:"#ffc531"};
+const curve=(d,w,c=P.limb)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const star=(x,y,s)=>`<path d="M${x} ${y-s} Q${x+s*.2} ${y-s*.2} ${x+s} ${y} Q${x+s*.2} ${y+s*.2} ${x} ${y+s} Q${x-s*.2} ${y+s*.2} ${x-s} ${y} Q${x-s*.2} ${y-s*.2} ${x} ${y-s}Z" fill="${P.star}"/>`;
+
+// Kopf mit Icon-Gesicht (Mittelpunkt ~250,160)
+const head=`
+  <circle cx="162" cy="74" r="40" fill="${P.fur}"/><circle cx="338" cy="74" r="40" fill="${P.fur}"/>
+  <circle cx="162" cy="74" r="20" fill="${P.muzzle}"/><circle cx="338" cy="74" r="20" fill="${P.muzzle}"/>
+  <circle cx="250" cy="158" r="110" fill="${P.fur}"/>
+  <g transform="translate(250 170) scale(1.12) translate(-250 -172)">
+    <path d="M170 168 C 170 120, 236 116, 250 142 C 264 116, 330 120, 330 168 C 330 214, 290 232, 250 222 C 210 232, 170 214, 170 168 Z" fill="${P.mask}"/>
+    <ellipse cx="212" cy="168" rx="33" ry="38" fill="${P.eye}"/><ellipse cx="288" cy="168" rx="33" ry="38" fill="${P.eye}"/>
+    <ellipse cx="220" cy="176" rx="15" ry="22" fill="${P.pupil}"/><ellipse cx="280" cy="176" rx="15" ry="22" fill="${P.pupil}"/>
+    <circle cx="213" cy="163" r="7" fill="${P.eye}"/><circle cx="273" cy="163" r="7" fill="${P.eye}"/>
+    <ellipse cx="250" cy="226" rx="34" ry="23" fill="${P.muzzle}"/>
+    <path d="M236 212 Q 250 204 264 212 Q 266 224 250 228 Q 234 224 236 212 Z" fill="${P.nose}"/>
+  </g>`;
+
+// Birnen-Körper, der unten fließend in die Beine übergeht (eine Fläche, kein Saum)
+const body=`
+  <path d="M208 252
+           C 184 264, 150 320, 150 360
+           C 150 392, 168 410, 184 420
+           L 184 452 Q 184 470 212 470 Q 240 470 240 452 L 240 428
+           Q 250 422 260 428
+           L 260 452 Q 260 470 288 470 Q 316 470 316 452 L 316 420
+           C 332 410, 350 392, 350 360
+           C 350 320, 316 264, 292 252 Z" fill="${P.fur}"/>
+  <ellipse cx="250" cy="352" rx="58" ry="44" fill="${P.muzzle}"/>
+  <rect x="170" y="456" width="80" height="26" rx="13" fill="${P.feet}"/><rect x="250" y="456" width="80" height="26" rx="13" fill="${P.feet}"/>`;
+
+const stand=`${body}
+  ${curve("M206 274 Q 166 322 170 386",40)}<circle cx="170" cy="392" r="22" fill="${P.feet}"/>
+  ${curve("M294 274 Q 334 322 330 386",40)}<circle cx="330" cy="392" r="22" fill="${P.feet}"/>
+  ${head}`;
+
+const flex=`${star(70,96,26)}${star(118,58,14)}${star(432,330,22)}${star(452,116,16)}
+  ${body}
+  ${curve("M200 276 L 110 282 L 94 184",50)}${curve("M300 276 L 390 282 L 406 184",50)}
+  <ellipse cx="126" cy="248" rx="40" ry="34" fill="${P.limb}"/><ellipse cx="374" cy="248" rx="40" ry="34" fill="${P.limb}"/>
+  <circle cx="94" cy="170" r="30" fill="${P.feet}"/><circle cx="406" cy="170" r="30" fill="${P.feet}"/>
+  ${head}`;
+
+document.body.innerHTML=
+ `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><rect width="500" height="500" fill="#ffffff"/><g transform="translate(0 4)">${stand}</g></svg>`+
+ `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><rect width="500" height="500" fill="#ffffff"/><g transform="translate(0 4)">${flex}</g></svg>`;
+</script></body></html>
