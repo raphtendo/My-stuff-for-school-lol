@@ -1,0 +1,114 @@
+<title>Talilulu Teddy-Skizze</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+/* Layout: one column, toolbar above a square canvas, note + save below. Warm teddy palette. */
+:root{
+  --bg:#fff7ee; --paper:#ffffff; --ink:#3a2414; --muted:#8a6a52; --line:#ead9c6;
+  --brown:#a0623a; --pink:#ff5f9e; --ok:#1f9d55;
+  --font:"Nunito",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1611;--paper:#fffaf3;--ink:#f6e9dc;--muted:#c2a58d;--line:#4a3a2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1611;--paper:#fffaf3;--ink:#f6e9dc;--muted:#c2a58d;--line:#4a3a2e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-weight:900;font-size:28px;text-wrap:balance}
+p.sub{margin:0;color:var(--muted);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--pink)}
+.btn{background:var(--paper);color:#3a2414;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:800 14px var(--font);cursor:pointer}
+.btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--pink);color:var(--pink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff;font-size:16px;padding:12px 18px}
+.btn:focus-visible,.sw:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.sep{width:1px;height:28px;background:var(--line)}
+.board{position:relative;width:100%;aspect-ratio:1;max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none}
+.board canvas{position:absolute;inset:0;width:100%;height:100%}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:600 15px var(--font);background:var(--paper);color:#3a2414;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{font-weight:800;font-size:14px;color:var(--muted)}
+.status.ok{color:var(--ok)}
+.confirm{display:flex;gap:6px;align-items:center;font-weight:800;font-size:14px}
+</style>
+
+<div class="wrap">
+  <h1>Zeichne deinen Teddy</h1>
+  <p class="sub">Zeichne grob, wie die Formen sein sollen: Kopf, Ohren, Körper, Arme, Beine, Augen. Unten kannst du noch Wünsche dazuschreiben. Dann auf „An Claude senden“ tippen.</p>
+
+  <div class="tools" role="toolbar" aria-label="Werkzeuge">
+    <div id="colors" class="tools"></div>
+    <span class="sep"></span>
+    <button class="btn" id="s1" type="button" aria-pressed="false">dünn</button>
+    <button class="btn" id="s2" type="button" aria-pressed="true">mittel</button>
+    <button class="btn" id="s3" type="button" aria-pressed="false">dick</button>
+    <span class="sep"></span>
+    <button class="btn" id="eraser" type="button" aria-pressed="false">Radierer</button>
+    <button class="btn" id="undo" type="button">Rückgängig</button>
+    <button class="btn" id="clear" type="button">Alles löschen</button>
+    <span class="confirm" id="clearAsk" hidden>Sicher? <button class="btn" id="clearYes" type="button">Ja</button><button class="btn" id="clearNo" type="button">Nein</button></span>
+  </div>
+
+  <div class="board" id="board"><canvas id="cv"></canvas></div>
+
+  <label for="note" class="sub">Wünsche (optional), z. B. „runder Bauch, kleine Ohren, Augen weiter auseinander“</label>
+  <textarea id="note"></textarea>
+
+  <div class="row">
+    <button class="btn main" id="send" type="button">An Claude senden</button>
+    <span class="status" id="status"></span>
+  </div>
+</div>
+
+<script>
+const COLORS=["#3a2414","#a0623a","#7c4526","#f7d6a8","#ff5f9e","#7cc8ff","#2fbf71"];
+const SIZES={s1:4,s2:9,s3:18};
+const W=1000; // interne Auflösung (Koordinaten 0..1000)
+let color=COLORS[0],size=9,erasing=false,strokes=[],cur=null,dbDoc=null;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),board=document.getElementById("board");
+const $=id=>document.getElementById(id);
+
+function fit(){const r=board.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;draw()}
+function draw(){
+  const s=cv.width/W;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.setTransform(s,0,0,s,0,0);ctx.lineCap="round";ctx.lineJoin="round";
+  for(const st of strokes){ctx.strokeStyle=st.e?"#ffffff":st.c;ctx.lineWidth=st.w;ctx.beginPath();
+    st.p.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));if(st.p.length===1)ctx.lineTo(st.p[0][0]+.1,st.p[0][1]);ctx.stroke()}
+}
+function pos(e){const r=board.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*W),Math.round((e.clientY-r.top)/r.height*W)]}
+board.addEventListener("pointerdown",e=>{board.setPointerCapture(e.pointerId);cur={c:color,w:erasing?size*2.5:size,e:erasing?1:0,p:[pos(e)]};strokes.push(cur);draw()});
+board.addEventListener("pointermove",e=>{if(!cur)return;const p=pos(e),l=cur.p[cur.p.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>=3){cur.p.push(p);draw()}});
+const end=()=>{cur=null;saveLocal()};board.addEventListener("pointerup",end);board.addEventListener("pointercancel",end);
+
+const cw=$("colors");COLORS.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="sw";b.style.background=c;b.setAttribute("aria-label","Farbe "+(i+1));b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{color=c;erasing=false;$("eraser").setAttribute("aria-pressed","false");cw.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===b))};cw.appendChild(b)});
+["s1","s2","s3"].forEach(id=>$(id).onclick=()=>{size=SIZES[id];["s1","s2","s3"].forEach(x=>$(x).setAttribute("aria-pressed",x===id))});
+$("eraser").onclick=()=>{erasing=!erasing;$("eraser").setAttribute("aria-pressed",erasing)};
+$("undo").onclick=()=>{strokes.pop();draw();saveLocal()};
+$("clear").onclick=()=>{$("clearAsk").hidden=false;$("clear").hidden=true};
+$("clearNo").onclick=()=>{$("clearAsk").hidden=true;$("clear").hidden=false};
+$("clearYes").onclick=()=>{strokes=[];draw();saveLocal();$("clearAsk").hidden=true;$("clear").hidden=false};
+
+function saveLocal(){try{localStorage.setItem("teddy-skizze",JSON.stringify({strokes,note:$("note").value}))}catch(e){}}
+$("note").addEventListener("input",saveLocal);
+try{const d=JSON.parse(localStorage.getItem("teddy-skizze")||"null");if(d){strokes=d.strokes||[];$("note").value=d.note||""}}catch(e){}
+
+$("send").onclick=async()=>{
+  const st=$("status");st.className="status";
+  if(!strokes.length){st.textContent="Zeichne zuerst etwas.";return}
+  if(!dbDoc){st.textContent="Senden geht nur auf claude.ai, wenn du angemeldet bist.";return}
+  st.textContent="Wird gesendet…";
+  try{await dbDoc.set({strokes:JSON.stringify(strokes),note:$("note").value.slice(0,2000),size:W,savedAt:new Date().toISOString()});
+    st.className="status ok";st.textContent="Gesendet. Sag Claude im Chat Bescheid, dann schaut er sich die Zeichnung an."}
+  catch(e){st.textContent="Das hat nicht geklappt. Versuch es gleich nochmal."}
+};
+new ResizeObserver(fit).observe(board);fit();
+
+(async()=>{try{
+  if(!window.claude||!window.claude.use)return;
+  const db=await claude.use("db");if(!db)return;
+  dbDoc=db.doc("skizzen/teddy");
+  const snap=await dbDoc.get();
+  if(snap.exists&&!strokes.length){const d=snap.data();try{strokes=JSON.parse(d.strokes||"[]")}catch(e){};$("note").value=d.note||"";draw()}
+}catch(e){}})();
+</script>
