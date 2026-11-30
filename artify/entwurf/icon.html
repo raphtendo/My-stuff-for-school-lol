@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Artify Icon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Nunito,sans-serif}
+.raw{width:1024px;height:1024px}
+#mock{width:1600px;height:1000px;background:linear-gradient(160deg,#ffd9de,#f6eef0 60%);display:flex;align-items:center;justify-content:center;gap:110px}
+.phone{width:430px;height:880px;border-radius:64px;background:linear-gradient(170deg,#ffb7c0,#ff8d9a);box-shadow:0 0 0 12px #1d1416,0 40px 80px rgba(0,0,0,.18);padding:90px 34px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:max-content;gap:30px 0;justify-items:center}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#fff}
+.ic{width:72px;height:72px;border-radius:17px;overflow:hidden}
+.big{display:flex;flex-direction:column;align-items:center;gap:26px}
+.big .ic{width:340px;height:340px;border-radius:78px;box-shadow:0 30px 60px rgba(216,23,38,.25)}
+.big b{font-size:36px;color:#1d1416}
+.big span{font-size:20px;font-weight:700;color:#8d8285}
+</style></head><body>
+<div id="out"></div>
+<script>
+// App-Store-Icon: rote Fläche, schwarzes Vogel-Auge mit weißem Glanzpunkt oben links
+const icon=(v="a")=>{
+  const e={a:[300,300,170],b:[250,250,230],c:[300,300,170]}[v];
+  const bg=v==="c"?"#ffffff":"#ff2d3d";
+  return `<svg viewBox="0 0 1024 1024" width="100%" height="100%"><rect width="1024" height="1024" fill="${bg}"/>
+   <circle cx="${e[0]}" cy="${e[1]}" r="${e[2]}" fill="#1d1416"/>
+   <circle cx="${e[0]+e[2]*.36}" cy="${e[1]-e[2]*.36}" r="${e[2]*.3}" fill="#ffffff"/></svg>`};
+const apps=["#4aa8ff","#ffc531","#2fbf71","#fff","#a46bff","#ff8a2a","#1d1416","#27c3b3","#ffd3d8","#8fd3f4","#fda085"];
+const names=["Wetter","Notizen","Karten","Fotos","Podcasts","Musik","Uhr","Health","Kalender","Mail","Bücher"];
+document.getElementById("out").innerHTML=
+ ["a","b","c"].map(v=>`<div class="raw" id="raw-${v}">${icon(v)}</div>`).join("")+
+ `<div id="mock"><div class="phone">${apps.slice(0,5).map((c,i)=>`<div class="app"><div class="ic" style="background:${c}"></div>${names[i]}</div>`).join("")}<div class="app"><div class="ic">${icon("a")}</div>Artify</div>${apps.slice(5).map((c,i)=>`<div class="app"><div class="ic" style="background:${c}"></div>${names[i+5]}</div>`).join("")}</div>
+  <div class="big"><div class="ic">${icon("a")}</div><b>Artify</b><span>Kunst teilen & entdecken</span></div></div>`;
+</script></body></html>
