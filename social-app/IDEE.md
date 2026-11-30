@@ -97,5 +97,6 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - **App-Icon-Skizze:** dunkles, abgerundetes Quadrat mit weißem Stern.
 - **Logo:** ein Stern. **Maskottchen:** ein kleiner, geisterhafter Stern mit Gesicht, fliegt herum, viele Emotionen.
 - **Profil:** „cute little profile“ („Jo, add me on …“), oben links kleiner, süßer, einfacher Charakter, daneben Name und Info, darunter Raster mit „Memories“.
-- **Vier Bildschirme skizziert:** Suche · Feed (Video/Foto, Votes links, Aktionen rechts) · Chat (Liste mit Avataren) · Profil. Tab-Leiste unten mit 4 Punkten.
+- **Vier Bildschirme skizziert:** Community-Feed (ganz links) · Feed (Video/Foto, Votes links, Aktionen rechts) · Chat (Liste mit Avataren) · Profil. Tab-Leiste unten mit 4 Punkten.
+- **Community-Feed (ergänzt 30.11.2026):** Der linke Bildschirm („Search“) ist der Community-Feed. Oben wählt man eine Kategorie (die Dinger statt Hashtags, z. B. Clothing, Brand, Fashion, Memes …), dann scrollt man gezielt nur durch diese Kategorie. Suchen geht dort auch.
 - **Namensideen:** Snoodle, Doodle, Snaptok, Peep, Noodle, Peertok, Naddle, Nadee, Nappee, Peepee.
