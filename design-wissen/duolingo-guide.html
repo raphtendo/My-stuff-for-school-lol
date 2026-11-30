@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Duolingo Design-Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+:root{--g:#58CC02;--gd:#58A700;--mg:#89E219;--macaw:#1CB0F6;--hump:#2B70C9;--card:#FF4B4B;--bee:#FFC800;--fox:#FF9600;--beetle:#CE82FF;--eel:#4B4B4B;--wolf:#777777;--hare:#AFAFAF;--swan:#E5E5E5;--polar:#F7F7F7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,sans-serif;color:var(--eel);background:#fff}
+.page{width:297mm;height:210mm;padding:14mm 16mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column;gap:6mm}
+.kap{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--wolf)}
+h1{font-family:Fredoka;font-weight:600;font-size:40px;margin:0;color:var(--eel);line-height:1.05}
+h2{font-family:Fredoka;font-weight:600;font-size:22px;margin:0;color:var(--eel)}
+p{margin:0;font-size:14px;line-height:1.5;font-weight:700}
+.lead{font-size:16px;max-width:200mm}
+.row{display:flex;gap:6mm}
+.grow{flex:1;min-width:0}
+.box{background:var(--polar);border-radius:5mm;padding:6mm}
+.foot{position:absolute;left:16mm;right:16mm;bottom:7mm;display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--hare)}
+.sw{border-radius:5mm;display:flex;flex-direction:column;justify-content:flex-end;padding:4mm;color:#fff;font-weight:900;font-size:13px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.sw small{display:block;font-weight:800;opacity:.9;font-size:11px}
+.sw.dark{color:var(--eel)}
+.tag{display:inline-block;background:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:900;color:var(--eel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;padding:12px 22px;font-weight:900;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--g);box-shadow:0 4px 0 var(--gd)}
+.note{font-size:11px;font-weight:800;color:var(--wolf)}
+.do,.dont{border-radius:5mm;padding:5mm;display:flex;flex-direction:column;align-items:center;gap:3mm;flex:1}
+.do{background:#eafbe0}.dont{background:#ffe9e9}
+.do b{color:var(--gd)}.dont b{color:var(--card)}
+.phone{width:62mm;height:128mm;border-radius:9mm;border:2.5mm solid var(--eel);background:#fff;overflow:hidden;display:flex;flex-direction:column;padding:6mm 4mm 4mm;gap:3mm;flex:none}
+.pb{height:4mm;border-radius:99px;background:var(--swan);overflow:hidden}.pb i{display:block;height:100%;background:var(--g);border-radius:99px;position:relative}
+.chip{display:inline-block;border:2px solid var(--swan);border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px;box-shadow:0 3px 0 var(--swan);background:#fff}
+.anno{position:absolute;font-size:11px;font-weight:900;color:var(--hump);display:flex;align-items:center;gap:6px}
+.anno::before{content:"";width:22px;height:2px;background:var(--hump)}
+.num{font-family:Fredoka;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px;font-weight:700}
+td,th{padding:7px 9px;border-bottom:2px solid var(--swan);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--wolf)}
+</style></head><body>
+<div id="book"></div>
+<script>
+const C={g:"#58CC02",gd:"#58A700",mg:"#89E219",macaw:"#1CB0F6",hump:"#2B70C9",card:"#FF4B4B",bee:"#FFC800",fox:"#FF9600",beetle:"#CE82FF",eel:"#4B4B4B",wolf:"#777777",hare:"#AFAFAF",swan:"#E5E5E5",polar:"#F7F7F7"};
+const dark=(h,f=.18)=>{const n=parseInt(h.slice(1),16);const r=Math.round((n>>16)*(1-f)),g=Math.round(((n>>8)&255)*(1-f)),b=Math.round((n&255)*(1-f));return "#"+[r,g,b].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase()};
+let P=[];let pg=0;
+const page=(kap,title,body,{bg="#fff",fg=null}={})=>{pg++;P.push(`<section class="page" style="background:${bg};${fg?`color:${fg}`:""}">${kap?`<div class="kap" style="${fg?`color:${fg};opacity:.8`:""}">${kap}</div>`:""}${title?`<h1 style="${fg?`color:${fg}`:""}">${title}</h1>`:""}${body}<div class="foot" style="${fg?`color:${fg};opacity:.7`:""}"><span>Duolingo Design-Guide · zusammengestellt für Raphis Apps</span><span>${pg}</span></div></section>`)};
+// Beispielfigur (eigene, neutrale Figur – nicht Duo): rundes Fantasiewesen aus Grundformen
+const figur=(col=C.g,{eyes="open",w=200,shadow=true,mouth=""}={})=>{const d=dark(col,.2);let e="";
+ const E={open:`<ellipse cx="78" cy="78" rx="20" ry="24" fill="#fff"/><ellipse cx="122" cy="78" rx="20" ry="24" fill="#fff"/><circle cx="82" cy="84" r="10" fill="${C.eel}"/><circle cx="118" cy="84" r="10" fill="${C.eel}"/><circle cx="85" cy="80" r="3.5" fill="#fff"/><circle cx="121" cy="80" r="3.5" fill="#fff"/>`,
+ happy:`<path d="M60 84 q18 -22 36 0 M104 84 q18 -22 36 0" stroke="${C.eel}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ sad:`<ellipse cx="78" cy="82" rx="20" ry="20" fill="#fff"/><ellipse cx="122" cy="82" rx="20" ry="20" fill="#fff"/><circle cx="80" cy="92" r="9" fill="${C.eel}"/><circle cx="120" cy="92" r="9" fill="${C.eel}"/><path d="M58 58 L96 68 M142 58 L104 68" stroke="${C.eel}" stroke-width="7" stroke-linecap="round"/>`,
+ wow:`<ellipse cx="78" cy="76" rx="22" ry="28" fill="#fff"/><ellipse cx="122" cy="76" rx="22" ry="28" fill="#fff"/><circle cx="78" cy="78" r="7" fill="${C.eel}"/><circle cx="122" cy="78" r="7" fill="${C.eel}"/>`,
+ angry:`<ellipse cx="78" cy="84" rx="20" ry="18" fill="#fff"/><ellipse cx="122" cy="84" rx="20" ry="18" fill="#fff"/><circle cx="84" cy="88" r="9" fill="${C.eel}"/><circle cx="116" cy="88" r="9" fill="${C.eel}"/><path d="M58 64 L98 76 M142 64 L102 76" stroke="${C.eel}" stroke-width="8" stroke-linecap="round"/>`,
+ sleep:`<path d="M60 84 q18 14 36 0 M104 84 q18 14 36 0" stroke="${C.eel}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+ sure:`<ellipse cx="78" cy="80" rx="20" ry="22" fill="#fff"/><ellipse cx="122" cy="80" rx="20" ry="22" fill="#fff"/><path d="M58 70 h40 v-14 h-40z M102 70 h40 v-14 h-40z" fill="${col}"/><circle cx="84" cy="84" r="9" fill="${C.eel}"/><circle cx="124" cy="84" r="9" fill="${C.eel}"/>`};
+ return `<svg viewBox="0 0 200 230" width="${w}" height="${w*1.15}">${shadow?`<ellipse cx="100" cy="218" rx="62" ry="8" fill="rgba(0,0,0,.08)"/>`:""}
+ <path d="M70 196 h16 v16 h-16z M114 196 h16 v16 h-16z" fill="${C.fox}" rx="4"/>
+ <rect x="30" y="40" width="140" height="168" rx="66" fill="${col}"/>
+ <path d="M30 120 q-22 30 6 52 q10 -30 -6 -52z M170 120 q22 30 -6 52 q-10 -30 6 -52z" fill="${d}"/>
+ <ellipse cx="100" cy="150" rx="44" ry="38" fill="rgba(255,255,255,.35)"/>
+ <circle cx="58" cy="52" r="18" fill="${col}"/><circle cx="142" cy="52" r="18" fill="${col}"/>
+ ${E[eyes]}<ellipse cx="100" cy="110" rx="9" ry="6" fill="${C.eel}"/>${mouth}</svg>`};
+const swatch=(name,hex,role,h=34,darkTxt=false)=>`<div class="sw${darkTxt?" dark":""}" style="background:${hex};height:${h}mm">${name}<small>${hex}${role?" · "+role:""}</small></div>`;
+
+/* 1 Titel */
+page("","",`<div style="flex:1;display:flex;align-items:center;gap:14mm">
+ <div class="grow"><div class="kap" style="color:#fff;opacity:.85">Design-Wissen · Stand 30.11.2026</div>
+ <div style="font-family:Fredoka;font-weight:600;font-size:76px;line-height:1;color:#fff;margin-top:6mm">Duolingo<br>Design-Guide</div>
+ <p style="color:#fff;font-size:18px;margin-top:8mm;max-width:150mm">Farben, Schrift, Maskottchen, Illustration, Knöpfe, Animation und Sprache, erklärt mit Bildern. Und was wir davon für Artify und Talilulu übernehmen.</p></div>
+ <div style="display:grid;grid-template-columns:repeat(3,34mm);gap:5mm">${[C.mg,"#fff",C.bee,C.macaw,C.fox,"#fff",C.beetle,C.card,C.hump].map((c,i)=>`<div style="height:34mm;border-radius:${i%2?"50%":"8mm"};background:${c};box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)"></div>`).join("")}</div></div>`,{bg:C.g,fg:"#fff"});
+
+/* 2 Inhalt */
+const kap=[["Wer und wann","3"],["Die 4 Grundregeln","4"],["Farben","5–10"],["Schrift","11–13"],["Logo und Maskottchen","14–16"],["Illustration","17–19"],["UI-Bausteine","20–24"],["Animation","25–27"],["Sprache und Ton","28–29"],["Für Artify und Talilulu","30–31"],["Quellen","32"]];
+page("Inhalt","Was in diesem Guide steckt",`<div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm;margin-top:4mm">${kap.map(([t,s],i)=>`<div style="display:flex;align-items:center;gap:5mm;border-bottom:2px solid var(--swan);padding-bottom:3mm"><span class="num" style="width:12mm;height:12mm;border-radius:4mm;background:${[C.g,C.macaw,C.bee,C.fox,C.card,C.beetle,C.hump,C.mg,C.g,C.macaw,C.wolf][i]};color:#fff;display:grid;place-items:center;font-size:18px">${i+1}</span><b style="font-size:17px;flex:1">${t}</b><span class="note">Seite ${s}</span></div>`).join("")}</div>
+<p class="note" style="margin-top:auto">Hinweis: Duolingos eigene Schriften (Feather Bold, DIN Next Rounded) sind nicht frei. In diesem Guide stehen Fredoka und Nunito als ähnliche, kostenlose Ersatzschriften. Alle Figuren sind eigene Beispielfiguren, nicht Duo.</p>`);
+
+/* 3 Zeitstrahl */
+const tl=[["2011","Gründung","Luis von Ahn und Severin Hacker starten Duolingo; die Eule Duo ist von Anfang an da.",C.g],["2016–18","Erste Design-Richtlinien","Farbsystem mit Essensnamen (Relish, Mustard, Ketchup …), erstes Design-System im Team.",C.bee],["2019","Großes Rebrand","Johnson Banks gestaltet Logo und Markensystem neu, Fontsmith baut die Schrift Feather Bold; Duo wird intern runder gezeichnet.",C.macaw],["2022–23","Figurenwelt + Rive","Zehn Figuren (Lily, Zari …) sprechen lippensynchron, animiert mit Rive.",C.beetle],["2025","Duolingo Sans?","Die Website lädt eine neue Schriftfamilie dieses Namens; offiziell nicht angekündigt.",C.fox]];
+page("Kapitel 1 · Wer und wann","So ist der Look entstanden",`<svg viewBox="0 0 1000 120" style="width:100%;height:auto"><rect x="20" y="52" width="960" height="16" rx="8" fill="${C.swan}"/>${tl.map((t,i)=>`<circle cx="${80+i*210}" cy="60" r="30" fill="${t[3]}"/><text x="${80+i*210}" y="66" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="17" fill="#fff">${i+1}</text>`).join("")}</svg>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4mm">${tl.map(t=>`<div class="box" style="border-top:6px solid ${t[3]}"><div class="num" style="font-size:22px;color:${t[3]}">${t[0]}</div><b style="font-size:15px">${t[1]}</b><p style="font-size:12.5px;margin-top:2mm">${t[2]}</p></div>`).join("")}</div>
+<div class="row" style="margin-top:2mm"><div class="box grow"><h2>Wer macht was</h2><p style="margin-top:2mm">Maskottchen und Illustrationen: internes Art-Team. Logo, Schrift und Markensystem 2019: Agentur Johnson Banks (London) mit Fontsmith. App-Design: eigenes Produkt-Design-Team.</p></div><div class="box grow"><h2>Wo die Regeln stehen</h2><p style="margin-top:2mm">Früher design.duolingo.com. Heute leitet die Seite auf den Design-Bereich des Duolingo-Blogs weiter.</p></div></div>`);
+
+/* 4 Grundregeln */
+const sharp=`<svg viewBox="0 0 120 90" width="120"><polygon points="10,80 60,8 110,80" fill="${C.hare}"/></svg>`,round=`<svg viewBox="0 0 120 90" width="120"><path d="M20 78 Q8 78 16 66 L52 16 Q60 6 68 16 L104 66 Q112 78 100 78Z" fill="${C.g}"/></svg>`;
+page("Kapitel 2 · Grundregeln","Vier Regeln, die überall gelten",`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;flex:1">
+ ${[["Rund statt spitz",`${round}`,"Keine spitzen Ecken. Runde Formen wirken freundlich, jung und harmlos.",C.g],
+   ["Flach statt Verlauf",`<div style="width:120px;height:80px;border-radius:18px;background:${C.macaw};box-shadow:inset 0 -12px 0 ${dark(C.macaw)}"></div>`,"Volle Farbflächen. Tiefe nur durch eine dunklere Fläche derselben Farbe.",C.macaw],
+   ["Wenige Formen",figur(C.beetle,{w:100,shadow:false}),"Eine Figur aus etwa 15 Formen. So bleibt sie in jeder Größe erkennbar.",C.beetle],
+   ["Zum Anfassen",`<span class="btn" style="background:${C.fox};box-shadow:0 6px 0 ${dark(C.fox)}">Weiter</span>`,"Knöpfe haben eine dicke Unterkante und sinken beim Tippen ein, wie echte Tasten.",C.fox]]
+ .map(([t,img,txt,c])=>`<div class="box" style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:4mm;border-bottom:8px solid ${c}"><div style="height:46mm;display:grid;place-items:center">${img}</div><h2>${t}</h2><p style="font-size:13px">${txt}</p></div>`).join("")}</div>`);
+
+/* 5 Hauptfarben */
+page("Kapitel 3 · Farben","Grün ist die Marke",`<div class="row" style="flex:1"><div style="flex:2;display:flex;flex-direction:column;gap:5mm">${swatch("Feather Green","#58CC02","Hauptfarbe",70)}<div class="row">${swatch("Mask Green","#89E219","hell",34)}<div class="grow">${swatch("Dunkle Schwester","#58A700","Knopf-Unterkante",34)}</div></div></div>
+ <div class="box" style="flex:1"><h2>So wird Grün benutzt</h2><ul style="font-weight:700;font-size:14px;line-height:1.6;padding-left:5mm"><li>Haupt-Knopf (Prüfen, Weiter)</li><li>Logo und Schriftzug</li><li>Richtige Antwort</li><li>Fortschrittsbalken</li><li>Maskottchen</li></ul><div style="margin-top:6mm;display:flex;flex-direction:column;gap:4mm;align-items:flex-start"><span class="btn">Prüfen</span><div class="pb" style="width:100%"><i style="width:60%"></i></div></div><p class="note" style="margin-top:6mm">Jede Farbe hat eine dunklere Schwester. Sie bildet die harte Unterkante von Knöpfen und Karten.</p></div></div>`);
+
+/* 6 Akzentfarben */
+const acc=[["Macaw","#1CB0F6","Info, Links, 2. Aktion"],["Humpback","#2B70C9","Flächen, Kontrast"],["Cardinal","#FF4B4B","Fehler, Herzen"],["Bee","#FFC800","XP, Kronen, Belohnung"],["Fox","#FF9600","Streak-Flamme"],["Beetle","#CE82FF","Premium, Besonderes"]];
+page("Kapitel 3 · Farben","Sechs Akzentfarben mit festen Aufgaben",`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4mm;flex:1">${acc.map(([n,h,r])=>`<div style="display:flex;flex-direction:column;gap:3mm">${swatch(n,h,"",62,n==="Bee")}<div class="sw${n==="Bee"?" dark":""}" style="background:${dark(h)};height:16mm">dunkel<small>${dark(h)}</small></div><p style="font-size:12.5px">${r}</p></div>`).join("")}</div>
+<p class="note">Namen und Haupt-Hex-Codes laut mehreren Analysen der Richtlinien. Die dunklen Schwestern hier sind berechnet (18 % dunkler), nicht offiziell.</p>`);
+
+/* 7 Grautöne */
+const greys=[["Eel","#4B4B4B","Text"],["Wolf","#777777","2. Text"],["Hare","#AFAFAF","deaktiviert"],["Swan","#E5E5E5","Ränder"],["Polar","#F7F7F7","Flächen"],["Snow","#FFFFFF","Hintergrund"]];
+page("Kapitel 3 · Farben","Grautöne: nie reines Schwarz",`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4mm">${greys.map(([n,h,r],i)=>`<div>${swatch(n,h,r,60,i>2)}</div>`).join("")}</div>
+<div class="row"><div class="box grow"><div style="font-family:Fredoka;font-weight:600;font-size:30px;color:${C.eel}">Überschrift in Eel</div><p style="color:${C.wolf};font-size:16px">Erklärender Text in Wolf, etwas leiser.</p><p style="color:${C.hare};font-size:16px">Deaktiviert in Hare.</p></div>
+<div class="box grow"><h2>Warum kein Schwarz?</h2><p style="margin-top:2mm">Reines Schwarz wirkt neben den hellen Farben hart. Eel (#4B4B4B) ist weicher und passt zum runden, freundlichen Stil.</p></div></div>`);
+
+/* 8 Farben in der App */
+const banner=(bg,title,txt,btn)=>`<div style="background:${bg}22;border-radius:5mm;padding:5mm;display:flex;flex-direction:column;gap:3mm"><b style="color:${bg};font-size:17px">${title}</b><p style="color:${dark(bg,.3)};font-size:13px">${txt}</p><span class="btn" style="background:${bg};box-shadow:0 4px 0 ${dark(bg)}">${btn}</span></div>`;
+page("Kapitel 3 · Farben","Jede Farbe bedeutet etwas",`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;flex:1">
+ ${banner(C.g,"Richtig!","Grün sagt: gut gemacht, weiter.","Weiter")}${banner(C.card,"Falsch","Rot zeigt Fehler, aber freundlich.","Verstanden")}
+ <div style="background:${C.bee}33;border-radius:5mm;padding:5mm;display:flex;flex-direction:column;gap:3mm;align-items:center;text-align:center"><div class="num" style="font-size:44px;color:${dark(C.bee,.35)}">+20 XP</div><p style="font-size:13px">Gelb gehört Belohnungen.</p></div>
+ <div style="background:${C.fox}22;border-radius:5mm;padding:5mm;display:flex;flex-direction:column;gap:3mm;align-items:center;text-align:center"><svg viewBox="0 0 24 28" width="70"><path d="M12 1c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 0-4 1-8 2-11z" fill="${C.fox}"/><path d="M12 13c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="${C.bee}"/></svg><div class="num" style="font-size:36px;color:${C.fox}">14</div><p style="font-size:13px">Orange ist der Streak.</p></div></div>
+<p class="note">Die feste Bedeutung hilft beim schnellen Erkennen: Nutzer lernen „Rot = Fehler“ einmal und verstehen es danach überall.</p>`);
+
+/* 9 Farbanteile */
+const share=[["Weiß + helles Grau",55,"#F7F7F7"],["Grün",20,C.g],["Text-Grau",12,C.eel],["Akzente",13,"linear-gradient(90deg,#1CB0F6,#FFC800,#FF9600,#FF4B4B,#CE82FF)"]];
+page("Kapitel 3 · Farben","Wie viel von welcher Farbe?",`<div style="display:flex;height:40mm;border-radius:6mm;overflow:hidden;border:2px solid var(--swan)">${share.map(([n,p,c])=>`<div style="width:${p}%;background:${c};display:flex;align-items:flex-end;padding:3mm;font-weight:900;font-size:13px;color:${n.startsWith("Weiß")?C.eel:"#fff"}">${n}<br>${p} %</div>`).join("")}</div>
+<div class="row" style="flex:1"><div class="box grow"><h2>Die Regel dahinter</h2><p style="margin-top:2mm">Viel Weiß lässt die bunten Farben leuchten. Grün führt, Akzentfarben erscheinen nur dort, wo sie etwas bedeuten.</p></div><div class="box grow"><h2>Achtung</h2><p style="margin-top:2mm">Die Prozente sind meine Schätzung aus App-Screenshots, keine offiziellen Zahlen. Sie zeigen das Gefühl, nicht eine feste Vorschrift.</p></div></div>`);
+
+/* 10 Alte Palette */
+const old=[["Jelly","#8549BA","#A560EB","#CA94FF"],["Raspberry","#1899D6","#1CB0F6","#84D8FF"],["Relish (Kiwi)","#7AC70C","#8EE000","#D7FFB8"],["Mustard","#E5A259","#FAA918","#FFC715"],["Ketchup","#D33131","#E53B3B","#FF9797"],["Licorice","#4C4C4C","#777777","#AFAFAF"]];
+page("Kapitel 3 · Farben","Die alte Palette (bis ca. 2018)",`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4mm;flex:1">${old.map(([n,a,b,c])=>`<div style="display:flex;flex-direction:column;border-radius:5mm;overflow:hidden"><div style="flex:2;background:${b};display:flex;align-items:flex-end;padding:3mm;color:#fff;font-weight:900">${n}</div><div style="flex:1;background:${a};color:#fff;font-size:11px;font-weight:800;padding:2mm 3mm">dunkel ${a}</div><div style="flex:1;background:${c};color:${C.eel};font-size:11px;font-weight:800;padding:2mm 3mm">hell ${c}</div></div>`).join("")}</div>
+<p class="note">Namen wie auf deinen Bildern (Essen statt Tiere). Werte teils aus einem Fan-Forum und teils aus dem alten Styleguide-Bild; nicht alle offiziell bestätigt. Schon damals: jede Farbe in drei Stufen.</p>`);
+
+/* 11 Schrift */
+page("Kapitel 4 · Schrift","Zwei Schriften, klare Rollen",`<div class="row" style="flex:1"><div class="box grow" style="display:flex;flex-direction:column;gap:3mm"><div class="kap">Überschriften · Original: Feather Bold</div><div style="font-family:Fredoka;font-weight:600;font-size:64px;line-height:1;color:${C.g}">lerne jeden<br>tag weiter</div><p>Eigene Schrift von 2019. Die Buchstaben sind aus Duos Federn, Augen und Flügeln abgeleitet. Fett, rund, verspielt. Hier gezeigt mit Fredoka als Ersatz.</p></div>
+<div class="box grow" style="display:flex;flex-direction:column;gap:3mm"><div class="kap">Text · Original: DIN Next Rounded</div><div style="font-family:Nunito;font-weight:700;font-size:26px;line-height:1.4">Übersetze diesen Satz.<br>Tippe auf die Wörter in der richtigen Reihenfolge.</div><p>Gekaufte Schrift von Monotype mit runden Enden. Gut lesbar in kleinen Größen. Hier gezeigt mit Nunito als Ersatz.</p></div></div>`);
+
+/* 12 Hierarchie */
+const hier=[["Riesige Zahl","Fredoka 600","72px","14",C.fox],["Überschrift","Fredoka 600","34px","Gut gemacht!",C.eel],["Knopf","Nunito 900, GROSS","15px","WEITER",C.g],["Text","Nunito 700","17px","Du hast 3 Tage hintereinander gelernt.",C.eel],["Hinweis","Nunito 800","13px","Tippe zum Überspringen",C.wolf]];
+page("Kapitel 4 · Schrift","Die Größen-Hierarchie",`<table>${hier.map(([r,f,s,t,c])=>`<tr><td style="width:40mm"><b>${r}</b><div class="note">${f} · ${s}</div></td><td style="font-family:${f.startsWith("Fredoka")?"Fredoka":"Nunito"};font-weight:${f.match(/\d+/)[0]};font-size:${s};color:${c};line-height:1.1;letter-spacing:${r==="Knopf"?".08em":"0"}">${t}</td></tr>`).join("")}</table>
+<p class="note">Die Pixelgrößen sind Richtwerte für eine Handy-App (meine Empfehlung). Laut einer Analyse der Richtlinien: Fließtext mindestens 14 px, Zeilenabstand etwa 140 %.</p>`);
+
+/* 13 Schrift-Regeln */
+page("Kapitel 4 · Schrift","Schrift-Regeln: richtig und falsch",`<div class="row" style="flex:1">
+ <div class="do"><b>RICHTIG</b><div style="font-family:Fredoka;font-weight:600;font-size:40px;color:${C.g}">neue lektion</div><p>Überschrift klein und linksbündig, eine Schrift pro Satz.</p></div>
+ <div class="dont"><b>FALSCH</b><div style="font-size:30px;font-weight:700"><span style="font-family:Fredoka">Neue</span> <span style="font-family:serif">Lektion</span></div><p>Zwei Schriften in einem Satz mischen.</p></div>
+ <div class="do"><b>RICHTIG</b><div class="num" style="font-size:56px;color:${C.bee};-webkit-text-stroke:0">+20</div><p>Zahlen groß und fett als Bild-Element.</p></div>
+ <div class="dont"><b>FALSCH</b><p style="font-size:11px;color:${C.hare}">Du hast 20 Erfahrungspunkte erhalten, die deinem Wochenziel gutgeschrieben wurden.</p><p>Belohnung als kleiner, grauer Text.</p></div></div>`);
+
+/* 14 Logo */
+page("Kapitel 5 · Logo","Wie das Logo aufgebaut ist",`<div class="row" style="flex:1;align-items:stretch">
+ <div class="box" style="flex:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm"><svg viewBox="0 0 520 200" width="100%"><rect x="10" y="20" width="160" height="160" rx="30" fill="none" stroke="${C.hare}" stroke-width="3" stroke-dasharray="10 8"/><text x="90" y="110" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="18" fill="${C.wolf}">Maskottchen</text><rect x="200" y="60" width="310" height="80" rx="20" fill="none" stroke="${C.hare}" stroke-width="3" stroke-dasharray="10 8"/><text x="355" y="108" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="34" fill="${C.g}">schriftzug</text><path d="M172 100 H198" stroke="${C.card}" stroke-width="3"/><text x="185" y="88" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="${C.card}">Abstand</text></svg><p class="note">Schema einer Logo-Kombination („Lock-up“): Figur + Schriftzug mit festem Abstand.</p></div>
+ <div class="box grow"><h2>Was Johnson Banks 2019 gemacht hat</h2><ul style="font-weight:700;font-size:14px;line-height:1.6;padding-left:5mm"><li>Schriftzug in kleinen, runden Buchstaben neu gezeichnet</li><li>Formen aus Duos Federn abgeleitet, damit Wort und Eule zusammengehören</li><li>Feste Kombinationen aus Duo + Schriftzug</li><li>Überarbeitete Kernfarben und Illustrationsregeln</li><li>Grünes Logo auf Weiß oder weißes Logo auf Grün</li></ul></div></div>`);
+
+/* 15 Maskottchen bauen */
+const steps=[`<rect x="30" y="40" width="140" height="168" rx="66" fill="${C.g}"/>`,`<rect x="30" y="40" width="140" height="168" rx="66" fill="${C.g}"/><circle cx="58" cy="52" r="18" fill="${C.g}"/><circle cx="142" cy="52" r="18" fill="${C.g}"/><ellipse cx="78" cy="78" rx="20" ry="24" fill="#fff"/><ellipse cx="122" cy="78" rx="20" ry="24" fill="#fff"/>`,`<rect x="30" y="40" width="140" height="168" rx="66" fill="${C.g}"/><circle cx="58" cy="52" r="18" fill="${C.g}"/><circle cx="142" cy="52" r="18" fill="${C.g}"/><ellipse cx="78" cy="78" rx="20" ry="24" fill="#fff"/><ellipse cx="122" cy="78" rx="20" ry="24" fill="#fff"/><circle cx="82" cy="84" r="10" fill="${C.eel}"/><circle cx="118" cy="84" r="10" fill="${C.eel}"/><ellipse cx="100" cy="110" rx="9" ry="6" fill="${C.eel}"/>`];
+page("Kapitel 5 · Maskottchen","Eine Figur in vier Schritten",`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;flex:1">${[...steps.map(s=>`<svg viewBox="0 0 200 230" width="150">${s}</svg>`),figur(C.g,{w:150})].map((s,i)=>`<div class="box" style="display:flex;flex-direction:column;align-items:center;gap:3mm;text-align:center"><span class="num" style="font-size:28px;color:${C.g}">${i+1}</span>${s}<p style="font-size:13px">${["Körper: ein großes, abgerundetes Rechteck.","Ohren und Augen: Kreise und Ellipsen.","Pupillen und Nase: Kreise und ein Oval.","Flügel, Bauch, Füße und Schatten: fertig. Etwa 15 Formen."][i]}</p></div>`).join("")}</div>
+<p class="note">Eigene Beispielfigur nach dem Prinzip, wie Duolingos Figuren gebaut sind. Duo selbst ist markenrechtlich geschützt.</p>`);
+
+/* 16 Gefühle */
+const moods=[["open","Neutral"],["happy","Freut sich"],["wow","Überrascht"],["sad","Traurig"],["angry","Entschlossen"],["sleep","Müde"]];
+page("Kapitel 5 · Maskottchen","Gefühle nur über Augen",`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4mm;flex:1">${moods.map(([m,n])=>`<div class="box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm">${figur(C.g,{eyes:m,w:115})}<b>${n}</b></div>`).join("")}</div>
+<p>Die Form der Figur bleibt gleich. Nur Augen, Pupillen und Augenbrauen ändern sich. So kann ein Animator mit wenigen Teilen viele Gefühle zeigen.</p>`);
+
+/* 17 Grundformen */
+page("Kapitel 6 · Illustration","Die Grundformen",`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm">${[[`<rect x="10" y="20" width="100" height="70" rx="22" fill="${C.macaw}"/>`,"Abgerundetes Rechteck"],[`<circle cx="60" cy="55" r="42" fill="${C.bee}"/>`,"Kreis"],[`<path d="M18 80 A42 42 0 0 1 102 80Z" fill="${C.fox}"/>`,"Halbkreis"],[`<path d="M22 88 Q8 88 16 74 L52 18 Q60 6 68 18 L104 74 Q112 88 98 88Z" fill="${C.beetle}"/>`,"Abgerundetes Dreieck"]].map(([s,n])=>`<div class="box" style="text-align:center"><svg viewBox="0 0 120 100" width="150">${s}</svg><b style="display:block;margin-top:2mm">${n}</b></div>`).join("")}</div>
+<div class="row" style="flex:1;align-items:center"><div class="box" style="display:flex;gap:6mm;align-items:center;flex:1"><svg viewBox="0 0 300 220" width="340"><rect x="40" y="110" width="220" height="90" rx="26" fill="${C.hump}"/><path d="M60 110 A90 90 0 0 1 240 110Z" fill="${C.macaw}"/><circle cx="150" cy="60" r="26" fill="${C.bee}"/><path d="M118 200 Q110 200 114 192 L146 150 Q150 144 154 150 L186 192 Q190 200 182 200Z" fill="${C.g}"/></svg><p>Aus nur vier Formen entsteht ein ganzes Bild: ein Haus mit Kuppel, Sonne und Baum. Mehr braucht ein Duolingo-Bild selten.</p></div></div>`);
+
+/* 18 Do / Don't Illustration */
+const sq=(inner)=>`<svg viewBox="0 0 160 120" width="160">${inner}</svg>`;
+page("Kapitel 6 · Illustration","Richtig und falsch beim Zeichnen",`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;flex:1">
+ ${[["Rund",sq(`<rect x="30" y="20" width="100" height="80" rx="26" fill="${C.g}"/>`),"Spitz",sq(`<polygon points="30,100 80,15 130,100" fill="${C.g}"/>`)],
+   ["Flach",sq(`<circle cx="80" cy="60" r="44" fill="${C.macaw}"/><path d="M36 60 a44 44 0 0 0 88 0z" fill="${dark(C.macaw)}"/>`),"Verlauf",sq(`<defs><radialGradient id="rg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${C.macaw}"/></radialGradient></defs><circle cx="80" cy="60" r="44" fill="url(#rg)"/>`)],
+   ["Ohne Umriss",sq(`<rect x="40" y="25" width="80" height="70" rx="20" fill="${C.fox}"/>`),"Mit Umriss",sq(`<rect x="40" y="25" width="80" height="70" rx="20" fill="${C.fox}" stroke="#000" stroke-width="6"/>`)],
+   ["Pillen-Schatten",sq(`<ellipse cx="80" cy="104" rx="48" ry="8" fill="rgba(0,0,0,.1)"/><rect x="50" y="20" width="60" height="78" rx="26" fill="${C.beetle}"/>`),"Weicher Schlagschatten",sq(`<rect x="50" y="20" width="60" height="78" rx="26" fill="${C.beetle}" style="filter:drop-shadow(12px 12px 8px rgba(0,0,0,.45))"/>`)]]
+ .map(([a,ai,b,bi])=>`<div style="display:flex;flex-direction:column;gap:3mm"><div class="do">${ai}<b>✓ ${a}</b></div><div class="dont">${bi}<b>✗ ${b}</b></div></div>`).join("")}</div>`);
+
+/* 19 Tiefe */
+page("Kapitel 6 · Illustration","Tiefe ohne Schatten-Effekte",`<div class="row" style="flex:1;align-items:center">
+ <div class="box grow" style="display:flex;justify-content:space-around;align-items:center">${figur(C.card,{w:150})}${figur(C.macaw,{w:150,eyes:"happy"})}</div>
+ <div class="box" style="flex:1"><h2>Drei Tricks</h2><ol style="font-weight:700;font-size:14px;line-height:1.7;padding-left:6mm"><li>Eine dunklere Fläche derselben Farbe auf der „Schattenseite“ (hier die Flügel).</li><li>Eine hellere, halb durchsichtige Fläche für Bauch oder Glanz.</li><li>Ein flacher, ovaler Schatten unter der Figur, immer dunkler als der Boden.</li></ol><p class="note" style="margin-top:4mm">Grau ist nie die Grundfarbe einer Figur.</p></div></div>`);
+
+/* 20 Knopf-Anatomie */
+page("Kapitel 7 · UI-Bausteine","Der 3D-Knopf",`<div class="row" style="flex:1;align-items:center">
+ <div class="box" style="flex:1.4;position:relative;height:120mm;display:flex;align-items:center;justify-content:center;gap:18mm">
+  <div style="text-align:center"><div style="width:200px;height:64px;border-radius:16px;background:${C.g};box-shadow:0 6px 0 ${C.gd};display:grid;place-items:center;color:#fff;font-weight:900;letter-spacing:.08em">WEITER</div><p class="note" style="margin-top:6mm">normal</p></div>
+  <div style="text-align:center"><div style="width:200px;height:64px;border-radius:16px;background:${C.g};transform:translateY(6px);display:grid;place-items:center;color:#fff;font-weight:900;letter-spacing:.08em">WEITER</div><p class="note" style="margin-top:6mm">gedrückt: Kante weg, Knopf sinkt</p></div>
+  <div class="anno" style="left:6mm;top:28mm">Fläche: Feather Green #58CC02</div>
+  <div class="anno" style="left:6mm;bottom:30mm">„Lippe“: 4–6 px, #58A700</div>
+  <div class="anno" style="right:6mm;top:28mm">Ecken: 12–16 px</div></div>
+ <div class="box grow"><h2>Warum das wirkt</h2><p style="margin-top:2mm">Der Knopf sieht aus wie eine echte Taste. Beim Tippen „klickt“ er nach unten. Das fühlt sich befriedigend an und macht Lust, weiterzumachen.</p><p class="note" style="margin-top:4mm">Tiefe immer über eine harte Kante, nie über einen weichen Schatten. Pixelwerte aus Nachbauten von Entwicklern, nicht offiziell.</p></div></div>`);
+
+/* 21 Knopf-Varianten */
+const bv=[["Haupt-Knopf",`<span class="btn">Prüfen</span>`],["Zweiter Knopf",`<span class="btn" style="background:#fff;color:${C.macaw};border:2px solid ${C.swan};box-shadow:0 4px 0 ${C.swan}">Später</span>`],["Info",`<span class="btn" style="background:${C.macaw};box-shadow:0 4px 0 ${dark(C.macaw)}">Weiter</span>`],["Fehler",`<span class="btn" style="background:${C.card};box-shadow:0 4px 0 ${dark(C.card)}">Verstanden</span>`],["Premium",`<span class="btn" style="background:${C.beetle};box-shadow:0 4px 0 ${dark(C.beetle)}">Testen</span>`],["Deaktiviert",`<span class="btn" style="background:${C.swan};color:${C.hare};box-shadow:0 4px 0 ${C.hare}">Prüfen</span>`],["Nur Text",`<span style="font-weight:900;letter-spacing:.08em;color:${C.macaw}">ÜBERSPRINGEN</span>`],["Rund",`<span style="width:64px;height:64px;border-radius:50%;background:${C.bee};box-shadow:0 5px 0 ${dark(C.bee)};display:inline-grid;place-items:center;color:#fff;font-size:28px">★</span>`]];
+page("Kapitel 7 · UI-Bausteine","Alle Knopf-Arten",`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;flex:1">${bv.map(([n,b])=>`<div class="box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5mm">${b}<b>${n}</b></div>`).join("")}</div>`);
+
+/* 22 Komponenten-Bogen */
+page("Kapitel 7 · UI-Bausteine","Weitere Bausteine",`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;flex:1">
+ <div class="box" style="display:flex;flex-direction:column;gap:4mm"><b>Wort-Chips</b><div style="display:flex;flex-wrap:wrap;gap:3mm">${["ich","esse","einen","Apfel","gern","heute"].map(w=>`<span class="chip">${w}</span>`).join("")}</div><b style="margin-top:3mm">Eingabefeld</b><div style="border:2px solid ${C.macaw};border-radius:12px;padding:10px 12px;font-weight:800;background:#fff">el oso beb|</div><b>Gestricheltes Antwortfeld</b><div style="border:2px dashed ${C.macaw};border-radius:12px;height:16mm"></div></div>
+ <div class="box" style="display:flex;flex-direction:column;gap:4mm"><b>Fortschrittsbalken</b><div class="pb" style="height:5mm"><i style="width:45%"></i></div><div class="pb" style="height:5mm"><i style="width:80%;background:${C.fox}"></i></div><b style="margin-top:3mm">Tabs</b><div style="display:flex;border-bottom:3px solid ${C.swan}">${["Tab 1","Tab 2","Tab 3"].map((t,i)=>`<div style="flex:1;text-align:center;padding:8px;font-weight:900;color:${i===2?C.macaw:C.hare};${i===2?`border-bottom:3px solid ${C.macaw};margin-bottom:-3px`:""}">${t}</div>`).join("")}</div><b>Navigationsleiste</b><div style="display:flex;justify-content:space-around;background:#fff;border-radius:12px;padding:8px;border:2px solid ${C.swan}">${[C.g,C.hare,C.hare,C.hare].map((c,i)=>`<span style="width:34px;height:34px;border-radius:10px;background:${c};${i===0?`box-shadow:0 0 0 3px #fff,0 0 0 5px ${C.macaw}`:""}"></span>`).join("")}</div></div>
+ <div class="box" style="display:flex;flex-direction:column;gap:4mm"><b>Runde Lektions-Icons</b><div style="display:flex;gap:4mm;flex-wrap:wrap">${[C.beetle,C.macaw,C.g,C.card,C.bee].map(c=>`<span style="width:16mm;height:16mm;border-radius:50%;background:${c};box-shadow:inset 0 -5px 0 ${dark(c)}"></span>`).join("")}</div><b style="margin-top:3mm">Karte</b><div style="background:#fff;border:2px solid ${C.swan};border-radius:16px;box-shadow:0 4px 0 ${C.swan};padding:10px 12px;font-weight:800">Tägliches Ziel<br><span class="note">20 von 30 XP</span></div><b>Kopfleiste</b><div style="display:flex;gap:4mm;font-weight:900"><span style="color:${C.fox}">🔥 14</span><span style="color:${C.macaw}">◆ 520</span><span style="color:${C.card}">♥ 5</span></div></div></div>
+<p class="note">Nachgebaut nach dem Prinzip des Duolingo-Komponentenbogens (deine Vorlage), mit den aktuellen Farben.</p>`);
+
+/* 23 Bildschirm Aufbau */
+page("Kapitel 7 · UI-Bausteine","So ist ein Lektions-Bildschirm aufgebaut",`<div class="row" style="flex:1;align-items:center;justify-content:center;gap:22mm">
+ <div class="phone"><div style="display:flex;gap:2mm;align-items:center"><span style="font-weight:900;color:${C.hare}">✕</span><div class="pb grow"><i style="width:55%"></i></div><span style="color:${C.card};font-weight:900">♥5</span></div><b style="font-size:15px;margin-top:2mm">Übersetze diesen Satz</b><div style="display:flex;gap:2mm;align-items:center">${figur(C.g,{w:50,shadow:false})}<div style="border:2px solid ${C.swan};border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800">Yo como una manzana</div></div><div style="border-bottom:2px solid ${C.swan};height:9mm"></div><div style="border-bottom:2px solid ${C.swan};height:9mm"></div><div style="display:flex;flex-wrap:wrap;gap:2mm;justify-content:center">${["Ich","esse","einen","Apfel","Brot"].map(w=>`<span class="chip" style="font-size:11px;padding:4px 8px">${w}</span>`).join("")}</div><span class="btn" style="margin-top:auto;width:100%;font-size:12px">Prüfen</span></div>
+ <div style="display:flex;flex-direction:column;gap:7mm">${[["1","Oben: Schließen, Fortschritt, Leben"],["2","Aufgabe als kurze Überschrift"],["3","Figur „sagt“ den Satz"],["4","Antwortzeilen zum Füllen"],["5","Wort-Chips zum Antippen"],["6","Eine große Haupt-Aktion unten"]].map(([n,t])=>`<div style="display:flex;gap:4mm;align-items:center"><span class="num" style="width:10mm;height:10mm;border-radius:50%;background:${C.macaw};color:#fff;display:grid;place-items:center">${n}</span><b style="font-size:15px">${t}</b></div>`).join("")}</div></div>`);
+
+/* 24 Belohnung */
+page("Kapitel 7 · UI-Bausteine","Der Belohnungs-Bildschirm",`<div class="row" style="flex:1;align-items:center;justify-content:center;gap:16mm">
+ <div class="phone" style="align-items:center;text-align:center"><div style="margin-top:4mm">${figur(C.g,{eyes:"happy",w:120})}</div><div class="num" style="font-size:26px;color:${C.bee}">Lektion geschafft!</div><div style="display:flex;gap:2mm">${[["XP","+20",C.bee],["ZEIT","2:41",C.macaw],["GENAU","95 %",C.g]].map(([l,v,c])=>`<div style="border:2px solid ${c};border-radius:10px;overflow:hidden;width:17mm"><div style="background:${c};color:#fff;font-size:9px;font-weight:900;padding:2px">${l}</div><div style="font-weight:900;color:${c};padding:4px 0">${v}</div></div>`).join("")}</div><span class="btn" style="margin-top:auto;width:100%;font-size:12px">Weiter</span></div>
+ <div class="box" style="max-width:120mm"><h2>Was hier passiert</h2><ul style="font-weight:700;font-size:14px;line-height:1.7;padding-left:5mm"><li>Die Figur feiert (große, glückliche Augen, Sprung).</li><li>Drei Zahlen in farbigen Kästchen: Belohnung, Zeit, Genauigkeit.</li><li>Gold für die Überschrift, weil Gelb = Belohnung.</li><li>Ein Knopf, damit es schnell weitergeht.</li></ul></div></div>`);
+
+/* 25 Rive State Machine */
+const st=[["Leerlauf",200,130,C.g],["Freut sich",520,60,C.bee],["Traurig",520,200,C.card],["Spricht",840,130,C.macaw]];
+page("Kapitel 8 · Animation","Rive: eine Figur, viele Zustände",`<svg viewBox="0 0 1040 280" style="width:100%;height:auto">${[[0,1,"richtig"],[0,2,"falsch"],[1,3,"Ton startet"],[2,3,"Ton startet"]].map(([a,b,l])=>{const A=st[a],B=st[b];return `<path d="M${A[1]+90} ${A[2]} L${B[1]-90} ${B[2]}" stroke="${C.hare}" stroke-width="5" marker-end="url(#ar)"/><text x="${(A[1]+B[1])/2}" y="${(A[2]+B[2])/2-10}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="${C.wolf}">${l}</text>`}).join("")}
+ <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${C.hare}"/></marker></defs>
+ ${st.map(([n,x,y,c])=>`<rect x="${x-90}" y="${y-34}" width="180" height="68" rx="20" fill="${c}"/><text x="${x}" y="${y+8}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="24" fill="#fff">${n}</text>`).join("")}</svg>
+<div class="row"><div class="box grow"><h2>Was eine State Machine ist</h2><p style="margin-top:2mm">Die Figur ist eine Datei mit festen Zuständen. Die App sagt nur „richtig“ oder „falsch“, und Rive spielt den passenden Übergang selbst ab.</p></div><div class="box grow"><h2>Zwei Ebenen</h2><p style="margin-top:2mm">Duolingo trennt Körperhaltungen und Mundformen in eigene Zustände und kombiniert sie. So kann eine Figur traurig schauen und gleichzeitig sprechen.</p></div></div>`);
+
+/* 26 Lippensync */
+const mouths=[["A",`<ellipse cx="40" cy="40" rx="22" ry="26" fill="${C.eel}"/>`],["E",`<ellipse cx="40" cy="40" rx="26" ry="14" fill="${C.eel}"/>`],["O",`<circle cx="40" cy="40" r="18" fill="${C.eel}"/>`],["U",`<circle cx="40" cy="40" r="11" fill="${C.eel}"/>`],["M/B/P",`<path d="M16 40 H64" stroke="${C.eel}" stroke-width="7" stroke-linecap="round"/>`],["F/V",`<path d="M18 36 H62 V46 H18Z" fill="${C.eel}"/><path d="M20 34 H60" stroke="#fff" stroke-width="5"/>`]];
+page("Kapitel 8 · Animation","Lippensynchron in über 40 Sprachen",`<div style="display:flex;align-items:center;gap:4mm">${[["Tonaufnahme",C.macaw],["Zeitmarken je Laut",C.beetle],["State Machine",C.g],["Passende Mundform",C.fox]].map(([t,c],i)=>`${i?`<svg viewBox="0 0 40 20" width="40"><path d="M2 10 H30 M24 3 L34 10 L24 17" stroke="${C.hare}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`:""}<div style="flex:1;background:${c};color:#fff;border-radius:5mm;padding:6mm;font-family:Fredoka;font-weight:600;font-size:19px;text-align:center">${t}</div>`).join("")}</div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4mm;flex:1">${mouths.map(([l,m])=>`<div class="box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm"><svg viewBox="0 0 80 80" width="90"><circle cx="40" cy="40" r="38" fill="${C.mg}"/>${m}</svg><b>${l}</b></div>`).join("")}</div>
+<p class="note">Mundformen („Viseme“) hier vereinfacht. Grund für das System: 10 Figuren in über 40 Sprachen von Hand zu animieren wäre unmöglich (Duolingo-Blog).</p>`);
+
+/* 27 Feier-Timeline */
+const kf=[["0,0 s","Ruhe",1,1,0],["0,16 s","Ausholen",1.12,.86,0],["0,45 s","Sprung",.97,1.05,-60],["0,74 s","Landung",1.16,.82,0],["1,1 s","Pose",1,1,0],["2,0 s","Blinzeln",1,1,0]];
+page("Kapitel 8 · Animation","Eine 2-Sekunden-Feier",`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:3mm;flex:1;align-items:end">${kf.map(([t,n,sx,sy,y],i)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:3mm"><div style="height:70mm;display:flex;align-items:flex-end"><div style="transform:translateY(${y}px) scale(${sx},${sy});transform-origin:50% 100%">${figur(C.g,{eyes:i>=2&&i<5?"happy":i===5?"sleep":"open",w:100,shadow:false})}</div></div><div style="width:100%;height:3px;background:${C.swan}"></div><b class="num" style="color:${C.g};font-size:18px">${t}</b><b>${n}</b></div>`).join("")}</div>
+<p>Die Bewegung folgt klassischen Trickfilm-Regeln: erst Ausholen (gestaucht), dann gestreckt springen, bei der Landung platt drücken, kurz nachschwingen. Übertreibung macht es lebendig.</p>`);
+
+/* 28 Stimme */
+const voice=[["Ausdrucksstark","Wow, 30 Tage am Stück! Das ist wirklich stark.",C.fox],["Verspielt","Diese Erinnerungen scheinen nicht zu wirken. Wir hören erstmal auf …",C.g],["Einladend","Kein Problem! Jeder fängt mal an. Probier es nochmal.",C.macaw],["Weltoffen","Hola! Bonjour! Ciao! Heute lernst du drei Begrüßungen.",C.beetle]];
+page("Kapitel 9 · Sprache","Vier Eigenschaften der Stimme",`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;flex:1">${voice.map(([n,t,c])=>`<div style="background:${c};border-radius:6mm;padding:6mm;color:#fff;display:flex;flex-direction:column;gap:5mm"><div style="font-family:Fredoka;font-weight:600;font-size:26px">${n}</div><div style="background:#fff;color:${C.eel};border-radius:16px;padding:12px 14px;font-weight:800;font-size:15px;position:relative">„${t}“</div></div>`).join("")}</div>
+<p class="note">Die vier Eigenschaften stammen aus Duolingos Schreibleitfaden (zitiert bei Dritten). Die Beispielsätze habe ich selbst geschrieben.</p>`);
+
+/* 29 Benachrichtigungen */
+const notifs=[["Hi, Duo hier! Zeit für deine Lektion.","jetzt"],["Dein 14-Tage-Streak wartet auf dich.","vor 2 Std."],["Diese Erinnerungen scheinen nicht zu wirken. Wir hören erstmal auf.","Tag 7"]];
+page("Kapitel 9 · Sprache","Benachrichtigungen",`<div class="row" style="flex:1;align-items:center"><div style="flex:1;display:flex;flex-direction:column;gap:5mm">${notifs.map(([t,w])=>`<div style="background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:12px 16px;display:flex;gap:12px;align-items:center;border:2px solid ${C.swan}"><span style="width:44px;height:44px;border-radius:12px;background:${C.g};flex:none"></span><div style="flex:1"><b>Lern-App</b><p style="font-size:14px">${t}</p></div><span class="note">${w}</span></div>`).join("")}</div>
+<div class="box" style="flex:1"><h2>Regeln (aus dem TED-Talk von Luis von Ahn)</h2><ul style="font-weight:700;font-size:14px;line-height:1.7;padding-left:5mm"><li>Beste Zeit: 24 Stunden nach der letzten Nutzung.</li><li>Alle Nachrichten kommen vom Maskottchen.</li><li>Nach 7 Tagen ohne Nutzung: aufhören.</li><li>Die letzte, „passiv-aggressive“ Nachricht holt viele zurück.</li></ul><p class="note" style="margin-top:3mm">Beispieltexte nachempfunden, nicht wörtlich aus der App.</p></div></div>`);
+
+/* 30 Artify */
+const a1=[["Rot","#FF2D3D"],["Dunkelrot","#D81726"],["Fast-Schwarz","#1D1416"],["Weiß","#FFFFFF"]],a2=[["Mauve","#B37BA4"],["Orchidee","#D99AC5"],["Lavendel","#DCCDE8"],["Himmelblau","#14BDEB"],["Fast-Schwarz","#00100B"]];
+page("Kapitel 10 · Übertragen","Artify mit Duolingos Regeln",`<div class="row"><div class="grow"><b>Palette Nr. 1 (Original)</b><div style="display:flex;gap:3mm;margin-top:2mm">${a1.map(([n,h],i)=>`<div class="grow">${swatch(n,h,"",26,i===3)}</div>`).join("")}</div></div><div class="grow"><b>Palette Nr. 2</b><div style="display:flex;gap:3mm;margin-top:2mm">${a2.map(([n,h],i)=>`<div class="grow">${swatch(n,h,"",26,i===2)}</div>`).join("")}</div></div></div>
+<div class="row" style="flex:1"><div class="box grow" style="display:flex;align-items:center;justify-content:space-around"><span class="btn" style="background:#FF2D3D;box-shadow:0 5px 0 #D81726">Veröffentlichen</span><span class="btn" style="background:#B37BA4;box-shadow:0 5px 0 ${dark("#B37BA4")}">Veröffentlichen</span><div style="width:30mm;height:30mm;border-radius:7mm;background:#FF2D3D;position:relative"><span style="position:absolute;left:4mm;top:4mm;width:12mm;height:12mm;border-radius:50%;background:#1D1416"></span><span style="position:absolute;left:11mm;top:5.5mm;width:3.5mm;height:3.5mm;border-radius:50%;background:#fff"></span></div></div>
+<div class="box grow"><h2>Was wir übernehmen</h2><ul style="font-weight:700;font-size:14px;line-height:1.6;padding-left:5mm"><li>Eine Hauptfarbe + dunkle Schwester für 3D-Knöpfe</li><li>Fredoka als runde Logo-Schrift, Nunito für Text</li><li>Vogel aus wenigen, flachen Formen</li><li>Farben mit fester Bedeutung</li></ul></div></div>`);
+
+/* 31 Talilulu */
+page("Kapitel 10 · Übertragen","Talilulu mit Duolingos Regeln",`<div class="row" style="flex:1"><div class="box grow"><div style="display:flex;gap:3mm">${[["Braun","#A8683C"],["Orange","#FF8A2A"],["Pink","#FF4F9A"],["Creme","#FFF7EE"]].map(([n,h],i)=>`<div class="grow">${swatch(n,h,"",30,i===3)}</div>`).join("")}</div><div style="display:flex;gap:6mm;margin-top:8mm;align-items:center"><span class="btn" style="background:#FF4F9A;box-shadow:0 5px 0 #CC2F74">Los geht's</span><span class="btn" style="background:#FF8A2A;box-shadow:0 5px 0 #D96510">Eintragen</span></div></div>
+<div class="box grow"><h2>Was wir übernehmen</h2><ul style="font-weight:700;font-size:14px;line-height:1.6;padding-left:5mm"><li>Maskottchen mit festen Zuständen in Rive</li><li>Kurze Feier (2 s) nach dem Tagesziel</li><li>Benachrichtigungen 24 h später, Stopp nach 7 Tagen</li><li>Pink als Hauptaktion, Orange für Streak</li><li>Nie spitz, nie Verlauf, nie Umrisse</li></ul></div></div>`);
+
+/* 32 Quellen */
+const src=[["Johnson Banks: Duolingo","https://www.johnsonbanks.co.uk/work/duolingo","hoch"],["Design Week: Rebrand 2019","https://www.designweek.co.uk/issues/16-22-september-2019/duolingo-rebrand-avoids-silicon-valley-tropes-and-reflects-companys-quirky-personality/","hoch"],["Creative Bloq: Feather Bold","https://www.creativebloq.com/news/feather-bold","hoch"],["Duolingo-Blog: World Character Visemes","https://blog.duolingo.com/world-character-visemes","hoch"],["Rive: Lily","https://rive.app/blog/duolingo-s-ai-powered-video-call-brings-lily-to-life","hoch"],["Canny Creative","https://www.canny-creative.com/atlas/brand/duolingo/","mittel"],["GitHub: duolingo-ux-reference","https://github.com/virgiliojr94/duolingo-ux-reference/blob/master/references/color.md","mittel"],["Unfairly","https://www.unfairly.ai/brand-guidelines/duolingo/","mittel"],["Rainbrand","https://www.rainbrand.com/brand-guidelines/duolingo/","mittel"],["Fonts In Use","https://fontsinuse.com/uses/59497/duolingo-app","mittel"],["Medium: Knopf in CSS","https://medium.com/@lilskyjuicebytes/clone-the-ui-1-replicating-duolingos-button-in-pure-css-bd37a97edb7e","niedrig"],["duome.eu-Forum (alte Palette)","https://forum.duome.eu/viewtopic.php?t=758","niedrig"]];
+page("Quellen","Woher die Informationen stammen",`<table><tr><th>Quelle</th><th>Adresse</th><th>Sicherheit</th></tr>${src.map(([n,u,s])=>`<tr><td><b>${n}</b></td><td style="font-size:11px;word-break:break-all">${u}</td><td><span class="tag" style="background:${s==="hoch"?"#eafbe0":s==="mittel"?"#fff6d6":"#ffe9e9"}">${s}</span></td></tr>`).join("")}</table>
+<p class="note">Die offizielle Seite design.duolingo.com leitet heute (30.11.2026) auf den Duolingo-Blog weiter und war nicht direkt lesbar.</p>`);
+
+document.getElementById("book").innerHTML=P.join("");
+</script></body></html>

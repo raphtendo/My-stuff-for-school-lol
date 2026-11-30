@@ -18,3 +18,7 @@
 | #00100B | fast Schwarz (Grünstich) |
 
 Quelle: `artify.pdf` (Coolors-Export), hochgeladen am 30.11.2026.
+
+## App-Icon (festgelegt, „merken!“)
+- Variante A: rote Fläche #FF2D3D, schwarzes Vogel-Auge #1D1416 mit weißem Glanzpunkt **oben links**.
+- Dateien: `entwurf/icon-1024-a.png` (App Store, 1024 × 1024), `entwurf/icon-mockup.png`.
