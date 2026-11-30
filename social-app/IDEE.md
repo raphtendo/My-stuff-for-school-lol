@@ -100,3 +100,15 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - **Vier Bildschirme skizziert:** Community-Feed (ganz links) · Feed (Video/Foto, Votes links, Aktionen rechts) · Chat (Liste mit Avataren) · Profil. Tab-Leiste unten mit 4 Punkten.
 - **Community-Feed (ergänzt 30.11.2026):** Der linke Bildschirm („Search“) ist der Community-Feed. Oben wählt man eine Kategorie (die Dinger statt Hashtags, z. B. Clothing, Brand, Fashion, Memes …), dann scrollt man gezielt nur durch diese Kategorie. Suchen geht dort auch.
 - **Namensideen:** Snoodle, Doodle, Snaptok, Peep, Noodle, Peertok, Naddle, Nadee, Nappee, Peepee.
+
+## 7. Name (entschieden 30.11.2026): Talilulu
+- **Tali** = Indonesisch/Malaiisch (auch Tagalog): Seil, Band, Schnur, etwas, das verbindet → steht für die **Nutzer**, die die App verbindet.
+- **Lulu** von **delulu** (Gen-Z-Wort für „delusional“, Tagträumer) → steht für den **Gründer**, der vom App-Traum getagträumt hat, bevor er echt wurde.
+- Story: „Ich war delulu. Jetzt verbindet mein Traum Menschen.“
+
+## 8. Prototyp 1 (30.11.2026)
+- Link: https://claude.ai/artifact/KD1ytaLvMKud8UDMSZ7R7N · Datei `prototyp/index.html`
+- Charakter-Baukasten (Haut, Haare, Haarfarbe, Augen, Mund, Oberteil, Extra, Zufall-Knopf), Username + Kurzinfo
+- Freunde per Username adden (gegenseitig markiert), Online-Punkt
+- Bahnhof „Talilulu Hbf“: tippen zum Laufen, Sprechblasen, live mit allen, die gerade online sind
+- Profil mit Avatar oben links, Name, Freunde, Kurzinfo, Platz für Memories

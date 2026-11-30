@@ -1,0 +1,279 @@
+<title>Talilulu Prototyp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Layout: ein Handy-Bildschirm (Avatar-Baukasten → Bahnhof → Freunde → Profil). Bewusst ein helles Farbschema nach dem Talilulu-Style-Blueprint. */
+:root{
+  --m-h:#D99AC5; --m:#B37BA4; --m-d:#8F5F84;
+  --lav:#DCCDE8; --lav-h:#F1EAF6;
+  --b-h:#8FDCF3; --b:#14BDEB; --b-d:#0E8FB3;
+  --tusche:#3C3C3C; --graphit:#6B6B6B; --bleistift:#ADADAD; --radier:#E5E5E5; --papier:#F7F7F7; --weiss:#FFFFFF;
+  --font:"Nunito",ui-rounded,system-ui,sans-serif; --head:"Fredoka","Nunito",ui-rounded,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--lav-h);color:var(--tusche);font-family:var(--font);display:flex;justify-content:center;align-items:center;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.phone{width:100%;max-width:420px;height:100%;max-height:880px;background:var(--weiss);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:520px){.phone{border-radius:38px;box-shadow:0 0 0 10px var(--tusche),0 30px 60px rgba(60,60,60,.25)}body{padding-block:24px}}
+.top{display:flex;align-items:center;gap:10px;padding:14px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.top h1{margin:0;font-family:var(--head);font-weight:600;font-size:26px;flex:1}
+.logo{width:34px;height:34px;flex:none}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;background:var(--m);color:#fff;box-shadow:0 5px 0 var(--m-d);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--m-d)}
+.btn.w{background:#fff;color:var(--tusche);border:2px solid var(--radier);box-shadow:0 4px 0 var(--radier)}
+.btn.b{background:var(--b);color:var(--tusche);box-shadow:0 5px 0 var(--b-d)}
+.btn:disabled{background:var(--radier);color:var(--bleistift);box-shadow:0 5px 0 var(--bleistift)}
+.lbl{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--graphit)}
+.note{font-size:13px;font-weight:800;color:var(--graphit)}
+input{font-family:inherit;font-size:16px;font-weight:800;color:var(--tusche);border:2px solid var(--radier);border-radius:14px;padding:12px 14px;width:100%;background:#fff}
+input:focus{border-color:var(--m)}
+.tabs{display:flex;justify-content:space-around;border-top:2px solid var(--radier);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));flex:none;background:#fff}
+.tab{border:0;background:transparent;border-radius:14px;padding:6px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:900;font-size:11px;color:var(--bleistift)}
+.tab svg{width:26px;height:26px}
+.tab.on{color:var(--m-d);background:var(--lav-h)}
+/* Baukasten */
+.stage{background:var(--lav-h);border-radius:24px;height:230px;display:flex;align-items:flex-end;justify-content:center;position:relative;flex:none}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;flex:none;scrollbar-width:none}
+.cat{border:2px solid var(--radier);background:#fff;border-radius:99px;padding:8px 13px;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:0 3px 0 var(--radier)}
+.cat.on{background:var(--m);border-color:var(--m);color:#fff;box-shadow:0 3px 0 var(--m-d)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opt{border:2px solid var(--radier);background:var(--papier);border-radius:16px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 3px 0 var(--radier);padding:4px;max-width:100%}
+.opt.on{border-color:var(--m);background:var(--lav-h);box-shadow:0 3px 0 var(--m)}
+.sw{width:100%;height:100%;border-radius:12px}
+/* Bahnhof */
+.world{position:relative;flex:1;min-height:420px;border-radius:24px;overflow:hidden;background:#EDE6F3;touch-action:manipulation;cursor:pointer}
+.av{position:absolute;width:64px;transform:translate(-50%,-100%);transition:left 1.1s cubic-bezier(.4,.1,.3,1),top 1.1s cubic-bezier(.4,.1,.3,1);pointer-events:none}
+.av .tag{position:absolute;left:50%;top:100%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.av.me .tag{background:var(--m);color:#fff}
+.av .say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:6px 10px;font-size:12px;font-weight:800;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 0 var(--radier)}
+.av.walk svg{animation:bob .28s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.saybar{display:flex;gap:8px;flex:none}
+.saybar input{padding:10px 12px}
+.status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:var(--graphit)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bleistift)}
+.dot.on{background:#2FB57E}
+/* Freunde / Profil */
+.row{display:flex;align-items:center;gap:10px}
+.fr{display:flex;align-items:center;gap:12px;background:var(--papier);border-radius:18px;padding:8px 12px}
+.fr .avs{width:52px;height:60px;flex:none}
+.fr b{display:block;font-size:15px}
+.pill{border-radius:99px;padding:3px 9px;font-size:11px;font-weight:900}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mem div{aspect-ratio:1;border-radius:14px;background:var(--papier);border:2px dashed var(--radier);max-width:100%}
+.toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-150%);background:var(--tusche);color:#fff;border-radius:14px;padding:10px 16px;font-weight:900;font-size:14px;transition:transform .3s;z-index:9;max-width:90%;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="phone" id="phone"><div id="app" style="display:contents"></div><div class="toast" id="toast" role="status"></div></div>
+
+<script>
+/* =============== Talilulu: Charakter, Freunde, Bahnhof =============== */
+const T="#3C3C3C";
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16);return "#"+[n>>16,(n>>8)&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(f<0?x*(1+f):x+(255-x)*f)))).map(x=>x.toString(16).padStart(2,"0")).join("")};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const OPT={
+ haut:["#FFE0CC","#F5C9A6","#E2A97E","#C68A5E","#9A6440","#6E4529"],
+ haare:["kurz","wuschel","lang","zoepfe","dutt","seite","glatze"],
+ haarfarbe:["#3C3C3C","#7A4B2A","#C98A4B","#F2C14E","#B37BA4","#14BDEB","#E86A8A","#F3F3F3"],
+ augen:["punkt","glanz","froh","stern","muede"],
+ mund:["laecheln","offen","katze","gerade"],
+ oberteil:["#B37BA4","#14BDEB","#FFFFFF","#3C3C3C","#F2C14E","#2FB57E","#E86A8A","#DCCDE8"],
+ extra:["keins","stern","brille","kopfhoerer","cap","krone"]
+};
+const NAMES={haut:"Haut",haare:"Haare",haarfarbe:"Haarfarbe",augen:"Augen",mund:"Mund",oberteil:"Oberteil",extra:"Extra"};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randomAv=()=>({haut:rnd(OPT.haut),haare:rnd(OPT.haare),haarfarbe:rnd(OPT.haarfarbe),augen:rnd(OPT.augen),mund:rnd(OPT.mund),oberteil:rnd(OPT.oberteil),extra:rnd(OPT.extra)});
+const validAv=a=>a&&typeof a==="object"?Object.fromEntries(Object.keys(OPT).map(k=>[k,OPT[k].includes(a[k])?a[k]:OPT[k][0]])):randomAv();
+const star=(cx,cy,R,col)=>{let p=[];for(let i=0;i<10;i++){const a=(90+i*36)*Math.PI/180,r=i%2?R*.45:R;p.push((cx+Math.cos(a)*r).toFixed(1)+","+(cy+Math.sin(a)*r).toFixed(1))}return `<polygon points="${p.join(" ")}" fill="${col}" stroke="${col}" stroke-width="${R*.18}" stroke-linejoin="round"/>`};
+
+/* Avatar: alle gleich groß, gleiche Grundform. Jede Farbe in drei Stufen, keine Umrisse, kein Schwarz. */
+function avatar(a,{w=120}={}){a=validAv(a);
+ const s=a.haut,sd=shade(s,-.14),sh=shade(s,.35),h=a.haarfarbe,hd=shade(h,-.22),hh=shade(h,.3),o=a.oberteil,od=shade(o,-.16),oh=shade(o,.35);
+ const back={lang:`<path d="M24 66 Q20 118 34 128 L86 128 Q100 118 96 66Z" fill="${hd}"/>`,zoepfe:`<circle cx="22" cy="78" r="13" fill="${hd}"/><circle cx="98" cy="78" r="13" fill="${hd}"/><circle cx="18" cy="98" r="10" fill="${hd}"/><circle cx="102" cy="98" r="10" fill="${hd}"/>`,dutt:`<circle cx="60" cy="16" r="16" fill="${h}"/>`}[a.haare]||"";
+ const front={kurz:`<path d="M28 58 Q30 24 60 22 Q90 24 92 58 Q78 44 60 46 Q42 44 28 58Z" fill="${h}"/>`,
+  wuschel:`<circle cx="38" cy="38" r="15" fill="${h}"/><circle cx="58" cy="28" r="17" fill="${h}"/><circle cx="80" cy="36" r="15" fill="${h}"/><circle cx="91" cy="52" r="10" fill="${h}"/><circle cx="29" cy="53" r="10" fill="${h}"/>`,
+  lang:`<path d="M26 64 Q26 22 60 20 Q94 22 94 64 Q86 46 72 42 Q60 52 44 44 Q32 50 26 64Z" fill="${h}"/>`,
+  zoepfe:`<path d="M28 58 Q30 22 60 21 Q90 22 92 58 Q80 40 60 40 Q40 40 28 58Z" fill="${h}"/>`,
+  dutt:`<path d="M28 58 Q30 24 60 23 Q90 24 92 58 Q76 42 60 42 Q44 42 28 58Z" fill="${h}"/>`,
+  seite:`<path d="M28 62 Q26 22 62 21 Q94 24 92 52 Q70 50 50 38 Q42 52 28 62Z" fill="${h}"/>`,glatze:""}[a.haare];
+ const shine=a.haare!=="glatze"?`<ellipse cx="46" cy="32" rx="9" ry="4" fill="${hh}" opacity=".9" transform="rotate(-20 46 32)"/>`:"";
+ const eyes={punkt:`<circle cx="47" cy="66" r="5.5" fill="${T}"/><circle cx="73" cy="66" r="5.5" fill="${T}"/>`,
+  glanz:`<ellipse cx="47" cy="66" rx="7" ry="8.5" fill="${T}"/><ellipse cx="73" cy="66" rx="7" ry="8.5" fill="${T}"/><circle cx="49.5" cy="62.5" r="2.8" fill="#fff"/><circle cx="75.5" cy="62.5" r="2.8" fill="#fff"/>`,
+  froh:`<path d="M40 68 q7 -9 14 0 M66 68 q7 -9 14 0" stroke="${T}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+  stern:star(47,66,8,"#B37BA4")+star(73,66,8,"#B37BA4"),
+  muede:`<path d="M40 66 q7 6 14 0 M66 66 q7 6 14 0" stroke="${T}" stroke-width="4" fill="none" stroke-linecap="round"/>`}[a.augen];
+ const mouth={laecheln:`<path d="M53 79 q7 7 14 0" stroke="${T}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`,offen:`<path d="M52 78 q8 12 16 0Z" fill="${T}"/>`,
+  katze:`<path d="M52 79 q4 5 8 0 q4 5 8 0" stroke="${T}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,gerade:`<path d="M54 80 h12" stroke="${T}" stroke-width="3.6" stroke-linecap="round"/>`}[a.mund];
+ const extra={keins:"",stern:`<g transform="rotate(-15 88 40)">${star(88,40,9,"#F2C14E")}</g>`,
+  brille:`<circle cx="47" cy="66" r="11" fill="none" stroke="${T}" stroke-width="3.4"/><circle cx="73" cy="66" r="11" fill="none" stroke="${T}" stroke-width="3.4"/><path d="M58 66 h4" stroke="${T}" stroke-width="3.4"/>`,
+  kopfhoerer:`<path d="M24 64 Q24 18 60 18 Q96 18 96 64" stroke="${T}" stroke-width="6" fill="none"/><rect x="16" y="56" width="14" height="22" rx="7" fill="#14BDEB"/><rect x="90" y="56" width="14" height="22" rx="7" fill="#14BDEB"/>`,
+  cap:`<path d="M26 50 Q28 18 60 18 Q92 18 94 50Z" fill="#B37BA4"/><path d="M60 46 Q90 44 108 52 Q90 56 60 54Z" fill="#8F5F84"/><circle cx="60" cy="20" r="4" fill="#8F5F84"/>`,
+  krone:`<path d="M38 30 L44 12 L52 24 L60 8 L68 24 L76 12 L82 30Z" fill="#F2C14E" stroke="#F2C14E" stroke-width="4" stroke-linejoin="round"/>`}[a.extra];
+ return `<svg viewBox="0 0 120 150" width="${w}" height="${w*1.25}" aria-hidden="true">
+  <ellipse cx="60" cy="146" rx="30" ry="4" fill="rgba(0,0,0,.08)"/>
+  ${back}
+  <rect x="45" y="132" width="13" height="12" rx="6" fill="${od}"/><rect x="62" y="132" width="13" height="12" rx="6" fill="${od}"/>
+  <path d="M34 140 Q32 104 60 102 Q88 104 86 140Z" fill="${o}"/><path d="M34 140 Q33 122 40 112 Q38 128 44 140Z" fill="${od}"/><path d="M50 106 Q60 112 70 106" stroke="${oh}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="22" cy="68" r="8" fill="${sd}"/><circle cx="98" cy="68" r="8" fill="${sd}"/>
+  <circle cx="60" cy="64" r="40" fill="${s}"/>
+  <ellipse cx="40" cy="78" rx="7" ry="4" fill="#E86A8A" opacity=".35"/><ellipse cx="80" cy="78" rx="7" ry="4" fill="#E86A8A" opacity=".35"/>
+  ${front}${shine}${eyes}${mouth}${extra}</svg>`;
+}
+
+/* =============== Speicher: db (geteilt) + Browser-Kopie =============== */
+const app=document.getElementById("app");
+const LK="talilulu-proto-v1";
+let local={};try{local=JSON.parse(localStorage.getItem(LK)||"{}")||{}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(local))}catch(e){}};
+let db=null,user=null,room=null,meId=null,myDoc=null,online=false;
+let me=local.me||null;              // {name,bio,av,freunde:[ids]}
+let players={};                     // id -> {name,bio,av,freunde}
+let draft=me?{...me,av:validAv(me.av)}:{name:"",bio:"",av:randomAv(),freunde:[]};
+let view=me?"bahnhof":"bau",cat="haut";
+let peers=[],myPos={x:50,y:72},sayTimer=null;
+
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2600)}
+async function init(){
+ try{[db,user,room]=await Promise.all([claude.use("db"),claude.use("user"),claude.use("room")])}catch(e){}
+ try{if(user)meId=await user.id()}catch(e){}
+ if(db){
+  try{db.collection("spieler").onSnapshot(s=>{players={};s.docs.forEach(d=>{const v=d.data()||{};players[d.id]={name:String(v.name||"").slice(0,20),bio:String(v.bio||"").slice(0,40),av:validAv(v.av),freunde:Array.isArray(v.freunde)?v.freunde.slice(0,200):[]}});
+    if(meId&&players[meId]&&!me){me=players[meId];draft={...me};view="bahnhof";local.me=me;saveLocal()}
+    render()},()=>{})}catch(e){}
+  if(meId)myDoc=db.doc("spieler/"+meId);
+ }
+ if(room){
+  try{room.onPeers(c=>{peers=c.peers;if(view==="bahnhof")drawWorld();if(view==="freunde")render()},()=>{});
+   room.onConnection(c=>{online=c;const d=document.getElementById("conn");if(d)d.className="dot"+(c?" on":"")},()=>{})}catch(e){}
+  pushPresence();
+ }
+ render();
+}
+function pushPresence(extra={}){if(!room||!me)return;room.presence({uid:meId,name:me.name,av:me.av,x:myPos.x,y:myPos.y,...extra}).catch(()=>{})}
+async function saveMe(){
+ me={name:draft.name.trim().slice(0,20),bio:draft.bio.trim().slice(0,40),av:validAv(draft.av),freunde:(me&&me.freunde)||draft.freunde||[]};
+ local.me=me;saveLocal();
+ if(myDoc){try{await myDoc.set({...me,updated:Date.now()})}catch(e){toast("Nur auf diesem Gerät gespeichert")}}
+ pushPresence();
+}
+
+/* =============== Ansichten =============== */
+const ICON={bahnhof:`<svg viewBox="0 0 24 24"><path d="M4 20V9l8-6 8 6v11h-5v-6H9v6z" fill="currentColor"/></svg>`,freunde:`<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.6" fill="currentColor"/><circle cx="16.5" cy="9" r="3.6" fill="currentColor"/><path d="M1.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5zM10.5 20c0-4 2.5-6.5 6-6.5s6 2.5 6 6.5z" fill="currentColor"/></svg>`,profil:`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="currentColor"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z" fill="currentColor"/></svg>`};
+const LOGO=`<svg class="logo" viewBox="0 0 200 200"><rect width="200" height="200" rx="46" fill="#B37BA4"/><polygon points="58,72 100,72 142,72" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>${star(100,104,66,"#fff")}</svg>`;
+function render(){
+ if(view==="bau"){renderBau();return}
+ app.innerHTML=`<div class="top">${LOGO}<h1>${{bahnhof:"Bahnhof",freunde:"Freunde",profil:"Profil"}[view]}</h1><span class="status"><span id="conn" class="dot${online?" on":""}"></span>${room?"live":"offline"}</span></div>
+  <div class="screen" id="scr"></div>
+  <nav class="tabs">${["bahnhof","freunde","profil"].map(t=>`<button class="tab ${view===t?"on":""}" data-t="${t}">${ICON[t]}${{bahnhof:"Bahnhof",freunde:"Freunde",profil:"Profil"}[t]}</button>`).join("")}</nav>`;
+ app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{view=b.dataset.t;render()});
+ ({bahnhof:renderBahnhof,freunde:renderFreunde,profil:renderProfil})[view](document.getElementById("scr"));
+}
+
+function renderBau(){
+ const opts=OPT[cat],isColor=["haut","haarfarbe","oberteil"].includes(cat);
+ app.innerHTML=`<div class="top">${LOGO}<h1>${me?"Charakter ändern":"Dein Charakter"}</h1></div>
+ <div class="screen">
+  <div class="stage"><div id="prev">${avatar(draft.av,{w:150})}</div><button class="btn w" id="rand" style="position:absolute;right:12px;top:12px;padding:8px 12px;font-size:12px">Zufall</button></div>
+  <div class="cats">${Object.keys(OPT).map(k=>`<button class="cat ${k===cat?"on":""}" data-c="${k}">${NAMES[k]}</button>`).join("")}</div>
+  <div class="grid">${opts.map(v=>`<button class="opt ${draft.av[cat]===v?"on":""}" data-v="${esc(v)}" aria-label="${NAMES[cat]} ${esc(v)}">${isColor?`<span class="sw" style="background:${v};box-shadow:inset 0 -6px 0 ${shade(v,-.18)}${v==="#FFFFFF"||v==="#F3F3F3"?";border:2px solid #E5E5E5":""}"></span>`:avatar({...draft.av,[cat]:v},{w:58})}</button>`).join("")}</div>
+  <label><span class="lbl">Username</span><input id="name" maxlength="20" placeholder="z. B. raphi" value="${esc(draft.name)}" autocomplete="off"></label>
+  <label><span class="lbl">Kurz über dich (max. 40 Zeichen)</span><input id="bio" maxlength="40" placeholder="z. B. Gym · Design · Träumer" value="${esc(draft.bio)}"></label>
+  <button class="btn" id="save">${me?"Speichern":"Los geht's"}</button>
+ </div>`;
+ const nameEl=document.getElementById("name"),bioEl=document.getElementById("bio");
+ nameEl.oninput=()=>{draft.name=nameEl.value.toLowerCase().replace(/[^a-z0-9._]/g,"");if(nameEl.value!==draft.name)nameEl.value=draft.name};
+ bioEl.oninput=()=>{draft.bio=bioEl.value};
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderBau()});
+ app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{draft.av[cat]=b.dataset.v;renderBau()});
+ document.getElementById("rand").onclick=()=>{draft.av=randomAv();renderBau()};
+ document.getElementById("save").onclick=async()=>{
+  if(draft.name.length<3){toast("Username: mindestens 3 Zeichen");return}
+  const taken=Object.entries(players).find(([id,p])=>p.name===draft.name&&id!==meId);
+  if(taken){toast("Der Username ist schon vergeben");return}
+  await saveMe();view="bahnhof";render();toast("Willkommen im Talilulu-Bahnhof!")};
+}
+
+/* Bahnhof: tippen zum Laufen, Sprechblasen, live mit allen, die gerade da sind */
+function renderBahnhof(el){
+ el.innerHTML=`<div class="world" id="world" aria-label="Bahnhof: tippe, um hinzulaufen">${stationSVG()}<div id="avs"></div></div>
+  <div class="saybar"><input id="say" maxlength="60" placeholder="Sag was …"><button class="btn" id="sayb" style="padding:10px 16px">Senden</button></div>
+  <p class="note" style="margin:0">Tippe in den Bahnhof, um hinzulaufen. ${room?"Alle, die die App gerade offen haben, sind hier live.":"Live-Verbindung nicht verfügbar: du siehst nur dich."}</p>`;
+ const w=document.getElementById("world");
+ w.onclick=e=>{const r=w.getBoundingClientRect();myPos={x:Math.max(6,Math.min(94,(e.clientX-r.left)/r.width*100)),y:Math.max(38,Math.min(96,(e.clientY-r.top)/r.height*100))};pushPresence();drawWorld(true)};
+ const send=()=>{const i=document.getElementById("say"),t=i.value.trim().slice(0,60);if(!t)return;i.value="";pushPresence({say:t,sayAt:Date.now()});mySay=t;drawWorld();clearTimeout(sayTimer);sayTimer=setTimeout(()=>{mySay="";pushPresence({say:null});drawWorld()},6000)};
+ document.getElementById("sayb").onclick=send;document.getElementById("say").onkeydown=e=>{if(e.key==="Enter")send()};
+ drawWorld();
+}
+let mySay="",lastPos={};
+function drawWorld(meMoved){
+ const box=document.getElementById("avs");if(!box||!me)return;
+ const list=[];const seen=new Set();
+ peers.forEach(p=>{const pr=p.presence||{};if(!pr.av)return;if(p.isMe){return}const key=p.peer;seen.add(key);
+  list.push({key,me:false,name:String(pr.name||"").slice(0,20),av:validAv(pr.av),x:+pr.x||50,y:+pr.y||70,say:(pr.say&&Date.now()-(+pr.sayAt||0)<8000)?String(pr.say).slice(0,60):"",friend:me.freunde.includes(pr.uid)})});
+ list.push({key:"me",me:true,name:me.name,av:me.av,x:myPos.x,y:myPos.y,say:mySay});
+ list.sort((a,b)=>a.y-b.y);
+ // bestehende Elemente wiederverwenden, damit das Laufen animiert
+ const old={};box.querySelectorAll(".av").forEach(e=>old[e.dataset.k]=e);
+ list.forEach((a,i)=>{let e=old[a.key];if(!e){e=document.createElement("div");e.className="av";e.dataset.k=a.key;e.style.left=a.x+"%";e.style.top=a.y+"%";box.appendChild(e)}delete old[a.key];
+  const moved=lastPos[a.key]&&(lastPos[a.key].x!==a.x||lastPos[a.key].y!==a.y);lastPos[a.key]={x:a.x,y:a.y};
+  e.className="av"+(a.me?" me":"")+(moved?" walk":"");e.style.zIndex=Math.round(a.y);
+  e.innerHTML=`${a.say?`<div class="say">${esc(a.say)}</div>`:""}${avatar(a.av,{w:64})}<div class="tag">${a.friend?"★ ":""}${esc(a.name)}</div>`;
+  requestAnimationFrame(()=>{e.style.left=a.x+"%";e.style.top=a.y+"%"});
+  if(moved){clearTimeout(e._w);e._w=setTimeout(()=>e.classList.remove("walk"),1150)}});
+ Object.values(old).forEach(e=>e.remove());
+}
+function stationSVG(){return `<svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+ <rect width="400" height="460" fill="#F1EAF6"/>
+ <rect x="0" y="0" width="400" height="150" fill="#DCCDE8"/>
+ <path d="M0 150 L60 40 L340 40 L400 150Z" fill="#D99AC5" opacity=".55"/>
+ ${[80,160,240,320].map(x=>`<rect x="${x-4}" y="40" width="8" height="110" fill="#B37BA4"/>`).join("")}
+ <rect x="130" y="58" width="140" height="34" rx="17" fill="#B37BA4"/><text x="200" y="81" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="17" fill="#fff">Talilulu Hbf</text>
+ <circle cx="200" cy="122" r="16" fill="#fff"/><path d="M200 122 V112 M200 122 L207 126" stroke="#3C3C3C" stroke-width="3" stroke-linecap="round"/>
+ <rect x="0" y="150" width="400" height="40" fill="#8F5F84"/>
+ <rect x="0" y="160" width="400" height="5" fill="#ADADAD"/><rect x="0" y="176" width="400" height="5" fill="#ADADAD"/>
+ ${Array.from({length:14},(_,i)=>`<rect x="${i*30}" y="157" width="12" height="28" rx="3" fill="#6B6B6B" opacity=".5"/>`).join("")}
+ <rect x="0" y="190" width="400" height="10" fill="#FFFFFF"/><rect x="0" y="198" width="400" height="4" fill="#F2C14E"/>
+ ${[70,330].map(x=>`<rect x="${x-34}" y="236" width="68" height="14" rx="7" fill="#14BDEB"/><rect x="${x-30}" y="250" width="6" height="16" fill="#0E8FB3"/><rect x="${x+24}" y="250" width="6" height="16" fill="#0E8FB3"/>`).join("")}
+ <circle cx="200" cy="300" r="30" fill="#FFFFFF"/><g transform="translate(200 300)">${star(0,4,18,"#B37BA4")}</g>
+ ${[[40,400],[360,410],[120,430]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#2FB57E" opacity=".8"/><rect x="${x-10}" y="${y+10}" width="20" height="16" rx="5" fill="#8F5F84"/>`).join("")}
+</svg>`}
+
+function renderFreunde(el){
+ const friends=me.freunde.map(id=>({id,p:players[id]})).filter(f=>f.p);
+ const onlineIds=new Set(peers.map(p=>p.presence&&p.presence.uid).filter(Boolean));
+ el.innerHTML=`<div class="lbl">Freund hinzufügen</div>
+  <div class="row"><input id="fn" placeholder="Username eingeben" autocomplete="off"><button class="btn" id="fadd" style="padding:12px 16px">Add</button></div>
+  <div class="lbl" style="margin-top:6px">Deine Freunde (${friends.length})</div>
+  ${friends.length?friends.map(({id,p})=>`<div class="fr"><span class="avs">${avatar(p.av,{w:52})}</span><div style="flex:1;min-width:0"><b>${esc(p.name)}</b><span class="note">${esc(p.bio)||"…"}</span></div>${p.freunde.includes(meId)?`<span class="pill" style="background:var(--lav)">★ gegenseitig</span>`:""}<span class="dot${onlineIds.has(id)?" on":""}" title="${onlineIds.has(id)?"im Bahnhof":"nicht da"}"></span></div>`).join(""):`<div class="fr" style="justify-content:center;flex-direction:column;text-align:center;padding:22px">${avatar(me.av,{w:80})}<b>Noch keine Freunde</b><span class="note">Frag deine Freunde nach ihrem Username: „Jo, add mich auf Talilulu!“</span></div>`}
+  <div class="lbl" style="margin-top:6px">Gerade im Bahnhof</div>
+  <div class="row" style="flex-wrap:wrap;gap:8px">${peers.filter(p=>!p.isMe&&p.presence&&p.presence.name).map(p=>`<button class="cat" data-add="${esc(p.presence.name)}">+ ${esc(p.presence.name)}</button>`).join("")||`<span class="note">Gerade ist sonst niemand da.</span>`}</div>`;
+ const add=async n=>{n=String(n||"").toLowerCase().trim();const hit=Object.entries(players).find(([id,p])=>p.name===n);
+  if(!n){return}if(!hit){toast("Username nicht gefunden");return}if(hit[0]===meId){toast("Das bist du selbst 😄");return}
+  if(me.freunde.includes(hit[0])){toast("Ist schon dein Freund");return}
+  me.freunde=[...me.freunde,hit[0]].slice(0,200);local.me=me;saveLocal();
+  if(myDoc){try{await myDoc.update({freunde:me.freunde})}catch(e){}}
+  pushPresence();toast(`${hit[1].name} hinzugefügt!`);render()};
+ document.getElementById("fadd").onclick=()=>add(document.getElementById("fn").value);
+ document.getElementById("fn").onkeydown=e=>{if(e.key==="Enter")add(e.target.value)};
+ el.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));
+}
+
+function renderProfil(el){
+ el.innerHTML=`<div class="row" style="align-items:flex-start;gap:14px"><div style="width:96px;flex:none;background:var(--lav-h);border-radius:22px;display:grid;place-items:center;padding:6px">${avatar(me.av,{w:84})}</div>
+  <div style="flex:1;min-width:0"><div style="font-family:var(--head);font-weight:600;font-size:24px">${esc(me.name)}</div>
+  <div class="note">${me.freunde.length} Freunde</div><div style="font-weight:800;margin-top:4px">${esc(me.bio)||"<span class='note'>Noch keine Beschreibung</span>"}</div></div></div>
+  <button class="btn w" id="edit">Charakter ändern</button>
+  <div class="lbl">Memories</div><div class="mem">${Array.from({length:6},()=>"<div></div>").join("")}</div>
+  <p class="note" style="margin:0">Hier landen später deine Momente (Fotos und Videos).</p>`;
+ document.getElementById("edit").onclick=()=>{draft={...me,av:{...me.av}};cat="haut";view="bau";render()};
+}
+render();init();
+</script>
