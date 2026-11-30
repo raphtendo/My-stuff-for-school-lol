@@ -1,0 +1,85 @@
+# Neue App: Social-Media-App mit Avataren (Name offen)
+
+Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, automatisch mit Whisper transkribiert; einzelne Wörter können falsch erkannt sein). Ein Doodle-Blatt aus dem Unterricht kommt noch.
+
+## 1. Die Idee in einem Satz
+> „The only social media app you ever need“: schnell Fotos und Videos teilen wie bei Snapchat, ein Feed wie TikTok, ein süßer eigener Avatar, Meetup-Räume wie früher Club Penguin/Habbo Hotel und ein eingebauter Messenger. Der „Final Boss von Social Media“.
+
+## 2. Alles, was in der Aufnahme gesagt wurde (detailliert)
+
+### Inspiration
+- **Snapchat:** schnell Fotos/Videos machen und an Freunde schicken.
+- **TikTok:** ein Feed, in dem man „die Leben von anderen“ sieht.
+- **„Hotel Pinguin“** (gemeint: Club Penguin / Habbo Hotel) und alte Social-Media-Seiten, nur modernisiert: eine „Connector-App“.
+- **Snapmatic aus GTA:** die In-Game-Social-App, auf der Figuren kurze Snapshots aus ihrem Leben hochladen.
+- **BeReal** und ähnliche Apps: haben schnell viele Nutzer und viel Geld bekommen. Das ist ein Grund für die Idee.
+
+### Kern-Funktionen
+1. **Snapshots:** schnell Fotos und Videos machen und hochladen.
+2. **Feed („For You Page“):** Inhalte von anderen, sortiert nach „Branchen“.
+3. **Branchen statt Hashtags:** beim Posten bis zu **5** Bereiche antippen, z. B. Art, Fitness, Clothing/Fashion, Video Games. Alles soll sehr schnell gehen.
+4. **Up- und Downvotes statt Likes.**
+5. **Fairer Feed ohne undurchsichtigen Algorithmus:**
+   - Jeder neue Post hat am Anfang **die gleiche Chance**, in seiner Branche gezeigt zu werden.
+   - Je mehr Upvotes, desto weiter wird er gepusht.
+   - Je älter ein Post, desto weniger wird er gezeigt. Wer zu einem späteren Zeitpunkt noch viele Upvotes bekommt, wird weiter gepusht.
+   - Ziel: anders als bei TikTok muss man „den Algorithmus nicht bekommen“.
+6. **Kommentare, Speichern, Weiterschicken.**
+7. **Chat/Messenger:** Videos, Bilder, „irgendwas“ schicken. Soll ein Stück weit WhatsApp ersetzen.
+8. **Profil:**
+   - Oben links der Avatar, daneben Name, Anzahl Freunde und eine **sehr kurze Beschreibung** (wenige Wörter, bewusst eingeschränkt, damit Leute zeigen, womit sie sich verbinden).
+   - Darunter alles, was man hochgeladen hat.
+   - Löschen, Leute blockieren.
+   - Ein „Blueprint“ des eigenen Lebens und der eigenen Persönlichkeit: „deine Kreativität, deine Persönlichkeit, deine Personal Brand, dein Leben, deine Freunde“.
+9. **Freunde adden:** nach dem Username fragen, eingeben, der kleine Avatar erscheint, hinzufügen.
+10. **Eigener Charakter/Avatar:**
+    - Sehr schlicht; **alle gleich groß, gleiche Form**.
+    - Ändern kann man z. B. Haare und viele andere Auswahl-Teile.
+    - **Später: Klamotten kaufen** (Geldquelle).
+11. **Meetup-Räume:** riesige „Bahnhöfe“, in denen sich Nutzer online mit ihren Avataren treffen.
+
+### Stil
+- **Spielerisch und cartoonhaft** gestaltet, „süßes Profil“.
+- Farben noch offen; Richtung **Pink bis Lila**.
+- Design folgt unserem `STYLE-BLUEPRINT.md` (drei Stufen pro Farbe, kein echtes Schwarz, Fredoka + Nunito, Figuren aus Grundformen).
+
+### Logo
+- Schon gezeichnet (Englischunterricht heute und vor ein paar Wochen).
+- Ein **Stern, der auf dem Kopf steht**: oben links und rechts je eine Spitze, die Spitzen sind verbunden, innen ausgefüllt.
+- Farbe: zwischen Pink und Lila. Noch nicht endgültig.
+- Wird mit dem Doodle-Blatt genauer angeschaut.
+
+### Name
+- Noch offen.
+
+### Warum diese App (Motivation des Gründers)
+- „Ich fand Apps, wo man connecten kann, immer richtig cool.“
+- Das Beste aus Social Media in einer App, etwas, das Leute als wertvoll betrachten.
+- Gründer werden, bekannt sein, am Anfang schon viel Geld machen.
+- Nicht „die Rules vom alten Internet zurückholen“, aber das Beste davon.
+
+## 3. Was schon gemacht ist
+- [x] Grundidee formuliert (Sprachaufnahme)
+- [x] Logo-Idee gezeichnet (umgedrehter Stern)
+- [x] Kernfunktionen festgelegt (Snapshots, Branchen, Up-/Downvotes, fairer Feed, Avatar, Räume, Chat, Profil)
+- [x] Design-Regeln liegen schon vor (Style-Blueprint)
+- [ ] Doodle-Blatt zeigen
+- [ ] Name
+- [ ] Farben
+
+## 4. Der Plan (Schritte)
+1. **Doodle-Blatt** auswerten: Logo, Screens, Ideen.
+2. **Name** finden und prüfen (App Store, Marken, Domain).
+3. **Logo** sauber zeichnen (umgedrehter Stern), Farbfamilie Pink/Lila in drei Stufen.
+4. **Avatar-System** gestalten: eine Grundform für alle, austauschbare Haare, Gesicht, Kleidung.
+5. **Klickbarer Prototyp**: Feed mit Branchen, Posten, Profil, Freunde adden, Chat, ein Raum.
+6. **Recherche-Ergebnisse** einarbeiten (siehe `RECHERCHE.md`), besonders: kleine Version 1, Start an einer Schule, Jugendschutz.
+7. **Expo-App Version 1**, Test mit Freunden.
+8. Später: Räume, Kleidung kaufen, Werbung/Abo.
+
+## 5. Offene Fragen
+- Ab welchem Alter? (Datenschutz: unter 16 braucht in Deutschland die Zustimmung der Eltern.)
+- Fotos/Videos: verschwinden sie (wie Snapchat) oder bleiben sie im Profil? (Aufnahme sagt: bleiben im Profil.)
+- Downvotes: sichtbar für den Ersteller? (Kann bei Teens verletzend sein.)
+- Geldquelle zuerst: Kleidung für Avatare, Werbung oder Abo?
+- Was ist Version 1, was kommt später? (Räume und Messenger sind sehr aufwendig.)
