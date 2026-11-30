@@ -64,3 +64,23 @@ Reddits frühere, offene „Hot“-Formel macht genau das, was in der Aufnahme b
 - Schul-Strategie: https://www.alexanderjarvis.com/tbh-doing-things-that-dont-scale/ · https://en.wikipedia.org/wiki/Nikita_Bier
 - Reddit-Formel: https://medium.com/hacking-and-gonzo/how-reddit-ranking-algorithms-work-ef111e33d0d9 · https://evanmiller.org/deriving-the-reddit-formula.html
 - Recht/Jugendschutz: https://www.skwschwarz.de/en/news/Youth-Protection-in-Digital-Services-in-the-EU · https://www.interface-eu.org/publications/social-media-age-gating-eu · https://www.dejalex.com/2026/11/eu-kids-act-protection-of-children-online-and-in-the-digital-world/
+
+## 7. Was die gescheiterten Apps falsch gemacht haben
+| App | Fehler | Lehre |
+|---|---|---|
+| **Poparazzi** | Riesiger Hype über TikTok-Vorbestellungen, aber danach sank die Nutzung schnell; holte sich Kontakte aggressiv (Privatsphäre gegen Wachstum); 2023 eingestellt | Hype ersetzt keinen Grund, täglich zurückzukommen |
+| **Clubhouse** | Wuchs kulturell schneller als die Technik und das Team; wenig Funktionen, schwache Qualitätskontrolle, Android kam zu spät; Twitter kopierte die Idee (Spaces) | Erst stabil, dann groß. Für alle Handys bauen. Etwas haben, das die Großen nicht leicht kopieren |
+| **Dispo** | Skandal um einen bekannten Creator der App → Absturz in den Charts | Nicht von einer berühmten Person abhängig sein; Sicherheit und Werte ernst nehmen |
+| **Gas** | Schnell Platz 1, von Discord gekauft, 9 Monate später eingestellt | Ein einzelner Gag-Mechanismus nutzt sich ab |
+| **BeReal** | 2022 riesig, dann stark geschrumpft; keine Likes, Fotos verschwinden, man muss posten, um zu sehen → wenig Gründe zu bleiben; kein Geldmodell, kurz vor dem Verkauf knapp bei Kasse (Ursachen teils aus Analysen abgeleitet) | Geldmodell früh einplanen; Inhalte, die bleiben und wachsen (Profil, Erinnerungen) |
+| **Club Penguin** | 2017 eingestellt | Räume allein tragen keine große App |
+
+## 8. Was die erfolgreichen Apps richtig gemacht haben
+| App | Erfolgsrezept | Lehre |
+|---|---|---|
+| **tbh / Gas (Start)** | Start an **einer** Schule, nur auf Einladung, Link direkt nach Schulschluss, dann Bundesland für Bundesland | Klein und dicht starten, Knappheit erzeugen |
+| **Locket** | Ein einfacher, klarer Nutzen (Freunde-Fotos auf dem Homescreen); Widget holt Nutzer täglich zurück; Geld aus Abo + Werbung; profitabel | Eine Sache sehr gut, und ein Grund, die App jeden Tag zu öffnen |
+| **noplace** | Starkes Gefühl („MySpace für Gen Z“), anpassbare, bunte Profile, invite-only | Persönliches, süßes Profil ist ein starker Magnet |
+| **Zepeto / Roblox** | Avatare + Kleidung, die Nutzer selbst gestalten und verkaufen | Virtuelle Kleidung ist ein echtes Geschäftsmodell |
+| **BeReal nach dem Kauf** | Voodoo führte Werbung ein → ca. 30 Mio. € Umsatz 2025 | Auch spät noch zu retten, aber besser von Anfang an |
+| **Snapchat** | Streaks, Bitmoji-Avatare, schneller Chat | Gewohnheit (Streak) + Identität (Avatar) halten Nutzer |
