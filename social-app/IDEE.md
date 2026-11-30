@@ -83,3 +83,19 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - Downvotes: sichtbar für den Ersteller? (Kann bei Teens verletzend sein.)
 - Geldquelle zuerst: Kleidung für Avatare, Werbung oder Abo?
 - Was ist Version 1, was kommt später? (Räume und Messenger sind sehr aufwendig.)
+
+## 6. Doodle-Blatt (`doodle-blatt.jpg`), abgeschrieben
+- **Leitsatz:** „What BeReal could've been!“
+- **Slogan:** „Live in the moment(s)“ · „Collection of the highlight of the day for millions“ · „You don't need to be perfect. It doesn't need to be captured perfectly, it just needs to be documented, to be there!“
+- **Posten:** statt Hashtag eine Kategorie wählen, z. B. *Fashion, Funny, Meme, Party*; höchstens **5**. Bei rund 100 Kategorien kommen die, die man am häufigsten wählt, zuerst → schneller posten. Alternativ auch Hashtags möglich, damit es schneller geht.
+- **Snapmatic-Inspiration:** Snapshots schnell posten wie bei Snapchat, landen aber in einem Feed wie TikTok/Instagram. „Wenn du einen wichtigen Moment hast, öffnest du die App und snappst ihn, damit die Welt sich erinnert.“
+- **Up-/Downvote-System:** mehr Upvotes → taucht mehr auf der For-You-Page anderer auf.
+- **Streaks** 🔥
+- **Mitbestimmung:** Nutzer können abstimmen, wie die App aussieht (Farbe usw.) für alle. Notiz: „IDK how to make $ from it.“
+- **Kamera-Linsen/Filter:** verschiedene Looks (z. B. Vintage).
+- **Design:** Animationen, Explosions-/Stern-Formen, Kreise/Blasen als Gestaltungselemente; **Farben GTA-6-inspiriert**.
+- **App-Icon-Skizze:** dunkles, abgerundetes Quadrat mit weißem Stern.
+- **Logo:** ein Stern. **Maskottchen:** ein kleiner, geisterhafter Stern mit Gesicht, fliegt herum, viele Emotionen.
+- **Profil:** „cute little profile“ („Jo, add me on …“), oben links kleiner, süßer, einfacher Charakter, daneben Name und Info, darunter Raster mit „Memories“.
+- **Vier Bildschirme skizziert:** Suche · Feed (Video/Foto, Votes links, Aktionen rechts) · Chat (Liste mit Avataren) · Profil. Tab-Leiste unten mit 4 Punkten.
+- **Namensideen:** Snoodle, Doodle, Snaptok, Peep, Noodle, Peertok, Naddle, Nadee, Nappee, Peepee.
