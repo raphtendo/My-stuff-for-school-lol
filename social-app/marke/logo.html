@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Talilulu Logo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Nunito,sans-serif;color:#3C3C3C}
+#sheet{width:2400px;height:1500px;background:#FBF7FA;padding:70px;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto 1fr 1fr;gap:40px}
+.card{background:#fff;border-radius:40px;padding:40px;position:relative;overflow:hidden}
+.lbl{font-size:16px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#6B6B6B}
+.wm{font-family:Fredoka;font-weight:600;line-height:1}
+.note{font-size:15px;font-weight:800;color:#6B6B6B}
+</style></head><body>
+<div id="sheet"></div>
+<script>
+const M={h:"#D99AC5",m:"#B37BA4",d:"#8F5F84"},L="#DCCDE8",B={h:"#8FDCF3",m:"#14BDEB",d:"#0E8FB3"},T="#3C3C3C";
+// umgedrehter Stern (eine Spitze nach unten), runde Ecken, obere Spitzen verbunden + ausgefüllt
+function star(cx,cy,R,col,bridge=col,rr=.42){const pts=[];for(let i=0;i<10;i++){const a=(90+i*36)*Math.PI/180,r=i%2?R*rr:R;pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}
+ const poly=pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ");
+ const ul=pts[4],top=pts[5],ur=pts[6];
+ const sw=R*.16;
+ return `<polygon points="${ul.join(",")} ${top.join(",")} ${ur.join(",")}" fill="${bridge}" stroke="${bridge}" stroke-width="${sw}" stroke-linejoin="round"/>
+  <polygon points="${poly}" fill="${col}" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round"/>`}
+const icon=(s,bg,col,bridge,r=.23)=>`<svg viewBox="0 0 200 200" width="${s}" height="${s}"><rect width="200" height="200" rx="${200*r}" fill="${bg}"/>${star(100,104,66,col,bridge)}</svg>`;
+// Maskottchen: kleiner Geister-Stern mit Gesicht
+function mascot(s,mood="happy"){const eyes={happy:`<ellipse cx="86" cy="98" rx="7" ry="10" fill="${T}"/><ellipse cx="114" cy="98" rx="7" ry="10" fill="${T}"/><circle cx="88" cy="94" r="2.6" fill="#fff"/><circle cx="116" cy="94" r="2.6" fill="#fff"/><path d="M92 114 q8 8 16 0" stroke="${T}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+ joy:`<path d="M78 100 q8 -10 16 0 M106 100 q8 -10 16 0" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M90 110 q10 14 20 0Z" fill="${T}"/>`,
+ wow:`<circle cx="86" cy="98" r="9" fill="${T}"/><circle cx="114" cy="98" r="9" fill="${T}"/><circle cx="89" cy="94" r="3" fill="#fff"/><circle cx="117" cy="94" r="3" fill="#fff"/><ellipse cx="100" cy="117" rx="5" ry="6" fill="${T}"/>`,
+ sad:`<ellipse cx="86" cy="101" rx="6" ry="8" fill="${T}"/><ellipse cx="114" cy="101" rx="6" ry="8" fill="${T}"/><path d="M76 92 L94 86 M124 92 L106 86" stroke="${T}" stroke-width="4" stroke-linecap="round"/><path d="M92 118 q8 -7 16 0" stroke="${T}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+ wink:`<path d="M79 99 q7 -8 14 0" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="114" cy="98" rx="7" ry="10" fill="${T}"/><circle cx="116" cy="94" r="2.6" fill="#fff"/><path d="M92 113 q8 9 16 0" stroke="${T}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`};
+ return `<svg viewBox="0 0 200 220" width="${s}" height="${s*1.1}"><ellipse cx="100" cy="206" rx="44" ry="7" fill="rgba(0,0,0,.07)"/>${star(100,98,74,M.m,M.h)}
+ <ellipse cx="75" cy="112" rx="9" ry="6" fill="${M.h}"/><ellipse cx="125" cy="112" rx="9" ry="6" fill="${M.h}"/>${eyes[mood]}</svg>`}
+const sw=(n,h,role,t="#fff")=>`<div style="flex:1;border-radius:22px;background:${h};padding:14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;color:${t};font-weight:900;box-shadow:inset 0 -7px 0 rgba(0,0,0,.1)">${n}<span style="font-size:13px;font-weight:800;opacity:.9">${h}${role?" · "+role:""}</span></div>`;
+const wordmark=(size,col,dots=false)=>dots?`<span class="wm" style="font-size:${size}px;color:${col}">Tal<span style="position:relative;display:inline-block">ı<svg viewBox="0 0 200 200" width="${size*.34}" height="${size*.34}" style="position:absolute;left:50%;top:${-size*.02}px;transform:translateX(-50%)">${star(100,104,74,M.h)}</svg></span>lulu</span>`:`<span class="wm" style="font-size:${size}px;color:${col}">Talilulu</span>`;
+
+document.getElementById("sheet").innerHTML=`
+<div style="grid-column:1/-1;display:flex;align-items:center;gap:24px">${icon(80,M.m,"#fff","#fff")}<div><div class="wm" style="font-size:52px">Talilulu</div><div class="lbl" style="margin-top:6px">Logo-Entwurf · Social App · 30.11.2026</div></div></div>
+
+<div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+ <div class="lbl" style="position:absolute;left:40px;top:34px">01 · Logo + Schriftzug</div>
+ <div style="display:flex;align-items:center;gap:36px">${icon(260,M.m,"#fff","#fff")}${wordmark(150,M.m)}</div>
+ <div style="display:flex;align-items:center;gap:40px;margin-top:10px">${wordmark(96,M.m,true)}<span class="note">Variante: der i-Punkt als kleiner Stern</span></div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:24px">
+ <div class="lbl">02 · App-Icon-Varianten</div>
+ <div style="display:flex;gap:30px;align-items:flex-end">
+  <div style="text-align:center">${icon(200,M.m,"#fff","#fff")}<div class="note" style="margin-top:10px">A · Spitzen verbunden, alles weiß</div></div>
+  <div style="text-align:center">${icon(200,M.m,"#fff",M.h)}<div class="note" style="margin-top:10px">B · Brücke in Hell-Rosa</div></div>
+  <div style="text-align:center">${icon(200,T,"#fff",M.h)}<div class="note" style="margin-top:10px">C · dunkel (wie dein Doodle)</div></div>
+ </div>
+ <div style="display:flex;gap:26px;align-items:flex-end">${[120,60,30].map(s=>icon(s,M.m,"#fff","#fff")).join("")}<span class="note">funktioniert auch winzig</span></div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:18px">
+ <div class="lbl">03 · Maskottchen: der kleine Geister-Stern</div>
+ <div style="display:flex;justify-content:space-around;align-items:flex-end;flex:1">${[["happy","fröhlich",250],["joy","freut sich",210],["wow","staunt",210],["wink","zwinkert",210],["sad","traurig",210]].map(([m,n,s],i)=>`<div style="text-align:center;transform:translateY(${[0,-22,-6,-18,0][i]}px)">${mascot(s,m)}<div class="note">${n}</div></div>`).join("")}</div>
+ <div class="note">Fliegt herum, schwebt leicht, Gefühle nur über Augen und Mund. Rosa Wangen = helle Stufe.</div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:18px">
+ <div class="lbl">04 · Farben (deine Palette Nr. 2, nach Blueprint in drei Stufen)</div>
+ <div style="display:flex;gap:12px">${sw("Mauve hell",M.h,"Wangen, Glanz",T)}${sw("Mauve",M.m,"Logo, Marke")}${sw("Mauve dunkel",M.d,"Knopf-Kanten")}</div>
+ <div style="display:flex;gap:12px">${sw("Lavendel",L,"Flächen",T)}${sw("Himmelblau",B.m,"Akzent, Info",T)}${sw("Tusche","#3C3C3C","Text (statt #00100B)")}</div>
+ <div class="note">#00100B aus deiner Palette ist fast schwarz. Nach unserem Blueprint nehmen wir dafür Tusche #3C3C3C.</div>
+</div>`;
+</script></body></html>
