@@ -7,3 +7,4 @@
 - **Zentral für unser Ziel:** der Sales-Guide (https://claude.ai/artifact/4vqNYUCbZyWHUuroCd2CW9, Zusammenfassung in `design-wissen/SALES-GUIDE.md`). Bei Marketing, Pitch, Preisen, Abos und Verkauf daran halten.
 - Social-App (Arbeitsname Talilulu, von „delulu“): Unterlagen in `social-app/`.
 - Weitere Projekte des Gründers: Kleidungsmarke „Raphi's“, Design-Aufträge.
+- **Ehrlich widersprechen:** Wenn ein Wunsch des Gründers gegen unsere Regeln verstößt (zu kompliziert, Style-Blueprint, Psychologie wie Hick's Law, Sales-Guide, Recht/Jugendschutz, Kosten), es nicht stillschweigend umsetzen, sondern ihn direkt darauf ansprechen, kurz erklären warum und eine bessere Alternative vorschlagen. Er entscheidet dann.
