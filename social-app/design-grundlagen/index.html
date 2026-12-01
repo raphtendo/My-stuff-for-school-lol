@@ -1,0 +1,176 @@
+<title>Talilulu Design-Grundlagen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: ein Lese-Dokument, eine Spalte (max. 760px). Teil 1 Farbpaletten der Top 10, Teil 2 Talilulu-Palette, Teil 3 Aufbau-Regeln.
+   Bewusst nur hell, wie die App selbst. */
+:root{color-scheme:light;--bg:#FFFFFF;--nebel:#F6F4F7;--linie:#E8E4E9;--tinte:#3C3C3C;--tinte2:#6B6B6B;--mauve:#B37BA4;--aktion:#9B5F8C;--mauveh:#F3E6EF;--signal:#E5487A;
+--schrift:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{background:var(--bg);color:var(--tinte);font-family:var(--schrift);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.seite{max-width:760px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:34px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.5px;text-wrap:balance}
+h2{font-size:24px;margin:48px 0 6px;letter-spacing:-.3px;text-wrap:balance}
+h3{font-size:18px;margin:0}
+p{margin:0 0 12px;max-width:65ch}
+.leise{color:var(--tinte2);font-size:14px}
+.kopf{display:flex;align-items:center;gap:10px;color:var(--tinte2);font-size:14px;font-weight:600}
+.teil{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--aktion);margin-top:48px}
+.app{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid var(--linie)}
+.rang{font-size:22px;font-weight:800;color:var(--mauve);font-variant-numeric:tabular-nums}
+.app .zahlen{font-size:13px;color:var(--tinte2);margin:2px 0 8px}
+.farben{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.farbe{display:flex;flex-direction:column;width:84px;min-width:0}
+.farbe i{height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(60,60,60,.1)}
+.farbe b{font-size:11px;margin-top:4px;font-family:ui-monospace,Menlo,monospace;font-weight:600}
+.farbe span{font-size:11px;color:var(--tinte2);line-height:1.25}
+.app p{font-size:14px;margin:0;color:var(--tinte)}
+.verlauf{width:178px!important}
+.karte{background:var(--nebel);border-radius:16px;padding:16px 18px;margin:14px 0}
+.liste{margin:0;padding-left:20px}
+.liste li{margin:6px 0;max-width:65ch}
+.balken{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0 4px;box-shadow:inset 0 0 0 1px rgba(60,60,60,.08)}
+.tab-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--linie);vertical-align:top}
+th{font-size:12px;color:var(--tinte2);font-weight:700}
+td code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.ok{color:#2E8B57;font-weight:800}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(60,60,60,.12)}
+.regel{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--linie)}
+.regel .n{font-weight:800;color:var(--mauve);font-variant-numeric:tabular-nums}
+.regel h3{font-size:16px}
+.regel p{font-size:14px;margin:4px 0 0}
+.uns{font-size:14px;margin-top:6px;padding:8px 12px;background:var(--mauveh);border-radius:10px}
+.vorschau{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.handy{width:200px;max-width:100%;border-radius:22px;border:1px solid var(--linie);overflow:hidden;background:#fff}
+.handy .k{height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;font-weight:800;font-size:13px;border-bottom:1px solid var(--linie)}
+.handy .f{height:220px;background:linear-gradient(#E9A3B8,#5C78B8);position:relative}
+.handy .r{position:absolute;right:8px;bottom:10px;display:flex;flex-direction:column;gap:9px;align-items:center}
+.handy .r i{width:18px;height:18px;border-radius:5px;background:#fff;opacity:.95}
+.handy .r i.an{background:var(--mauve)}
+.handy .n{height:40px;display:flex;justify-content:space-around;align-items:center;background:#1F1D21}
+.handy .n i{width:16px;height:16px;border-radius:5px;background:#CFCBD2}
+.handy .n i.p{width:28px;height:20px;background:var(--aktion)}
+.quellen{font-size:13px;color:var(--tinte2)}
+.quellen a{color:var(--aktion)}
+a{color:var(--aktion)}
+</style>
+
+<div class="seite">
+  <div class="kopf"><svg viewBox="0 0 200 200" width="26" height="26" aria-hidden="true"><polygon points="56.5,44.1 100.0,72.9 143.5,44.1" fill="#B37BA4"/><polygon points="100.0,178.0 81.7,129.1 29.6,126.9 70.4,94.4 56.5,44.1 100.0,72.9 143.5,44.1 129.6,94.4 170.4,126.9 118.3,129.1" fill="#B37BA4"/></svg>Talilulu · Stand 01.12.2026</div>
+  <h1>Design-Grundlagen: Farben und Aufbau der Top-Social-Apps</h1>
+  <p class="leise">Was die zehn stärksten Social-Media-Apps bei Farbe und Aufbau gemeinsam haben, und wie wir das in Talilulu Version 3 umsetzen.</p>
+
+  <div class="teil">Teil 1</div>
+  <h2>Die Top 10 und ihre Farbpaletten</h2>
+  <p>Rangliste aus drei Werten zusammen: aktive Nutzer pro Monat, Downloads 2025 und Umsatz/Bindung. Die Quellen messen unterschiedlich, deshalb sind die Zahlen gerundet. WeChat (über 1 Mrd. Nutzer) fehlt, weil es fast nur in China läuft. Die Farbwerte stammen aus offiziellen Marken-Richtlinien oder sind die bekannten Werte der Apps. Oberflächen-Farben ändern sich bei Updates manchmal leicht.</p>
+  <div id="apps"></div>
+
+  <h2>Was alle gemeinsam haben</h2>
+  <div class="karte">
+    <ol class="liste">
+      <li><b>Eine Markenfarbe, sonst Schwarz, Weiß und Grau.</b> 8 von 10 Apps haben genau einen Markenton. Instagram und TikTok sind bunt nur im Logo, ihre Oberfläche ist neutral.</li>
+      <li><b>Etwa 90 % der Fläche ist neutral.</b> Weiß (oder fast Schwarz im Dunkelmodus) und Grau. Die Farbe kommt aus den Fotos und Videos der Nutzer.</li>
+      <li><b>Die Markenfarbe ist sparsam verteilt:</b> Logo, Hauptknopf, aktiver Zustand, Benachrichtigungs-Punkt. Nie für große Hintergründe.</li>
+      <li><b>Rot/Pink steht für Liebe und Neues:</b> Likes, Benachrichtigungen, Live (Instagram, TikTok, YouTube, Pinterest).</li>
+      <li><b>Blau steht für Vertrauen und „hier tippen“:</b> Links und Knöpfe (Facebook, Instagram, X, Telegram).</li>
+      <li><b>Text ist fast nie reines Schwarz:</b> YouTube #0F0F0F, Instagram #262626, Facebook #1C1E21. Das passt zu unserer Tusche #3C3C3C.</li>
+      <li><b>Grautöne sind leicht getönt</b> (Facebook bläulich #F0F2F5, WhatsApp warm #EFEAE2). Das wirkt bewusst gewählt statt grau-langweilig.</li>
+      <li><b>Alle haben einen Dunkelmodus,</b> und Video-Feeds sind fast immer dunkel, damit die Bilder leuchten.</li>
+    </ol>
+  </div>
+  <p><b>Wie viele Farben?</b> Typisch sind <b>1 Markenfarbe + 1 Signalfarbe + 3 bis 5 Grautöne.</b> Mehr Farben in der Oberfläche machen eine App unruhig und lenken vom Inhalt ab.</p>
+  <div class="balken" aria-label="Typische Farbverteilung: 90 Prozent neutral, 8 Prozent Marke, 2 Prozent Signal"><span style="flex:90;background:#F6F4F7"></span><span style="flex:8;background:#B37BA4"></span><span style="flex:2;background:#E5487A"></span></div>
+  <p class="leise">Faustregel 90 / 8 / 2: neutral / Marke / Signal.</p>
+
+  <div class="teil">Teil 2</div>
+  <h2>Die Talilulu-Palette (Version 3)</h2>
+  <p>Gebaut nach denselben Regeln: neutral und angenehm für die Augen, Mauve aus dem Logo als einzige Markenfarbe. Für Text und Knöpfe nehmen wir ein dunkleres Mauve, damit es gut lesbar ist (Kontrast-Mindestwert für Text: 4,5 : 1).</p>
+  <div class="tab-wrap"><table>
+    <thead><tr><th>Farbe</th><th>Wert</th><th>Wofür</th><th>Kontrast auf Weiß</th></tr></thead>
+    <tbody id="palette"></tbody>
+  </table></div>
+  <div class="karte"><b>Regeln für die Palette</b>
+    <ul class="liste">
+      <li>Hintergrund immer Weiß, Felder und Karten Nebel-Grau. Kein farbiger Hintergrund.</li>
+      <li>Logo-Mauve nur für große Dinge: Logo, Upvote, Maskottchen, Illustrationen. Für Schrift ist es zu hell.</li>
+      <li>Aktions-Mauve für alles, was man antippt und was Text trägt (Knöpfe, Links).</li>
+      <li>Signal-Pink nur für Punkte, Zahlen-Abzeichen und Explosionen, nie für Text.</li>
+      <li>Fotos laufen auf „Feed-Nacht“, einem sehr dunklen Lila-Grau statt Schwarz.</li>
+    </ul>
+  </div>
+  <div class="vorschau" aria-label="Skizze der App mit der Palette">
+    <div class="handy"><div class="k"><svg viewBox="0 0 200 200" width="16" height="16" aria-hidden="true"><polygon points="56.5,44.1 100.0,72.9 143.5,44.1" fill="#B37BA4"/><polygon points="100.0,178.0 81.7,129.1 29.6,126.9 70.4,94.4 56.5,44.1 100.0,72.9 143.5,44.1 129.6,94.4 170.4,126.9 118.3,129.1" fill="#B37BA4"/></svg>Talilulu</div><div class="f"><div class="r"><i class="an"></i><i></i><i></i><i></i><i></i></div></div><div class="n"><i></i><i></i><i class="p"></i><i></i><i></i></div></div>
+    <p class="leise" style="flex:1;min-width:200px">So verteilt sich die Farbe: weiße Oberfläche, Fotos im Mittelpunkt, Mauve nur beim aktiven Upvote und beim Plus-Knopf.</p>
+  </div>
+
+  <div class="teil">Teil 3</div>
+  <h2>Wie eine Social-App aufgebaut sein muss</h2>
+  <p>Die Regeln aus unserer Recherche (Instagram, TikTok, Snapchat, BeReal, Locket, Miis, Bitmoji, Onboarding- und Avatar-Studien). Unter jeder Regel steht, wie Talilulu Version 3 sie umsetzt.</p>
+  <div id="regeln"></div>
+
+  <h2>Noch offen für Version 4</h2>
+  <ul class="liste">
+    <li>Neuer Schriftzug fürs Logo (Gründer liefert die Richtung).</li>
+    <li>Vintage-Look nach den Beispielbildern des Gründers.</li>
+    <li>Dunkelmodus für die ganze App (alle Top 10 haben einen).</li>
+    <li>Echte Push-Benachrichtigungen und Kontakte-Import, um Freunde schneller zu finden (braucht die echte App).</li>
+    <li>Videos (teurer Speicher, erst wenn es Nutzer gibt).</li>
+  </ul>
+
+  <h2>Quellen</h2>
+  <p class="quellen">
+    Nutzerzahlen: <a href="https://datareportal.com/social-media-users">DataReportal</a> · <a href="https://www.statista.com/statistics/272014/global-social-networks-users/">Statista</a> · <a href="https://www.skillademia.com/statistics/social-media-statistics/">Skillademia</a><br>
+    Downloads/Umsatz 2025: <a href="https://www.apptweak.com/en/reports/most-downloaded-apps-globally-android-ios">AppTweak</a> · <a href="https://www.designrush.com/agency/mobile-app-design-development/trends/most-downloaded-mobile-apps">DesignRush zu Sensor Tower</a> · <a href="https://techcrunch.com/">TechCrunch zu Appfigures</a><br>
+    Design: <a href="https://about.instagram.com/blog/announcements/instagram-visual-refresh">Instagram Visual Refresh</a> · <a href="https://newsroom.tiktok.com/introducing-tiktok-sans">TikTok Sans</a> · <a href="https://ixd.prattsi.org/2021/02/design-critique-tiktok-ios-app/">Pratt: TikTok-Kritik</a> · <a href="https://a16z.com/do-you-have-lightning-in-a-bottle-how-to-benchmark-your-social-app/">a16z: Social-Apps messen</a> · <a href="https://arxiv.org/html/2408.02883v3">BeReal-Studie</a> · <a href="https://en.wikipedia.org/wiki/Mii">Mii</a> · <a href="https://en.wikipedia.org/wiki/Bitmoji">Bitmoji</a><br>
+    Ausführlich im Repo: <code>social-app/DESIGN-RECHERCHE.md</code>, <code>DESIGN-RECHERCHE-2.md</code>.
+  </p>
+</div>
+
+<script>
+const APPS = [
+  { n: 'Instagram', z: 'ca. 3 Mrd. Nutzer/Monat · ca. 762 Mio. Downloads 2025 (AppTweak, Platz 2)', f: [['verlauf', 'linear-gradient(90deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)', 'Logo-Verlauf'], ['#FFFFFF', 'Fläche'], ['#262626', 'Text'], ['#0095F6', 'Knöpfe'], ['#FF3040', 'Likes, Punkt']], t: 'Bunt nur im Logo. Die App ist weiß/schwarz, Blau nur für Knöpfe, Rot für Herzen und Benachrichtigungen.' },
+  { n: 'TikTok', z: 'über 1,5 Mrd. Nutzer/Monat · laut Sensor Tower 2025 Platz 1 bei Downloads, Umsatz in der App und Nutzungszeit', f: [['#000000', 'Feed, Logo'], ['#FFFFFF', 'Fläche, Icons'], ['#25F4EE', 'Logo-Cyan'], ['#FE2C55', 'Knöpfe, Likes']], t: 'Der Feed ist dunkel, damit Videos leuchten. Das Rot ist die einzige Aktionsfarbe, Cyan und Rot zusammen nur im Logo-Effekt.' },
+  { n: 'Facebook', z: 'über 3 Mrd. Nutzer/Monat · weiter unter den Top-Downloads', f: [['#0866FF', 'Marke, Knöpfe'], ['#FFFFFF', 'Karten'], ['#F0F2F5', 'Hintergrund'], ['#1C1E21', 'Text']], t: 'Ein einziges Blau für alles Klickbare, Hintergrund leicht bläulich-grau, Inhalte auf weißen Karten.' },
+  { n: 'WhatsApp', z: 'ca. 3 Mrd. Nutzer/Monat · meistgenutzte Messenger-App', f: [['#25D366', 'Marke'], ['#1DAA61', 'Knöpfe'], ['#075E54', 'Dunkles Grün'], ['#D9FDD3', 'Eigene Nachricht'], ['#EFEAE2', 'Chat-Hintergrund']], t: 'Eine Grün-Familie in drei Stufen, wie bei unserem Blueprint. Warmes Grau im Chat wirkt gemütlich.' },
+  { n: 'YouTube', z: 'ca. 2,5 bis 2,85 Mrd. Nutzer/Monat · großes Umsatz-Netz', f: [['#FF0000', 'Marke, Abo-Knopf'], ['#FFFFFF', 'Fläche'], ['#0F0F0F', 'Text, Dunkelmodus'], ['#F2F2F2', 'Chips, Felder']], t: 'Rot nur im Logo, beim Abo-Knopf und beim Fortschrittsbalken. Sonst fast schwarz und weiß.' },
+  { n: 'Snapchat', z: 'ca. 900 bis 950 Mio. Nutzer/Monat · Bitmoji, sehr stark bei Gen Z', f: [['#FFFC00', 'Marke'], ['#000000', 'Logo-Geist, Text'], ['#FFFFFF', 'Fläche'], ['#0EADFF', 'Chats'], ['#F23C57', 'Snaps']], t: 'Gelb ist die Marke, aber in der App vor allem Icon und Akzent. Farben haben Bedeutung: Rot = Foto-Snap, Blau = Chat.' },
+  { n: 'Telegram', z: 'ca. 1 Mrd. Nutzer/Monat', f: [['#2AABEE', 'Marke'], ['#229ED9', 'Knöpfe'], ['#FFFFFF', 'Fläche'], ['#707579', 'Zweiter Text']], t: 'Ein Blau, viel Weiß. Ruhig und schlicht.' },
+  { n: 'Pinterest', z: 'ca. 570 Mio. Nutzer/Monat · stark bei Kreativen', f: [['#E60023', 'Marke, Merken-Knopf'], ['#FFFFFF', 'Fläche'], ['#111111', 'Text'], ['#E9E9E9', 'Knöpfe hell']], t: 'Rot nur für den wichtigsten Knopf („Merken“). Die Bilder machen die Farbe.' },
+  { n: 'X (Twitter)', z: 'ca. 550 Mio. Nutzer/Monat', f: [['#000000', 'Marke'], ['#FFFFFF', 'Fläche'], ['#1D9BF0', 'Links, Knöpfe'], ['#536471', 'Zweiter Text']], t: 'Seit dem Rebrand fast nur Schwarz/Weiß, Blau bleibt für Interaktion.' },
+  { n: 'Reddit', z: 'über 100 Mio. täglich aktive Nutzer · Vorbild für unser Voting', f: [['#FF4500', 'Marke, Upvote'], ['#7193FF', 'Downvote'], ['#FFFFFF', 'Fläche'], ['#1C1C1C', 'Text']], t: 'Orange-Rot für Upvote, Blau für Downvote. Votes haben eigene Farben, damit man sie ohne Text versteht.' },
+];
+const PALETTE = [
+  ['Weiß', '#FFFFFF', 'Hintergrund, Fläche (ca. 90 %)', '–'],
+  ['Nebel', '#F6F4F7', 'Felder, Karten, Suchleiste', '–'],
+  ['Linie', '#E8E4E9', 'Trennlinien, Ränder', '–'],
+  ['Tusche', '#3C3C3C', 'Text, Icons (nie echtes Schwarz)', '11,0 : 1'],
+  ['Graphit', '#6B6B6B', 'Zweiter Text, Zeitangaben', '5,3 : 1'],
+  ['Logo-Mauve', '#B37BA4', 'Logo, Upvote aktiv, Maskottchen, Explosionen', '3,3 : 1 (nur Großes)'],
+  ['Aktions-Mauve', '#9B5F8C', 'Knöpfe, Links, Plus-Knopf', '4,8 : 1'],
+  ['Mauve hell', '#F3E6EF', 'Ausgewählt, Profil-Hintergründe', '–'],
+  ['Signal-Pink', '#E5487A', 'Benachrichtigungs-Punkt, „+“ zum Adden', '3,8 : 1 (nur Punkte)'],
+  ['Feed-Nacht', '#1F1D21', 'Hintergrund hinter Fotos im Feed', '–'],
+];
+const REGELN = [
+  ['Inhalt zuerst', 'Die Oberfläche ist ruhig und weiß, die Fotos der Nutzer liefern die Farbe (Instagram: „content-forward“).', 'Weißes Design, Systemschrift, Mauve nur als Akzent.'],
+  ['Daumen-Zone', 'Alles Wichtige unten, höchstens 5 Tabs, die Hauptaktion in der Mitte und am auffälligsten.', 'Tabs Feed, Entdecken, Plus (Snappen), Freunde, Profil. Das Plus ist der einzige farbige Knopf.'],
+  ['Vollbild-Feed mit Wischen', 'Ein Post füllt den Bildschirm, Aktionen rechts, Text unten links, Umschalter oben (TikTok).', 'Rechts Upvote, Downvote, Kommentare, Merken, Senden. Unten links die Lupe für die Beschreibung, oben „Freunde | Für dich“.'],
+  ['Sofort-Feedback', 'Jede Aktion antwortet mit einer Animation, sonst fühlt sich die App tot an.', 'Comic-Explosion und „+1“ beim Upvote, Wellen bei jedem Tipp, Explosion beim Merken, Doppeltippen mit großem Stern.'],
+  ['Der Aha-Moment in der ersten Minute', 'Wer am ersten Tag den Wert spürt, kommt wieder (a16z). Bei Social-Apps sind das Freunde.', 'Charakter → Name → Feuerwerk und Maskottchen begrüßt dich. Der Für-dich-Feed funktioniert auch ohne Freunde.'],
+  ['Soziale Signale', 'Kleine Hinweise, dass jemand an dich denkt, holen dich zurück.', 'Pinker Punkt am Freunde-Tab bei Anfragen und gesendeten Momenten. „An dich gesendet“-Liste.'],
+  ['Der Avatar ist überall', 'Bitmoji wurde groß, weil die Figur in Profil, Chat, Karte und Stickern auftaucht.', 'Figur im Profil (ganz), im Feed, in Kommentaren, beim Senden, in Freundeslisten und im Tab „Ich“.'],
+  ['Verbindung sichtbar machen', 'Friendmoji zeigt zwei Freunde zusammen in einem Bild.', 'Auf dem Profil eines Freundes stehen eure beiden Figuren nebeneinander.'],
+  ['Fester, eigener Stil', 'Nutzer hängen an „ihrem“ Stil (Bitmoji-Petition mit über 100.000 Leuten).', 'Flache Menschen-Figuren nach den Skizzen des Gründers: großer Kopf, Punktaugen, lässige Outfits.'],
+  ['Weniger Druck', 'Gen Z zieht sich von Druck-Plattformen zurück (BeReal-Studie: „teilen statt angeben“).', 'Öffentlich zählen nur Upvotes. Downvotes ändern nur die Reihenfolge. Fairer Feed ohne geheimen Algorithmus.'],
+  ['Kontrolle und Sicherheit', 'Melden, Blockieren und Löschen müssen sofort erreichbar sein, sonst fliegt die App aus dem Store.', 'In jeder Beschreibung: „Melden, blockieren, löschen“. Alters-Häkchen beim Start.'],
+  ['Eine wiedererkennbare Marke', 'Große Apps haben ein Zeichen, das man überall erkennt.', 'Der umgedrehte Stern (jetzt eckig), das fliegende Geister-Stern-Maskottchen mit Gefühlen, Stern-Explosionen.'],
+  ['Lesbar für alle', 'Text braucht mindestens 4,5 : 1 Kontrast. Wer weniger Bewegung will, bekommt weniger.', 'Aktions-Mauve 4,8 : 1, Tusche 11 : 1. Alle Animationen gehen aus, wenn das Handy „Bewegung reduzieren“ an hat.'],
+];
+const hell = (h) => { if (!h.startsWith('#')) return false; const n = parseInt(h.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.getElementById('apps').innerHTML = APPS.map((a, i) => `<div class="app"><div class="rang">${i + 1}</div><div><h3>${esc(a.n)}</h3><div class="zahlen">${esc(a.z)}</div>
+  <div class="farben">${a.f.map((f) => f[0] === 'verlauf' ? `<div class="farbe verlauf"><i style="background:${f[1]}"></i><b>Verlauf</b><span>${esc(f[2])}</span></div>` : `<div class="farbe"><i style="background:${f[0]}"></i><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+  <p>${esc(a.t)}</p></div></div>`).join('');
+document.getElementById('palette').innerHTML = PALETTE.map((p) => `<tr><td><span class="chip" style="background:${p[1]}"></span><b>${p[0]}</b></td><td><code>${p[1]}</code></td><td>${p[2]}</td><td>${p[3]}</td></tr>`).join('');
+document.getElementById('regeln').innerHTML = REGELN.map((r, i) => `<div class="regel"><div class="n">${i + 1}</div><div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><div class="uns"><span class="ok">✓</span> Talilulu v3: ${esc(r[2])}</div></div></div>`).join('');
+</script>

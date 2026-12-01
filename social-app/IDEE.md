@@ -136,3 +136,20 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - Menschen-Charaktere nach den Skizzen des Gründers (Recherche Miis/Bitmoji in `DESIGN-RECHERCHE-2.md`), Freunde-Profil zeigt beide Figuren zusammen
 - Neue Looks: Vintage (verblasste Schwarztöne, Split-Toning, Korn, Vignette), Film, S/W, Lulu, Kühl; Fotos jetzt 9:16
 - Offen: neuer Schriftzug fürs Logo, Vintage nach den Beispielbildern des Gründers anpassen
+
+## 12. Version 3 (01.12.2026)
+- Gleicher Link: https://claude.ai/artifact/QX9cJocjVLJ11C1qExJXkW · Dateien `v3/`
+- Flache Figuren im Stil der Gründer-Skizzen (Punktaugen, keine Umrisse, Schatten mittig), Augen/Brauen/Mund wählbar
+- Palette nach Top-10-Analyse (Dokument: https://claude.ai/artifact/8iS5Agy2Ju2TJQtMuby2ER, Datei `design-grundlagen/index.html`)
+- Animationen vom Doodle-Blatt: Comic-Explosionen, Kreise/Blasen, fliegendes Geister-Stern-Maskottchen mit Gefühlen, Wellen bei jedem Tipp
+- Suche als schmale Leiste, Kategorien als Wisch-Reihe, Punkt am Freunde-Tab bei Neuigkeiten
+
+## MERKLISTE: Was der Gründer für Talilulu will (immer beachten!)
+- **Look:** weiß wie Instagram/TikTok/Snapchat, Systemschrift, Mauve (#B37BA4) nur als Akzent. Kein dunkles Lila als Hintergrund. Nicht zu „cute“.
+- **Logo:** umgedrehter Stern, eckige Version bevorzugt. Schriftzug „Talilulu“ wird neu gestaltet (Gründer liefert Richtung).
+- **Figuren:** Menschen im Stil seiner Skizzen (großer Kopf, Punktaugen, Shirt + Gürtel + weite Hose + Sneaker), aber **flach wie Duolingo**: keine schwarzen Ränder, keine echten Iris-Augen (wirkt gruselig), Schatten mittig. Nicht nerdy.
+- **Feed:** wie TikTok, wischen. Rechts: Upvote, Downvote, Kommentare, Speichern, Senden. Unten links Lupe → Beschreibung im unteren linken Viertel.
+- **Entdecken:** gefällt ihm. Suche kompakt, Kategorien ohne langes Scrollen.
+- **Animationen:** viele, wie auf dem Doodle-Blatt: Comic-Explosionen/Zacken, Kreise/Blasen, fliegendes Maskottchen (Geister-Stern) mit vielen Gefühlen, Streaks 🔥.
+- **Filter:** Vintage soll wirklich vintage aussehen; Gründer schickt Beispielbilder.
+- **Arbeitsweise:** Alles, was der Gründer einmal sagt, gilt weiter. Vor jeder neuen Version diese Liste prüfen.
