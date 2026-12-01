@@ -128,3 +128,11 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - Entdecken mit Kategorien und Suche, Freunde per Username, Profil mit Memories und Gespeichert, Streak
 - Melden, Blockieren, Löschen, Alters-Häkchen (16+ oder Eltern einverstanden)
 - Bewusst noch nicht: Chat, Bahnhof, Videos (siehe `DESIGN-RECHERCHE.md`, `EXIT-STRATEGIE.md`)
+
+## 11. Version 2 (01.12.2026)
+- Gleicher Link: https://claude.ai/artifact/QX9cJocjVLJ11C1qExJXkW · Dateien `v2/index.html`, `v2/mensch-lib.js` (v1 bleibt in `v1/` und in der Versionsgeschichte)
+- Weißes Design, Systemschrift, Mauve nur als Akzent, eckiges Logo
+- Feed wie TikTok: wischen, rechts Upvote/Downvote/Kommentare/Merken/Senden, unten links Lupe → Beschreibung, Doppeltippen = Upvote
+- Menschen-Charaktere nach den Skizzen des Gründers (Recherche Miis/Bitmoji in `DESIGN-RECHERCHE-2.md`), Freunde-Profil zeigt beide Figuren zusammen
+- Neue Looks: Vintage (verblasste Schwarztöne, Split-Toning, Korn, Vignette), Film, S/W, Lulu, Kühl; Fotos jetzt 9:16
+- Offen: neuer Schriftzug fürs Logo, Vintage nach den Beispielbildern des Gründers anpassen

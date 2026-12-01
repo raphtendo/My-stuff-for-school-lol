@@ -49,4 +49,5 @@ Vorbild: Duolingos Design-System (siehe `design-wissen/Duolingo-Design-Guide.pdf
 | App | Markenfarbe (hell / mittel / dunkel) | Maskottchen |
 |---|---|---|
 | Artify | Karmin #FF969E / #FF2D3D / #D81726 | roter Singvogel (Nachtigall-Form), App-Icon = Vogel-Auge oben links |
-| Talilulu | noch an den Blueprint anpassen | Teddy (bzw. Eichhörnchen in Prüfung) |
+| Talilulu Fitness | siehe `fitness-app/` | eigener Charakter |
+| Talilulu (Social) | **Ausnahme ab v2 (Gründer-Entscheid 01.12.2026):** weiß wie Instagram/TikTok, Systemschrift, Mauve #B37BA4 nur als Akzent, Figuren mit Umrissen in Tusche | Menschen-Figuren (großer Kopf, Punktaugen) |
