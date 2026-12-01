@@ -112,3 +112,10 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - Freunde per Username adden (gegenseitig markiert), Online-Punkt
 - Bahnhof „Talilulu Hbf“: tippen zum Laufen, Sprechblasen, live mit allen, die gerade online sind
 - Profil mit Avatar oben links, Name, Freunde, Kurzinfo, Platz für Memories
+
+## 9. Namensprüfung Domains (01.12.2026, offizielle Register per RDAP)
+- talilulu.com: **frei** (Verisign: nicht registriert)
+- talilulu.de: **frei** (DENIC: nicht registriert)
+- talilulu.app: **frei** (Google Registry: nicht registriert)
+- Noch offen: Markenregister DPMA (register.dpma.de) und EU (TMview/EUIPO) selbst prüfen; per Werkzeug hier nicht abfragbar.
+- Zum Vergleich: artify.com ist vergeben.
