@@ -1,0 +1,637 @@
+<title>Talilulu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Layout: eine Handy-Spalte (max. 480px), Kopfzeile oben, Inhalt scrollt, Tab-Leiste unten mit großem Snap-Knopf in der Mitte */
+:root{
+  --bg:#FBF7FA; --flaeche:#FFFFFF; --flaeche2:#F4ECF3; --linie:#EDE3EC;
+  --tinte:#3C3C3C; --tinte2:#6B6B6B; --tinte3:#ADADAD;
+  --mauve-h:#E9C3DE; --mauve:#B37BA4; --mauve-d:#8F5F84;
+  --lav:#DCCDE8; --himmel-h:#A6E6F8; --himmel:#14BDEB; --himmel-d:#0E8FB3;
+  --rosa:#FF7EB6; --gelb:#FFD23F;
+  --schatten:rgba(60,60,60,.08);
+  --kopf:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;
+  --text:"Nunito",ui-rounded,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#211B24; --flaeche:#2C2430; --flaeche2:#362C3B; --linie:#43384A;
+  --tinte:#F4EEF5; --tinte2:#C9BFCC; --tinte3:#8C8291;
+  --mauve-h:#5A3F55; --lav:#4A3D52; --himmel-h:#0E4F63; --schatten:rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#211B24; --flaeche:#2C2430; --flaeche2:#362C3B; --linie:#43384A;
+  --tinte:#F4EEF5; --tinte2:#C9BFCC; --tinte3:#8C8291;
+  --mauve-h:#5A3F55; --lav:#4A3D52; --himmel-h:#0E4F63; --schatten:rgba(0,0,0,.25); color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tinte);font-family:var(--text);font-weight:700;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--himmel);outline-offset:2px}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+.kopfz{display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.wort{font-family:var(--kopf);font-size:26px;color:var(--mauve);letter-spacing:-.2px}
+.feuer{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:900;color:#E07A2E;background:var(--flaeche);border:2px solid var(--linie);border-radius:99px;padding:4px 12px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--kopf);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:28px} h2{font-size:22px} h3{font-size:18px}
+.leise{color:var(--tinte2);font-size:15px;line-height:1.45}
+.label{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte2)}
+.stapel{display:flex;flex-direction:column;gap:12px}
+.reihe{display:flex;align-items:center;gap:10px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 3D-Knöpfe mit dunkler Unterkante */
+.knopf{display:block;width:100%;text-align:center;font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border-radius:16px;padding:14px 18px;background:var(--mauve);color:#fff;box-shadow:0 5px 0 var(--mauve-d);transition:transform .06s,box-shadow .06s}
+.knopf:active{transform:translateY(5px);box-shadow:0 0 0 var(--mauve-d)}
+.knopf.hell{background:var(--flaeche);color:var(--tinte);box-shadow:0 4px 0 var(--linie);border:2px solid var(--linie)}
+.knopf.blau{background:var(--himmel);color:#173B47;box-shadow:0 5px 0 var(--himmel-d)}
+.knopf:disabled{background:var(--linie);color:var(--tinte3);box-shadow:0 5px 0 var(--linie);cursor:default;transform:none}
+.knopf.klein{width:auto;display:inline-block;padding:9px 14px;font-size:13px}
+.chip{border:2px solid var(--linie);border-bottom-width:4px;background:var(--flaeche);border-radius:99px;padding:7px 13px;font-weight:800;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--mauve);border-color:var(--mauve-d);color:#fff}
+.chip:active{transform:translateY(2px);border-bottom-width:2px}
+.chip.mini{font-size:12px;padding:3px 9px;border-width:0;background:var(--flaeche2);color:var(--tinte2)}
+.feld{width:100%;font:inherit;font-weight:800;font-size:16px;color:var(--tinte);background:var(--flaeche);border:2px solid var(--linie);border-radius:14px;padding:12px 14px}
+.feld::placeholder{color:var(--tinte3)}
+.karte{background:var(--flaeche);border:2px solid var(--linie);border-radius:22px;padding:14px}
+
+/* Tab-Leiste */
+nav{position:absolute;left:0;right:0;bottom:0;background:var(--flaeche);border-top:2px solid var(--linie);display:flex;justify-content:space-around;align-items:flex-end;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:900;color:var(--tinte3);padding:4px 8px;border-radius:14px;min-width:58px}
+.tab svg{width:26px;height:26px}
+.tab[aria-current="page"]{color:var(--mauve);background:var(--flaeche2)}
+.snapknopf{width:64px;height:64px;margin-top:-26px;border-radius:22px;background:var(--mauve);box-shadow:0 6px 0 var(--mauve-d);display:grid;place-items:center;transition:transform .06s,box-shadow .06s}
+.snapknopf:active{transform:translateY(6px);box-shadow:0 0 0 var(--mauve-d)}
+
+/* Posts */
+.post{background:var(--flaeche);border:2px solid var(--linie);border-radius:24px;overflow:hidden;animation:rein .35s ease-out both}
+.post-kopf{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post-kopf .name{font-weight:900}
+.post-kopf .zeit{font-size:12px;color:var(--tinte3);font-weight:800}
+.foto{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--flaeche2);display:block;width:100%}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .lade{position:absolute;inset:0;display:grid;place-items:center;color:var(--tinte3)}
+.post-fuss{display:flex;align-items:center;gap:8px;padding:10px 12px 12px;flex-wrap:wrap}
+.text{padding:0 14px 4px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.votes{display:flex;align-items:center;background:var(--flaeche2);border-radius:99px;padding:2px}
+.vote{width:40px;height:36px;display:grid;place-items:center;border-radius:99px;color:var(--tinte2)}
+.vote svg{width:22px;height:22px}
+.vote[aria-pressed="true"].hoch{background:var(--mauve);color:#fff}
+.vote[aria-pressed="true"].runter{background:var(--tinte3);color:#fff}
+.vzahl{min-width:30px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.aktion{margin-left:auto;display:flex;gap:4px}
+.ic{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:var(--tinte2)}
+.ic svg{width:22px;height:22px}
+.ic[aria-pressed="true"]{color:var(--mauve)}
+.gesperrt .foto img{filter:blur(24px);transform:scale(1.15)}
+.gesperrt .lade{display:none}
+.schloss{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:rgba(60,60,60,.25);color:#fff;font-weight:900;font-size:17px;z-index:2}
+.schloss .knopf{max-width:240px}
+.hupf{animation:hupf .35s cubic-bezier(.3,1.6,.5,1)}
+
+/* Raster (Entdecken, Profil) */
+.raster{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:16px;overflow:hidden}
+.zelle{aspect-ratio:4/5;background:var(--flaeche2);position:relative;overflow:hidden;padding:0}
+.zelle img{width:100%;height:100%;object-fit:cover;display:block}
+.zelle .zahl{position:absolute;left:6px;bottom:6px;background:rgba(60,60,60,.6);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:2px 7px}
+
+.seg{display:flex;background:var(--flaeche2);border-radius:14px;padding:3px}
+.seg button{flex:1;padding:8px;border-radius:11px;font-weight:900;font-size:14px;color:var(--tinte2)}
+.seg button[aria-pressed="true"]{background:var(--flaeche);color:var(--tinte);box-shadow:0 2px 0 var(--linie)}
+
+.leer{text-align:center;padding:24px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.schwebe{animation:schwebe 3s ease-in-out infinite}
+.person{display:flex;align-items:center;gap:12px;padding:8px 4px}
+.person .wer{flex:1;min-width:0}
+.person .wer div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Baukasten */
+.buehne{background:var(--lav);border-radius:28px;display:grid;place-items:center;padding:16px;position:relative}
+.optionen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opt{aspect-ratio:1;background:var(--flaeche);border:2px solid var(--linie);border-bottom-width:4px;border-radius:18px;display:grid;place-items:center;padding:4px}
+.opt[aria-pressed="true"]{border-color:var(--mauve);background:var(--mauve-h)}
+.opt svg{width:100%;height:100%}
+
+/* Snap */
+.vorschau{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--flaeche2);max-width:100%}
+.vorschau canvas{width:100%;height:100%;display:block}
+.looks{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.look{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:900;color:var(--tinte2);flex:0 0 auto}
+.look canvas{width:64px;height:80px;border-radius:14px;border:3px solid transparent}
+.look[aria-pressed="true"] canvas{border-color:var(--mauve)}
+.look[aria-pressed="true"]{color:var(--mauve)}
+
+/* Blatt (Detail/Optionen) */
+.huelle{position:fixed;inset:0;background:rgba(60,60,60,.45);display:flex;align-items:flex-end;justify-content:center;z-index:30;animation:blenden .2s}
+.blatt{background:var(--bg);width:100%;max-width:480px;max-height:92%;overflow-y:auto;border-radius:28px 28px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:hoch .28s cubic-bezier(.2,.9,.3,1)}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinte);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:900;z-index:40;animation:hoch .25s;max-width:90%;text-align:center}
+.sterne{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.sterne span{position:absolute;top:-30px;animation:fall linear forwards}
+
+@keyframes rein{from{opacity:.0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hupf{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes schwebe{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes blenden{from{opacity:0}}
+@keyframes hoch{from{transform:translateY(40px);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app">
+  <header class="kopfz" id="kopf"></header>
+  <main id="inhalt" tabindex="-1"></main>
+  <nav id="nav" aria-label="Hauptmenü"></nav>
+</div>
+
+<script src="tali-lib.js"></script>
+<script>
+(() => {
+const { tali, OPT, NAMEN, gueltig, zufall, logoStern, maskottchen } = window.TALI;
+const KATEGORIEN = ['Alltag','Freunde','Funny','Memes','Fashion','Art','Fitness','Food','Gaming','Musik','Party','Natur','Tiere','Sport','Schule','Reisen','Beauty','Autos','Tech','Foto'];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON = {
+  entdecken: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  feed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/></svg>',
+  freunde: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="9" cy="9" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><path d="M16 5.5a3.2 3.2 0 0 1 0 6.4M18 14.6c1.8.8 2.8 2.6 3 5.4"/></svg>',
+  hoch: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5c.5 0 .9.2 1.2.6l6 7.6c.6.8 0 1.8-1 1.8H15v4.2c0 .7-.6 1.3-1.3 1.3h-3.4c-.7 0-1.3-.6-1.3-1.3v-4.2H5.8c-1 0-1.6-1-1-1.8l6-7.6c.3-.4.7-.6 1.2-.6z"/></svg>',
+  speichern: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg>',
+  speichernVoll: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg>',
+  mehr: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  kamera: '<svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M9 4.5h6l1.4 2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2h2.6z"/><circle cx="12" cy="13" r="4" fill="#8F5F84"/><circle cx="12" cy="13" r="2.2" fill="#fff"/></svg>',
+};
+const runter = ICON.hoch.replace('<svg', '<svg style="transform:rotate(180deg)"');
+
+/* ---------- Zustand ---------- */
+const Z = {
+  db: null, ich: null, bereit: false, offline: false,
+  profile: {}, postsVon: {}, stimmenVon: {}, fotos: {},
+  tab: 'feed', feedArt: 'alle', kat: 'Alle', suche: '', profilVon: null, profilSeg: 'momente',
+  onboarding: null, entwurf: null,
+};
+const meinProfil = () => Z.profile[Z.ich];
+const blockiert = (uid) => (meinProfil()?.blockiert || []).includes(uid);
+const allePosts = () => Object.entries(Z.postsVon).flatMap(([uid, liste]) => (liste || []).map((p) => ({ ...p, von: uid }))).filter((p) => !blockiert(p.von) && Z.profile[p.von]);
+function stimmen(id) {
+  let hoch = 0, runter = 0;
+  for (const v of Object.values(Z.stimmenVon)) { const x = v?.[id]; if (x === 1) hoch++; else if (x === -1) runter++; }
+  return { hoch, runter };
+}
+// Fairer Feed (offene "Hot"-Formel): die ersten Stimmen zählen am meisten, neue Posts bekommen einen Zeit-Bonus
+function hot(p) { const { hoch, runter } = stimmen(p.id), s = hoch - runter; return Math.sign(s) * Math.log10(Math.max(Math.abs(s), 1)) + p.t / 1000 / 45000; }
+const istFreund = (uid) => (meinProfil()?.freunde || []).includes(uid) && (Z.profile[uid]?.freunde || []).includes(Z.ich);
+const tagNr = (t) => { const d = new Date(t); return Math.floor((t - d.getTimezoneOffset() * 60000) / 86400000); };
+function streakVon(uid) {
+  const tage = new Set((Z.postsVon[uid] || []).map((p) => tagNr(p.t)));
+  let d = tagNr(Date.now()); if (!tage.has(d)) d--;
+  let n = 0; while (tage.has(d)) { n++; d--; } return n;
+}
+function zeitText(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'gerade eben'; if (m < 60) return `vor ${m} Min.`;
+  const h = Math.round(m / 60); if (h < 24) return `vor ${h} Std.`;
+  const d = Math.round(h / 24); if (d === 1) return 'gestern'; if (d < 7) return `vor ${d} Tagen`;
+  return new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+}
+const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const avatar = (uid, size, rund = true) => tali(Z.profile[uid]?.av, size, rund ? { rund: 'var(--lav)' } : {});
+function toast(t) { document.querySelector('.toast')?.remove(); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2300); }
+function sternRegen() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'sterne';
+  const farben = ['#B37BA4', '#D99AC5', '#14BDEB', '#FFD23F', '#FF7EB6'];
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('span'); const g = 14 + Math.random() * 18;
+    s.innerHTML = logoStern(g, farben[i % 5]); s.style.left = Math.random() * 100 + '%';
+    s.style.animationDuration = 1.6 + Math.random() * 1.4 + 's'; s.style.animationDelay = Math.random() * 0.4 + 's';
+    box.append(s);
+  }
+  document.body.append(box); setTimeout(() => box.remove(), 3600);
+}
+
+/* ---------- Speichern (eine Schreibaktion pro Dokument gleichzeitig) ---------- */
+const schreibt = {};
+function schreibe(pfad, daten) {
+  if (!Z.db) return Promise.resolve();
+  const s = schreibt[pfad] || (schreibt[pfad] = { laeuft: false, naechste: null });
+  s.naechste = daten;
+  if (s.laeuft) return Promise.resolve();
+  const los = async () => {
+    s.laeuft = true;
+    while (s.naechste) { const d = s.naechste; s.naechste = null; try { await Z.db.doc(pfad).set(d); } catch (e) { toast(e?.code === 'not_granted' ? 'Du kannst hier nur zuschauen.' : 'Speichern hat nicht geklappt. Versuch es nochmal.'); } }
+    s.laeuft = false;
+  };
+  return los();
+}
+const profilSpeichern = (neu) => { Z.profile[Z.ich] = neu; return schreibe('profile/' + Z.ich, neu); };
+const postsSpeichern = (liste) => { Z.postsVon[Z.ich] = liste; return schreibe('posts/' + Z.ich, { liste }); };
+const stimmenSpeichern = (v) => { Z.stimmenVon[Z.ich] = v; return schreibe('stimmen/' + Z.ich, { v }); };
+
+async function fotoLaden(p) {
+  const k = p.von + '/' + p.id;
+  if (Z.fotos[k]) return Z.fotos[k];
+  if (!Z.db) return null;
+  Z.fotos[k] = 'lädt';
+  try { const s = await Z.db.doc(`fotos/${p.von}/b/${p.id}`).get(); Z.fotos[k] = s.exists ? s.data().d : 'fehlt'; } catch { Z.fotos[k] = 'fehlt'; }
+  document.querySelectorAll(`[data-foto="${CSS.escape(k)}"]`).forEach(fotoEinsetzen);
+  return Z.fotos[k];
+}
+function fotoEinsetzen(el) {
+  const d = Z.fotos[el.dataset.foto];
+  if (d && d.startsWith('data:image/')) { if (el.querySelector('img')) return; el.querySelector('.lade')?.remove(); const img = new Image(); img.alt = el.dataset.alt || 'Foto'; img.src = d; el.prepend(img); }
+  else if (d === 'fehlt') { const l = el.querySelector('.lade'); if (l) l.textContent = 'Foto nicht da'; }
+}
+function fotoBox(p, klasse = 'foto', extra = '') {
+  const k = p.von + '/' + p.id;
+  setTimeout(() => { const els = document.querySelectorAll(`[data-foto="${CSS.escape(k)}"]`); els.forEach(fotoEinsetzen); if (!Z.fotos[k]) fotoLaden(p); });
+  return `<div class="${klasse}" data-foto="${esc(k)}" data-alt="Moment von @${esc(Z.profile[p.von]?.name)}">${extra}<div class="lade">${logoStern(36, 'var(--linie)')}</div></div>`;
+}
+
+/* ---------- Kopf und Navigation ---------- */
+function kopfZeichnen() {
+  const st = Z.ich && meinProfil() ? streakVon(Z.ich) : 0;
+  $('#kopf').innerHTML = `${logoStern(30)}<span class="wort">Talilulu</span>${Z.ich && meinProfil() ? `<span class="feuer" title="Tage am Stück mit einem Moment">🔥 ${st}</span>` : ''}`;
+}
+function navZeichnen() {
+  if (!meinProfil() || Z.onboarding) { $('#nav').hidden = true; return; }
+  $('#nav').hidden = false;
+  const t = (id, name) => `<button class="tab" data-tab="${id}" ${Z.tab === id ? 'aria-current="page"' : ''}>${ICON[id] || ''}<span>${name}</span></button>`;
+  $('#nav').innerHTML = t('entdecken', 'Entdecken') + t('feed', 'Feed') +
+    `<button class="snapknopf" data-act="snap" aria-label="Moment snappen">${ICON.kamera}</button>` + t('freunde', 'Freunde') +
+    `<button class="tab" data-tab="ich" ${Z.tab === 'ich' ? 'aria-current="page"' : ''}>${tali(meinProfil().av, 28, { rund: 'var(--lav)' })}<span>Ich</span></button>`;
+}
+
+/* ---------- Post-Karte ---------- */
+function postKarte(p, gesperrt = false) {
+  const pr = Z.profile[p.von], { hoch } = stimmen(p.id), mein = Z.stimmenVon[Z.ich]?.[p.id] || 0;
+  const gespeichert = (meinProfil()?.gespeichert || []).includes(p.von + '/' + p.id);
+  const schloss = gesperrt ? `<div class="schloss">${logoStern(44, '#fff')}<span>Snap deinen Moment von heute,<br>dann siehst du den von @${esc(pr.name)}.</span><button class="knopf" data-act="snap">Jetzt snappen</button></div>` : '';
+  return `<article class="post${gesperrt ? ' gesperrt' : ''}" data-post="${esc(p.von + '/' + p.id)}">
+    <div class="post-kopf"><button data-act="profil" data-uid="${esc(p.von)}" aria-label="Profil von @${esc(pr.name)}">${avatar(p.von, 40)}</button>
+      <div style="flex:1;min-width:0"><div class="name">@${esc(pr.name)}${istFreund(p.von) ? ' <span class="chip mini">Freund</span>' : ''}</div><div class="zeit">${zeitText(p.t)}</div></div>
+      <button class="ic" data-act="optionen" aria-label="Mehr Optionen">${ICON.mehr}</button></div>
+    ${fotoBox(p, 'foto', schloss)}
+    ${gesperrt ? '' : p.text ? `<p class="text">${esc(p.text)}</p>` : ''}
+    <div class="post-fuss">
+      <div class="votes" role="group" aria-label="Abstimmen">
+        <button class="vote hoch" data-act="vote" data-v="1" aria-pressed="${mein === 1}" aria-label="Upvote">${ICON.hoch}</button>
+        <span class="vzahl" aria-label="${hoch} Upvotes">${hoch}</span>
+        <button class="vote runter" data-act="vote" data-v="-1" aria-pressed="${mein === -1}" aria-label="Downvote">${runter}</button>
+      </div>
+      <div class="wrap" style="gap:4px">${(p.kat || []).map((k) => `<button class="chip mini" data-act="kat" data-kat="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+      <div class="aktion"><button class="ic" data-act="merken" aria-pressed="${gespeichert}" aria-label="Speichern">${gespeichert ? ICON.speichernVoll : ICON.speichern}</button></div>
+    </div></article>`;
+}
+function leer(titel, text, knopf, laune = 'froh') {
+  return `<div class="leer"><div class="schwebe">${maskottchen(96, laune)}</div><h3>${titel}</h3><p class="leise" style="margin:0">${text}</p>${knopf || ''}</div>`;
+}
+
+/* ---------- Bildschirme ---------- */
+function feedSeite() {
+  let liste = allePosts();
+  if (Z.feedArt === 'freunde') liste = liste.filter((p) => istFreund(p.von) || p.von === Z.ich).sort((a, b) => b.t - a.t);
+  else liste.sort((a, b) => hot(b) - hot(a));
+  const kopf = `<div class="seg" role="group" aria-label="Feed wählen"><button data-act="feedArt" data-art="alle" aria-pressed="${Z.feedArt === 'alle'}">Für dich</button><button data-act="feedArt" data-art="freunde" aria-pressed="${Z.feedArt === 'freunde'}">Freunde</button></div>
+    ${Z.feedArt === 'alle' ? '<p class="leise" style="margin:0;font-size:13px">Fair sortiert: neue Momente bekommen die gleiche Chance, Upvotes schieben sie nach oben. Kein geheimer Algorithmus.</p>' : ''}`;
+  if (!liste.length) {
+    return `<div class="stapel">${kopf}${Z.feedArt === 'freunde'
+      ? leer('Noch keine Momente von Freunden', 'Füge Freunde mit ihrem Usernamen hinzu. Ihre Momente landen dann hier.', '<button class="knopf blau" data-tab="freunde" style="max-width:280px">Freunde finden</button>')
+      : leer('Hier ist es noch ruhig', 'Sei der erste Moment in Talilulu. Du musst nicht perfekt sein, nur da.', '<button class="knopf" data-act="snap" style="max-width:280px">Moment snappen</button>', 'wow')}</div>`;
+  }
+  // Viral-Schleife wie bei BeReal: Momente von Freunden erst sehen, wenn man heute selbst gesnappt hat
+  const heuteGesnappt = (Z.postsVon[Z.ich] || []).some((p) => tagNr(p.t) === tagNr(Date.now()));
+  const hinweis = Z.feedArt === 'freunde' && !heuteGesnappt ? '<p class="leise" style="margin:0;font-size:13px">Momente von heute siehst du, sobald du selbst einen gesnappt hast. Fair für alle.</p>' : '';
+  return `<div class="stapel">${kopf}${hinweis}${liste.slice(0, 60).map((p) => postKarte(p, Z.feedArt === 'freunde' && !heuteGesnappt && p.von !== Z.ich && tagNr(p.t) === tagNr(Date.now()))).join('')}</div>`;
+}
+
+function entdeckenSeite() {
+  const q = Z.suche.trim().toLowerCase();
+  let liste = allePosts();
+  if (Z.kat !== 'Alle') liste = liste.filter((p) => (p.kat || []).includes(Z.kat));
+  if (q) liste = liste.filter((p) => (p.text || '').toLowerCase().includes(q) || (p.kat || []).some((k) => k.toLowerCase().includes(q)) || (Z.profile[p.von]?.name || '').includes(q));
+  liste.sort((a, b) => hot(b) - hot(a));
+  const leute = q ? Object.entries(Z.profile).filter(([uid, pr]) => uid !== Z.ich && !blockiert(uid) && pr.name.includes(q)).slice(0, 5) : [];
+  const zaehl = {}; allePosts().forEach((p) => (p.kat || []).forEach((k) => (zaehl[k] = (zaehl[k] || 0) + 1)));
+  return `<div class="stapel">
+    <h1>Entdecken</h1>
+    <input class="feld" id="suche" type="search" placeholder="Suche Momente, Kategorien oder @Leute" value="${esc(Z.suche)}" autocomplete="off">
+    <div class="wrap">${['Alle', ...KATEGORIEN].map((k) => `<button class="chip" data-act="kat" data-kat="${k}" aria-pressed="${Z.kat === k}">${k}${zaehl[k] ? ` <span style="opacity:.6">${zaehl[k]}</span>` : ''}</button>`).join('')}</div>
+    ${leute.length ? `<div class="karte"><div class="label">Leute</div>${leute.map(([uid]) => personZeile(uid)).join('')}</div>` : ''}
+    ${liste.length ? `<div class="raster">${liste.slice(0, 60).map((p) => `<button class="zelle" data-act="oeffnen" data-key="${esc(p.von + '/' + p.id)}" aria-label="Moment von @${esc(Z.profile[p.von].name)} öffnen">${fotoBox(p, 'zelle', `<span class="zahl">▲ ${stimmen(p.id).hoch}</span>`).replace(/^<div class="zelle"/, '<div class="zelle" style="position:absolute;inset:0"')}</button>`).join('')}</div>`
+      : leer(Z.kat === 'Alle' ? 'Noch nichts zu entdecken' : `Noch nichts in ${esc(Z.kat)}`, 'Snap einen Moment und wähle diese Kategorie. Dann bist du hier ganz oben.', '<button class="knopf" data-act="snap" style="max-width:280px">Moment snappen</button>')}
+  </div>`;
+}
+
+function personZeile(uid, knopf = true) {
+  const pr = Z.profile[uid]; if (!pr) return '';
+  const ich = meinProfil(), habe = (ich.freunde || []).includes(uid), hatMich = (pr.freunde || []).includes(Z.ich);
+  let k = '';
+  if (knopf) k = habe && hatMich ? '<span class="chip mini">Freunde ✓</span>'
+    : habe ? `<button class="knopf hell klein" data-act="entfernen" data-uid="${esc(uid)}">Angefragt</button>`
+    : `<button class="knopf klein" data-act="adden" data-uid="${esc(uid)}">${hatMich ? 'Annehmen' : 'Adden'}</button>`;
+  return `<div class="person"><button data-act="profil" data-uid="${esc(uid)}" aria-label="Profil öffnen">${avatar(uid, 48)}</button>
+    <div class="wer"><div style="font-weight:900">@${esc(pr.name)}</div><div class="leise" style="font-size:13px">${esc(pr.bio || '')}</div></div>${k}</div>`;
+}
+
+function freundeSeite() {
+  const ich = meinProfil(), alle = Object.keys(Z.profile).filter((u) => u !== Z.ich && !blockiert(u));
+  const freunde = alle.filter(istFreund);
+  const anfragen = alle.filter((u) => (Z.profile[u].freunde || []).includes(Z.ich) && !(ich.freunde || []).includes(u));
+  const gesendet = alle.filter((u) => (ich.freunde || []).includes(u) && !(Z.profile[u].freunde || []).includes(Z.ich));
+  const neu = alle.filter((u) => !freunde.includes(u) && !anfragen.includes(u) && !gesendet.includes(u)).slice(0, 8);
+  return `<div class="stapel">
+    <h1>Freunde</h1>
+    <form id="addForm" class="karte stapel" autocomplete="off">
+      <label class="label" for="addName">Freund per Username adden</label>
+      <div class="reihe"><input class="feld" id="addName" placeholder="username" autocapitalize="none" spellcheck="false"><button class="knopf klein" type="submit">Adden</button></div>
+      <div id="addTreffer"></div>
+      <p class="leise" style="margin:0;font-size:13px">Dein Username: <b>@${esc(ich.name)}</b>. Schick ihn deinen Freunden.</p>
+    </form>
+    ${anfragen.length ? `<div class="karte"><div class="label">Anfragen (${anfragen.length})</div>${anfragen.map((u) => personZeile(u)).join('')}</div>` : ''}
+    <div class="karte"><div class="label">Deine Freunde (${freunde.length})</div>${freunde.length ? freunde.map((u) => personZeile(u)).join('') : '<p class="leise">Noch niemand. Adde jemanden oben.</p>'}</div>
+    ${gesendet.length ? `<div class="karte"><div class="label">Gesendet</div>${gesendet.map((u) => personZeile(u)).join('')}</div>` : ''}
+    ${neu.length ? `<div class="karte"><div class="label">Schon in Talilulu</div>${neu.map((u) => personZeile(u)).join('')}</div>` : ''}
+  </div>`;
+}
+
+function profilSeite(uid) {
+  const pr = Z.profile[uid]; if (!pr) return leer('Profil nicht gefunden', 'Diese Person gibt es nicht mehr.', '');
+  const eigen = uid === Z.ich;
+  const posts = (Z.postsVon[uid] || []).map((p) => ({ ...p, von: uid })).sort((a, b) => b.t - a.t);
+  const freundeZahl = Object.keys(Z.profile).filter((u) => u !== uid && (pr.freunde || []).includes(u) && (Z.profile[u].freunde || []).includes(uid)).length;
+  const ups = posts.reduce((n, p) => n + stimmen(p.id).hoch, 0);
+  let liste = posts;
+  if (eigen && Z.profilSeg === 'gespeichert') liste = (pr.gespeichert || []).map((k) => { const [v, id] = k.split('/'); const p = (Z.postsVon[v] || []).find((x) => x.id === id); return p && Z.profile[v] ? { ...p, von: v } : null; }).filter(Boolean);
+  return `<div class="stapel">
+    ${!eigen ? '<button class="chip" data-act="zurueck" style="align-self:flex-start">‹ Zurück</button>' : ''}
+    <div class="reihe" style="align-items:flex-start;gap:14px">
+      <div class="buehne" style="padding:8px;border-radius:24px">${tali(pr.av, 92)}</div>
+      <div style="flex:1;min-width:0" class="stapel">
+        <div><h2 style="overflow-wrap:anywhere">@${esc(pr.name)}</h2><p class="leise" style="margin:2px 0 0">${esc(pr.bio || '')}</p></div>
+        <div class="reihe" style="gap:14px;font-size:13px;color:var(--tinte2)"><span><b style="color:var(--tinte);font-size:16px">${freundeZahl}</b> Freunde</span><span><b style="color:var(--tinte);font-size:16px">${ups}</b> Upvotes</span><span>🔥 <b style="color:var(--tinte);font-size:16px">${streakVon(uid)}</b></span></div>
+      </div>
+    </div>
+    ${eigen ? '<div class="reihe"><button class="knopf hell" data-act="bearbeiten">Tali & Profil bearbeiten</button></div>'
+      : `<div class="reihe">${personZeile(uid).match(/<button class="knopf[^>]*>[^<]*<\/button>|<span class="chip mini">[^<]*<\/span>/)?.[0] || ''}<button class="knopf hell klein" data-act="blockieren" data-uid="${esc(uid)}">Blockieren</button></div>`}
+    ${eigen ? `<div class="seg" role="group" aria-label="Ansicht"><button data-act="profilSeg" data-seg="momente" aria-pressed="${Z.profilSeg === 'momente'}">Memories</button><button data-act="profilSeg" data-seg="gespeichert" aria-pressed="${Z.profilSeg === 'gespeichert'}">Gespeichert</button></div>` : '<div class="label">Memories</div>'}
+    ${liste.length ? `<div class="raster">${liste.map((p) => `<button class="zelle" data-act="oeffnen" data-key="${esc(p.von + '/' + p.id)}" aria-label="Moment öffnen">${fotoBox(p, 'zelle', `<span class="zahl">▲ ${stimmen(p.id).hoch}</span>`).replace(/^<div class="zelle"/, '<div class="zelle" style="position:absolute;inset:0"')}</button>`).join('')}</div>`
+      : eigen ? leer(Z.profilSeg === 'gespeichert' ? 'Nichts gespeichert' : 'Deine Memories', Z.profilSeg === 'gespeichert' ? 'Tippe bei einem Moment auf das Lesezeichen.' : 'Jeder Moment, den du snappst, landet hier.', Z.profilSeg === 'gespeichert' ? '' : '<button class="knopf" data-act="snap" style="max-width:280px">Ersten Moment snappen</button>') : '<p class="leise">Noch keine Momente.</p>'}
+  </div>`;
+}
+
+/* ---------- Onboarding: Willkommen, Tali bauen, Name ---------- */
+function onboardingSeite() {
+  const o = Z.onboarding;
+  if (o.schritt === 0) return `<div class="stapel" style="min-height:100%;justify-content:center;text-align:center;padding-top:20px">
+    <div class="schwebe" style="align-self:center">${maskottchen(150, 'jubel')}</div>
+    <h1 style="font-size:34px">Live in the moment(s)</h1>
+    <p class="leise">Snap deine Momente, so wie sie sind. Ein fairer Feed, in dem jeder die gleiche Chance hat. Und ein kleiner Tali, der du bist.</p>
+    <button class="knopf" data-act="weiter">Los geht's</button>
+    ${Z.offline ? '<p class="leise" style="font-size:13px">Vorschau: Melde dich bei claude.ai an, um mitzumachen. Ohne Anmeldung wird nichts gespeichert.</p>' : ''}</div>`;
+  if (o.schritt === 1) {
+    const a = o.av, farbe = o.teil === 'farbe';
+    return `<div class="stapel">
+      <h1>${o.bearbeiten ? 'Dein Tali' : 'Bau deinen Tali'}</h1>
+      <div class="buehne"><div id="taliGross" class="schwebe">${tali(a, 170)}</div>
+        <button class="knopf hell klein" data-act="zufall" style="position:absolute;right:12px;top:12px">Zufall</button></div>
+      <div class="wrap" role="group" aria-label="Teil wählen">${Object.keys(OPT).map((k) => `<button class="chip" data-act="teil" data-teil="${k}" aria-pressed="${o.teil === k}">${NAMEN[k]}</button>`).join('')}</div>
+      <div class="optionen">${OPT[o.teil].map((v) => `<button class="opt" data-act="wahl" data-wert="${v}" aria-pressed="${a[o.teil] === v}" aria-label="${NAMEN[o.teil]}: ${v}">${farbe ? `<span style="width:70%;height:70%;border-radius:50%;background:${TALI.FARBEN[v][1]};box-shadow:inset -8px -8px 0 ${TALI.FARBEN[v][2]}"></span>` : tali({ ...a, [o.teil]: v }, 70, { schatten: false })}</button>`).join('')}</div>
+      <button class="knopf" data-act="weiter">Weiter</button></div>`;
+  }
+  const n = o.name || '', ok = /^[a-z0-9_.]{3,15}$/.test(n), vergeben = ok && Object.entries(Z.profile).some(([u, p]) => u !== Z.ich && p.name === n);
+  return `<form class="stapel" id="nameForm" autocomplete="off">
+    <div class="reihe"><button type="button" class="chip" data-act="zurueckSchritt">‹</button><h1>Wer bist du?</h1></div>
+    <div class="reihe" style="gap:14px"><div class="buehne" style="padding:6px;border-radius:20px">${tali(o.av, 80)}</div><p class="leise" style="flex:1">So finden dich deine Freunde.</p></div>
+    <label class="label" for="nameFeld">Username</label>
+    <input class="feld" id="nameFeld" value="${esc(n)}" placeholder="z. B. raphi" maxlength="15" autocapitalize="none" spellcheck="false">
+    <p class="leise" id="nameHinweis" style="margin:0;font-size:13px">${!n ? '3 bis 15 Zeichen: Kleinbuchstaben, Zahlen, _ und .' : vergeben ? 'Den gibt es schon. Probier einen anderen.' : ok ? 'Passt.' : 'Nur Kleinbuchstaben, Zahlen, _ und . (3 bis 15 Zeichen)'}</p>
+    <label class="label" for="bioFeld">Kurz über dich (max. 30 Zeichen)</label>
+    <input class="feld" id="bioFeld" value="${esc(o.bio || '')}" placeholder="z. B. Art · Gym · Memes" maxlength="30">
+    ${o.bearbeiten ? '' : `<label class="reihe karte" style="gap:12px;align-items:flex-start"><input type="checkbox" id="altFeld" ${o.alt ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--mauve);flex:none;margin:0"><span class="leise" style="font-size:14px">Ich bin mindestens 16 oder meine Eltern sind einverstanden.</span></label>`}
+    <button class="knopf" type="submit" ${!ok || vergeben || (!o.bearbeiten && !o.alt) || Z.offline ? 'disabled' : ''}>${o.bearbeiten ? 'Speichern' : 'Fertig'}</button>
+    ${Z.offline ? '<p class="leise" style="font-size:13px">Vorschau ohne Anmeldung: Speichern geht erst, wenn du bei claude.ai angemeldet bist.</p>' : ''}</form>`;
+}
+
+/* ---------- Snappen: Foto, Look, Kategorien ---------- */
+const LOOKS = {
+  Normal: null,
+  Vintage: (r, g, b) => { const sr = r * 0.39 + g * 0.77 + b * 0.19, sg = r * 0.35 + g * 0.69 + b * 0.17, sb = r * 0.27 + g * 0.53 + b * 0.13; return [18 + 0.55 * r + 0.4 * sr, 12 + 0.55 * g + 0.38 * sg, 8 + 0.55 * b + 0.3 * sb]; },
+  Pastell: (r, g, b) => [48 + r * 0.8 + 6, 44 + g * 0.78, 50 + b * 0.8 + 6],
+  'S/W': (r, g, b) => { let y = 0.3 * r + 0.59 * g + 0.11 * b; y = (y - 128) * 1.15 + 128; return [y, y, y]; },
+  Lulu: (r, g, b) => { const y = (0.3 * r + 0.59 * g + 0.11 * b) / 255; return [0x6E + y * (0xFF - 0x6E), 0x3F + y * (0xEC - 0x3F), 0x6A + y * (0xF6 - 0x6A)]; },
+  Himmel: (r, g, b) => [r * 0.88, g * 0.97 + 6, b * 1.08 + 14],
+};
+function lookAnwenden(quelle, ziel, look) {
+  const ctx = ziel.getContext('2d'); ctx.drawImage(quelle, 0, 0, ziel.width, ziel.height);
+  const f = LOOKS[look]; if (!f) return;
+  const d = ctx.getImageData(0, 0, ziel.width, ziel.height), px = d.data;
+  for (let i = 0; i < px.length; i += 4) { const [r, g, b] = f(px[i], px[i + 1], px[i + 2]); px[i] = r; px[i + 1] = g; px[i + 2] = b; }
+  if (look === 'Vintage') { // leichte Vignette
+    const w = ziel.width, h = ziel.height;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (x / w - 0.5), dy = (y / h - 0.5), v = 1 - Math.min(0.35, (dx * dx + dy * dy) * 0.9), i = (y * w + x) * 4; px[i] *= v; px[i + 1] *= v; px[i + 2] *= v; }
+  }
+  ctx.putImageData(d, 0, 0);
+}
+async function fotoWaehlen(datei) {
+  if (!datei || !datei.type.startsWith('image/')) { toast('Das war kein Foto.'); return; }
+  const url = URL.createObjectURL(datei);
+  const img = new Image();
+  img.onload = () => {
+    const W = 640, H = 800, basis = document.createElement('canvas'); basis.width = W; basis.height = H;
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+    basis.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    URL.revokeObjectURL(url);
+    Z.entwurf = { basis, look: 'Normal', kat: [], text: '' };
+    snapZeichnen();
+  };
+  img.onerror = () => toast('Dieses Foto kann ich nicht öffnen. Probier ein JPG oder PNG.');
+  img.src = url;
+}
+function katReihenfolge() {
+  const n = meinProfil()?.katNutzung || {};
+  return [...KATEGORIEN].sort((a, b) => (n[b] || 0) - (n[a] || 0) || KATEGORIEN.indexOf(a) - KATEGORIEN.indexOf(b));
+}
+function snapOeffnen() {
+  if (Z.offline) { toast('Melde dich bei claude.ai an, um Momente zu posten.'); return; }
+  Z.entwurf = null; snapZeichnen(); setTimeout(() => $('#fotoInput')?.click(), 50);
+}
+function snapZeichnen() {
+  const e = Z.entwurf;
+  const inhalt = !e ? `<div class="stapel" style="text-align:center">
+      <h2>Moment snappen</h2>
+      <div class="schwebe" style="align-self:center">${maskottchen(110, 'wow')}</div>
+      <p class="leise">Mach ein Foto oder nimm eins aus deiner Galerie. Es muss nicht perfekt sein.</p>
+      <label class="knopf" for="fotoInput">Foto aufnehmen</label>
+      <button class="knopf hell" data-act="schliessen">Abbrechen</button></div>`
+    : `<div class="stapel">
+      <div class="reihe"><h2 style="flex:1">Dein Moment</h2><button class="chip" data-act="schliessen">Abbrechen</button></div>
+      <div class="vorschau"><canvas id="snapBild" width="640" height="800" aria-label="Vorschau deines Fotos"></canvas></div>
+      <div class="label">Look</div>
+      <div class="looks">${Object.keys(LOOKS).map((l) => `<button class="look" data-act="look" data-look="${l}" aria-pressed="${e.look === l}"><canvas width="64" height="80" data-mini="${l}"></canvas>${l}</button>`).join('')}</div>
+      <div class="reihe"><div class="label" style="flex:1">Kategorien</div><span class="label" style="color:${e.kat.length === 5 ? 'var(--mauve)' : 'var(--tinte2)'}">${e.kat.length} / 5</span></div>
+      <div class="wrap">${katReihenfolge().map((k) => `<button class="chip" data-act="snapKat" data-kat="${k}" aria-pressed="${e.kat.includes(k)}">${k}</button>`).join('')}</div>
+      <label class="label" for="snapText">Text (optional)</label>
+      <input class="feld" id="snapText" maxlength="80" placeholder="Was passiert gerade?" value="${esc(e.text)}">
+      <button class="knopf" data-act="posten" ${e.kat.length ? '' : 'disabled'}>${e.kat.length ? 'Posten' : 'Wähle mindestens 1 Kategorie'}</button></div>`;
+  blatt(inhalt + '<input type="file" id="fotoInput" accept="image/*" capture="environment" hidden>');
+  $('#fotoInput').addEventListener('change', (ev) => fotoWaehlen(ev.target.files[0]));
+  if (e) {
+    lookAnwenden(e.basis, $('#snapBild'), e.look);
+    document.querySelectorAll('[data-mini]').forEach((c) => lookAnwenden(e.basis, c, c.dataset.mini));
+    $('#snapText').addEventListener('input', (ev) => (e.text = ev.target.value));
+  }
+}
+async function posten() {
+  const e = Z.entwurf; if (!e || !e.kat.length) return;
+  const knopf = document.querySelector('[data-act="posten"]'); knopf.disabled = true; knopf.textContent = 'Wird gepostet …';
+  const c = document.createElement('canvas'); c.width = 640; c.height = 800; lookAnwenden(e.basis, c, e.look);
+  let q = 0.72, d = c.toDataURL('image/jpeg', q);
+  while (d.length > 190000 && q > 0.3) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+  const id = neueId(), t = Date.now();
+  try {
+    await Z.db.doc(`fotos/${Z.ich}/b/${id}`).set({ d });
+    Z.fotos[Z.ich + '/' + id] = d;
+    const liste = [...(Z.postsVon[Z.ich] || []), { id, t, kat: e.kat, text: e.text.trim().slice(0, 80) }];
+    await postsSpeichern(liste);
+    const pr = meinProfil(), n = { ...(pr.katNutzung || {}) }; e.kat.forEach((k) => (n[k] = (n[k] || 0) + 1));
+    profilSpeichern({ ...pr, katNutzung: n });
+    Z.entwurf = null; blattZu(); Z.tab = 'feed'; Z.feedArt = 'alle'; zeichnen();
+    sternRegen(); const st = streakVon(Z.ich); toast(st > 1 ? `Gepostet! 🔥 ${st} Tage am Stück` : 'Gepostet! Dein erster Moment heute.');
+  } catch (err) { knopf.disabled = false; knopf.textContent = 'Posten'; toast(err?.code === 'invalid_argument' ? 'Das Foto ist zu groß.' : 'Posten hat nicht geklappt. Versuch es nochmal.'); }
+}
+
+/* ---------- Blatt (Overlay von unten) ---------- */
+function blatt(html) {
+  let h = $('.huelle');
+  if (!h) { h = document.createElement('div'); h.className = 'huelle'; h.innerHTML = '<div class="blatt" role="dialog" aria-modal="true"></div>'; document.body.append(h); h.addEventListener('click', (e) => { if (e.target === h) blattZu(); }); h.addEventListener('click', klick); }
+  h.firstChild.innerHTML = html;
+}
+const blattZu = () => $('.huelle')?.remove();
+function postBlatt(key) {
+  const [von, id] = key.split('/'); const p = (Z.postsVon[von] || []).find((x) => x.id === id);
+  if (!p) return; blatt(`<div class="stapel"><div class="reihe"><span style="flex:1"></span><button class="chip" data-act="schliessen">Schließen</button></div>${postKarte({ ...p, von })}</div>`);
+}
+function optionenBlatt(key) {
+  const [von, id] = key.split('/'), eigen = von === Z.ich;
+  blatt(`<div class="stapel"><h3>Optionen</h3>
+    ${eigen ? `<button class="knopf hell" data-act="loeschen" data-key="${esc(key)}">Moment löschen</button>`
+      : `<button class="knopf hell" data-act="melden" data-key="${esc(key)}">Moment melden</button><button class="knopf hell" data-act="blockieren" data-uid="${esc(von)}">@${esc(Z.profile[von]?.name)} blockieren</button>`}
+    <button class="knopf" data-act="schliessen">Abbrechen</button></div>`);
+}
+
+/* ---------- Zeichnen ---------- */
+function zeichnen() {
+  kopfZeichnen(); navZeichnen();
+  const m = $('#inhalt'), y = m.scrollTop;
+  if (!Z.bereit) { m.innerHTML = leer('Talilulu lädt …', 'Einen Moment.', '', 'froh'); return; }
+  if (Z.onboarding) m.innerHTML = onboardingSeite();
+  else if (Z.profilVon) m.innerHTML = profilSeite(Z.profilVon);
+  else m.innerHTML = { feed: feedSeite, entdecken: entdeckenSeite, freunde: freundeSeite, ich: () => profilSeite(Z.ich) }[Z.tab]();
+  m.scrollTop = y;
+  const s = $('#suche'); if (s) s.addEventListener('input', (e) => { Z.suche = e.target.value; const pos = e.target.selectionStart; zeichnen(); const n = $('#suche'); n.focus(); n.setSelectionRange(pos, pos); });
+  const nf = $('#nameForm'); if (nf) {
+    const nameFeld = $('#nameFeld');
+    nameFeld.addEventListener('input', (e) => { Z.onboarding.name = e.target.value.toLowerCase().replace(/\s/g, ''); const pos = Z.onboarding.name.length; zeichnen(); const n = $('#nameFeld'); n.focus(); n.setSelectionRange(pos, pos); });
+    $('#bioFeld').addEventListener('input', (e) => (Z.onboarding.bio = e.target.value));
+    $('#altFeld')?.addEventListener('change', (e) => { Z.onboarding.alt = e.target.checked; zeichnen(); });
+    nf.addEventListener('submit', (e) => { e.preventDefault(); onboardingFertig(); });
+  }
+  const af = $('#addForm'); if (af) {
+    const feld = $('#addName');
+    const finde = () => { const n = feld.value.trim().toLowerCase().replace(/^@/, ''); return Object.keys(Z.profile).find((u) => u !== Z.ich && Z.profile[u].name === n); };
+    feld.addEventListener('input', () => { const u = finde(); $('#addTreffer').innerHTML = u ? personZeile(u) : feld.value.trim().length > 2 ? '<p class="leise" style="margin:0">Niemand mit diesem Namen gefunden.</p>' : ''; });
+    af.addEventListener('submit', (e) => { e.preventDefault(); const u = finde(); if (u) { adden(u); } else toast('Diesen Username gibt es nicht.'); });
+  }
+}
+function onboardingFertig() {
+  const o = Z.onboarding, n = o.name;
+  if (!/^[a-z0-9_.]{3,15}$/.test(n) || Object.entries(Z.profile).some(([u, p]) => u !== Z.ich && p.name === n)) return;
+  const alt = meinProfil() || {};
+  profilSpeichern({ ...alt, name: n, bio: (o.bio || '').trim().slice(0, 30), av: gueltig(o.av), freunde: alt.freunde || [], gespeichert: alt.gespeichert || [], blockiert: alt.blockiert || [], katNutzung: alt.katNutzung || {}, seit: alt.seit || Date.now() });
+  const war = o.bearbeiten; Z.onboarding = null; Z.tab = war ? 'ich' : 'feed'; zeichnen();
+  if (!war) { sternRegen(); toast(`Willkommen, @${n}!`); }
+}
+function adden(uid) {
+  const pr = meinProfil(); if ((pr.freunde || []).includes(uid)) return;
+  profilSpeichern({ ...pr, freunde: [...(pr.freunde || []), uid] });
+  toast((Z.profile[uid].freunde || []).includes(Z.ich) ? `Ihr seid jetzt Freunde!` : `Anfrage an @${Z.profile[uid].name} gesendet`);
+  if ((Z.profile[uid].freunde || []).includes(Z.ich)) sternRegen();
+  zeichnen();
+}
+
+/* ---------- Klicks ---------- */
+function klick(ev) {
+  const b = ev.target.closest('[data-act],[data-tab]'); if (!b) return;
+  if (b.dataset.tab) { Z.tab = b.dataset.tab; Z.profilVon = null; blattZu(); zeichnen(); $('#inhalt').scrollTop = 0; return; }
+  const a = b.dataset.act, post = b.closest('[data-post]')?.dataset.post;
+  const o = Z.onboarding;
+  switch (a) {
+    case 'weiter': o.schritt++; zeichnen(); $('#inhalt').scrollTop = 0; break;
+    case 'zurueckSchritt': o.schritt--; zeichnen(); break;
+    case 'zufall': o.av = zufall(); zeichnen(); break;
+    case 'teil': o.teil = b.dataset.teil; zeichnen(); break;
+    case 'wahl': o.av = { ...o.av, [o.teil]: b.dataset.wert }; zeichnen(); $('#taliGross')?.classList.add('hupf'); break;
+    case 'snap': snapOeffnen(); break;
+    case 'schliessen': Z.entwurf = null; blattZu(); break;
+    case 'look': Z.entwurf.look = b.dataset.look; snapZeichnen(); break;
+    case 'snapKat': { const e = Z.entwurf, k = b.dataset.kat; if (e.kat.includes(k)) e.kat = e.kat.filter((x) => x !== k); else if (e.kat.length < 5) e.kat.push(k); else { toast('Höchstens 5 Kategorien.'); break; } const y = $('.blatt').scrollTop; snapZeichnen(); $('.blatt').scrollTop = y; break; }
+    case 'posten': posten(); break;
+    case 'feedArt': Z.feedArt = b.dataset.art; zeichnen(); break;
+    case 'kat': Z.kat = b.dataset.kat; Z.tab = 'entdecken'; Z.profilVon = null; blattZu(); zeichnen(); break;
+    case 'vote': {
+      if (!post || Z.offline) break;
+      const id = post.split('/')[1], v = +b.dataset.v, alt = { ...(Z.stimmenVon[Z.ich] || {}) };
+      if (alt[id] === v) delete alt[id]; else alt[id] = v;
+      stimmenSpeichern(alt);
+      const karte = b.closest('.post'), { hoch } = stimmen(id);
+      karte.querySelector('.vzahl').textContent = hoch;
+      karte.querySelectorAll('.vote').forEach((x) => x.setAttribute('aria-pressed', String(alt[id] === +x.dataset.v)));
+      b.classList.remove('hupf'); void b.offsetWidth; b.classList.add('hupf');
+      break;
+    }
+    case 'merken': {
+      const pr = meinProfil(), g = pr.gespeichert || [], an = g.includes(post);
+      profilSpeichern({ ...pr, gespeichert: an ? g.filter((x) => x !== post) : [...g, post] });
+      b.setAttribute('aria-pressed', String(!an)); b.innerHTML = an ? ICON.speichern : ICON.speichernVoll; b.classList.add('hupf');
+      toast(an ? 'Nicht mehr gespeichert' : 'Gespeichert'); break;
+    }
+    case 'optionen': optionenBlatt(post); break;
+    case 'oeffnen': postBlatt(b.dataset.key); break;
+    case 'profil': Z.profilVon = b.dataset.uid === Z.ich ? null : b.dataset.uid; if (b.dataset.uid === Z.ich) Z.tab = 'ich'; blattZu(); zeichnen(); $('#inhalt').scrollTop = 0; break;
+    case 'zurueck': Z.profilVon = null; zeichnen(); break;
+    case 'adden': adden(b.dataset.uid); break;
+    case 'entfernen': { const pr = meinProfil(); profilSpeichern({ ...pr, freunde: (pr.freunde || []).filter((u) => u !== b.dataset.uid) }); toast('Anfrage zurückgezogen'); zeichnen(); break; }
+    case 'blockieren': { const pr = meinProfil(), u = b.dataset.uid; profilSpeichern({ ...pr, blockiert: [...new Set([...(pr.blockiert || []), u])], freunde: (pr.freunde || []).filter((x) => x !== u) }); blattZu(); Z.profilVon = null; toast('Blockiert. Du siehst diese Person nicht mehr.'); zeichnen(); break; }
+    case 'melden': { const [von, id] = b.dataset.key.split('/'); Z.db?.collection('meldungen/' + Z.ich + '/m').add({ von, id, durch: Z.ich, t: Date.now() }).catch(() => {}); blattZu(); toast('Danke. Wir schauen uns das an.'); break; }
+    case 'loeschen': { const id = b.dataset.key.split('/')[1]; postsSpeichern((Z.postsVon[Z.ich] || []).filter((p) => p.id !== id)); Z.db?.doc(`fotos/${Z.ich}/b/${id}`).delete().catch(() => {}); blattZu(); toast('Moment gelöscht'); zeichnen(); break; }
+    case 'profilSeg': Z.profilSeg = b.dataset.seg; zeichnen(); break;
+    case 'bearbeiten': { const pr = meinProfil(); Z.onboarding = { schritt: 1, teil: 'farbe', av: gueltig(pr.av), name: pr.name, bio: pr.bio, alt: true, bearbeiten: true }; zeichnen(); $('#inhalt').scrollTop = 0; break; }
+  }
+}
+document.getElementById('app').addEventListener('click', klick);
+
+/* ---------- Start: Datenbank verbinden ---------- */
+const neuesOnboarding = () => ({ schritt: 0, teil: 'farbe', av: zufall(), name: '', bio: '', alt: false });
+zeichnen();
+(async () => {
+  const uhr = setTimeout(() => { if (!Z.bereit) { Z.offline = true; Z.bereit = true; Z.onboarding = Z.onboarding || neuesOnboarding(); zeichnen(); } }, 10000);
+  const [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')].map((p) => Promise.resolve(p).catch(() => null)));
+  if (!db || !user) { clearTimeout(uhr); Z.offline = true; Z.bereit = true; Z.onboarding = neuesOnboarding(); zeichnen(); return; }
+  Z.db = db; Z.ich = await user.id();
+  let geladen = { profile: false, posts: false, stimmen: false };
+  const fertig = () => {
+    if (Z.bereit || !Object.values(geladen).every(Boolean)) return;
+    clearTimeout(uhr); Z.bereit = true;
+    if (!meinProfil()) Z.onboarding = neuesOnboarding();
+    zeichnen();
+  };
+  // Nur neu zeichnen, wenn der Nutzer gerade nichts tippt
+  let warte = null;
+  const spaeter = () => { if (!Z.bereit) return fertig(); clearTimeout(warte); warte = setTimeout(() => { const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName) && !Z.onboarding) return; if (!Z.onboarding) zeichnen(); else kopfZeichnen(); }, 250); };
+  const fehler = (e) => { if (e?.code === 'not_granted') { clearTimeout(uhr); Z.offline = true; Z.bereit = true; Z.onboarding = Z.onboarding || neuesOnboarding(); zeichnen(); } };
+  db.collection('profile').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => { const v = d.data(); if (v && v.name) n[d.id] = v; }); if (Z.profile[Z.ich] && schreibt['profile/' + Z.ich]?.laeuft) n[Z.ich] = Z.profile[Z.ich]; Z.profile = n; geladen.profile = true; spaeter(); }, fehler);
+  db.collection('posts').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => { n[d.id] = d.data()?.liste || []; }); Z.postsVon = n; geladen.posts = true; spaeter(); }, fehler);
+  db.collection('stimmen').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => { n[d.id] = d.data()?.v || {}; }); Z.stimmenVon = n; geladen.stimmen = true; spaeter(); }, fehler);
+})();
+})();
+</script>

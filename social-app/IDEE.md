@@ -119,3 +119,12 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - talilulu.app: **frei** (Google Registry: nicht registriert)
 - Noch offen: Markenregister DPMA (register.dpma.de) und EU (TMview/EUIPO) selbst prüfen; per Werkzeug hier nicht abfragbar.
 - Zum Vergleich: artify.com ist vergeben.
+
+## 10. Version 1 (01.12.2026)
+- Link: https://claude.ai/artifact/QX9cJocjVLJ11C1qExJXkW · Dateien `v1/index.html`, `v1/tali-lib.js`
+- Neue Charaktere **„Talis“**: eine Geister-Bohne für alle, 8 Farben, 6 Augen, 5 Münder, 9 Kopfteile, 3 Brillen
+- Momente snappen (Foto + 6 Looks + bis zu 5 Kategorien), fairer Feed (Hot-Formel), öffentlich nur Upvotes
+- Freunde-Feed: Momente von heute erst sichtbar, wenn man selbst gesnappt hat (Viral-Schleife)
+- Entdecken mit Kategorien und Suche, Freunde per Username, Profil mit Memories und Gespeichert, Streak
+- Melden, Blockieren, Löschen, Alters-Häkchen (16+ oder Eltern einverstanden)
+- Bewusst noch nicht: Chat, Bahnhof, Videos (siehe `DESIGN-RECHERCHE.md`, `EXIT-STRATEGIE.md`)
