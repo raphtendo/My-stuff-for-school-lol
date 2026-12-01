@@ -1,0 +1,40 @@
+// Farben nach STYLE-BLUEPRINT: jede Farbe hell / mittel / dunkel, nie echtes Schwarz.
+export const C = {
+  braunH2: '#F2D1A4', // Bauch, Schnauze (sehr hell)
+  braunH: '#C98A5A',
+  braun: '#A8683C',
+  braunD2: '#93582F',
+  braunD: '#6F3D1F',
+  orangeH: '#FFD3AE',
+  orange: '#FF8A2A',
+  orangeD: '#D96510',
+  pinkH: '#FFD6E7',
+  pink: '#FF4F9A',
+  pinkD: '#CC2F74',
+  gelbH: '#FFF0C2',
+  gelb: '#FFC531',
+  gelbD: '#D69A00',
+  blauH: '#CFE9FF',
+  blau: '#4AA8FF',
+  blauD: '#2B7FD0',
+  gruenH: '#D2F3E1',
+  gruen: '#2FBF71',
+  gruenD: '#1F9455',
+  lilaH: '#EADCFF',
+  lila: '#A46BFF',
+  lilaD: '#7A43D6',
+  creme: '#FFF7EE',
+  cremeD: '#F3E6D6',
+  tusche: '#3C3C3C',
+  graphit: '#6B6B6B',
+  bleistift: '#ADADAD',
+  radiergummi: '#E6DDD3',
+  weiss: '#FFFFFF',
+};
+
+export const F = {
+  head: 'Fredoka_600SemiBold',
+  text: 'Nunito_700Bold',
+  textX: 'Nunito_800ExtraBold',
+  knopf: 'Nunito_900Black',
+};
