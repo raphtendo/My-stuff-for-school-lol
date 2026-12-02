@@ -1,0 +1,154 @@
+<title>Gelernt und umgesetzt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: eine Seite mit 8 Zeilen. Links das Gelernte als Skizze, rechts der Screenshot aus Talilulu v4. Auf dem Handy untereinander. */
+:root{color-scheme:light;--bg:#FFFFFF;--nebel:#F6F4F7;--linie:#E8E4E9;--tinte:#3C3C3C;--tinte2:#6B6B6B;--mauve:#B37BA4;--aktion:#9B5F8C;--mauveh:#F3E6EF;--signal:#E5487A;
+--schrift:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{background:var(--bg);color:var(--tinte);font-family:var(--schrift);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.seite{max-width:880px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:30px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.4px;text-wrap:balance}
+.leise{color:var(--tinte2);font-size:14px;margin:0}
+.kopf{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte2)}
+.kopf span:last-child{color:var(--aktion)}
+.zeile{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--linie);align-items:start}
+.zeile h2{grid-column:1/-1;font-size:20px;margin:0;letter-spacing:-.2px}
+.zeile h2 small{font-weight:600;color:var(--tinte2);font-size:13px;margin-left:6px}
+.feld{background:var(--nebel);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.feld.uns{background:var(--mauveh)}
+.feld svg{width:100%;height:auto;max-height:300px;display:block}
+.feld img{width:100%;max-width:280px;height:auto;border-radius:14px;align-self:center;box-shadow:0 2px 10px rgba(60,60,60,.12)}
+.feld p{margin:0;font-size:14px}
+.feld .q{font-size:12px;color:var(--tinte2)}
+.marke{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tinte2)}
+.uns .marke{color:var(--aktion)}
+@media (max-width:640px){.zeile,.kopf{grid-template-columns:1fr}.kopf span:last-child{display:none}.feld.uns{margin-top:-6px}}
+</style>
+
+<div class="seite">
+  <p class="leise">Talilulu · Version 4 · 02.12.2026</p>
+  <h1>Gelernt und umgesetzt</h1>
+  <p class="leise">Links steht, was die Recherche gezeigt hat, als Skizze. Rechts siehst du, wie Talilulu es jetzt macht. Den ganzen Bericht findest du in <code>reports/Perfektes Design für Talilulu.md</code>.</p>
+  <div class="kopf"><span>Das haben wir gelernt</span><span>So machen wir es</span></div>
+
+  <section class="zeile">
+    <h2>1. Die Figur <small>Kindchenschema und Formen</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Skizze: großer runder Kopf, Augen unter der Mitte, Abstand eine Augenbreite">
+        <rect x="80" y="20" width="140" height="120" rx="58" fill="#FBE3D3"/>
+        <line x1="70" y1="80" x2="230" y2="80" stroke="#ADADAD" stroke-dasharray="5 5"/><text x="234" y="84" font-size="11" fill="#6B6B6B">Mitte</text>
+        <ellipse cx="125" cy="96" rx="7" ry="9" fill="#3C3C3C"/><ellipse cx="175" cy="96" rx="7" ry="9" fill="#3C3C3C"/><circle cx="128" cy="92" r="2.5" fill="#fff"/><circle cx="178" cy="92" r="2.5" fill="#fff"/>
+        <path d="M132 112 h36" stroke="#B37BA4" stroke-width="2"/><text x="134" y="126" font-size="10" fill="#8F5F84">≥ 1 Augenbreite</text>
+        <rect x="112" y="146" width="76" height="54" rx="14" fill="#B37BA4"/>
+        <path d="M60 20 v180" stroke="#B37BA4" stroke-width="2"/><text x="10" y="84" font-size="11" fill="#8F5F84">Kopf</text><text x="10" y="98" font-size="11" fill="#8F5F84">≈ 40 %</text>
+      </svg>
+      <p>Großer, runder Kopf, Augen leicht <b>unter</b> der Mitte, Punktaugen mit Glanzpunkt, kleiner Mund. Runde Formen wirken freundlich (Bancroft, Glocker 2009, Duolingo). Realistische Augen auf einer Cartoon-Figur wirken gruselig (MacDorman).</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/figur.jpg" alt="Talilulu-Figur mit großem Kopf und Punktaugen" loading="lazy"><p>Deine erste Figur-Version mit großem Kopf und Punktaugen, Umrisse in Tusche statt Schwarz, Schatten jetzt mittig.</p></div>
+  </section>
+
+  <section class="zeile">
+    <h2>2. Der Avatar-Baukasten <small>Bitmoji, Memoji, Mii</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Skizze: Live-Vorschau oben, Vorlagen, wenige Tabs, große Kacheln">
+        <rect x="20" y="10" width="260" height="80" rx="14" fill="#fff"/><circle cx="150" cy="44" r="22" fill="#FBE3D3"/><rect x="134" y="62" width="32" height="22" rx="6" fill="#B37BA4"/><text x="30" y="30" font-size="11" fill="#6B6B6B">Live-Vorschau</text>
+        <rect x="232" y="16" width="40" height="18" rx="9" fill="#E8E4E9"/><text x="238" y="29" font-size="10" fill="#3C3C3C">Zufall</text>
+
+        <circle cx="40" cy="112" r="14" fill="#E9C3DE"/><circle cx="76" cy="112" r="14" fill="#E9C3DE"/><circle cx="112" cy="112" r="14" fill="#E9C3DE"/><text x="132" y="116" font-size="11" fill="#6B6B6B">Vorlagen zum Start</text>
+        <rect x="20" y="136" width="260" height="2" fill="#E8E4E9"/><rect x="20" y="136" width="62" height="3" fill="#3C3C3C"/>
+        <text x="28" y="152" font-size="10" fill="#3C3C3C">Gesicht</text><text x="94" y="152" font-size="10" fill="#ADADAD">Haare</text><text x="152" y="152" font-size="10" fill="#ADADAD">Outfit</text><text x="212" y="152" font-size="10" fill="#ADADAD">Extras</text>
+        <g fill="#fff"><rect x="20" y="162" width="44" height="44" rx="10"/><rect x="74" y="162" width="44" height="44" rx="10"/><rect x="128" y="162" width="44" height="44" rx="10"/><rect x="182" y="162" width="44" height="44" rx="10"/><rect x="236" y="162" width="44" height="44" rx="10"/></g>
+      </svg>
+      <p>Wenige Tabs, große Bild-Kacheln, Live-Vorschau, Vorlagen, Zufall und Rückgängig. Selbst gestaltete Avatare senken die Abbruchrate (Birk &amp; Mandryk). Der Grund-Look bleibt immer gratis.</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/editor.jpg" alt="Talilulu-Baukasten mit Vorlagen und vier Tabs" loading="lazy"><p>„Bau dich selbst“ mit 7 Vorlagen, Zufall, Rückgängig und 4 Tabs (Gesicht, Haare, Outfit, Extras).</p></div>
+  </section>
+
+  <section class="zeile">
+    <h2>3. Der Feed <small>TikTok-Aufbau und freie Zonen</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 300" role="img" aria-label="Skizze eines Vollbild-Feeds mit Aktionsspalte rechts und Textzone unten">
+        <rect x="80" y="6" width="140" height="288" rx="18" fill="#1F1D21"/>
+        <rect x="190" y="40" width="30" height="230" fill="#B37BA4" opacity=".35"/><text x="226" y="150" font-size="10" fill="#8F5F84">≈ 12 %</text><text x="226" y="162" font-size="10" fill="#8F5F84">Aktionen</text>
+        <rect x="80" y="220" width="110" height="74" fill="#E5487A" opacity=".3"/><text x="8" y="252" font-size="10" fill="#B8325F">≈ 20–25 %</text><text x="8" y="264" font-size="10" fill="#B8325F">Name, Text</text>
+        <g fill="#fff"><circle cx="205" cy="80" r="8"/><circle cx="205" cy="110" r="7"/><circle cx="205" cy="138" r="7"/><circle cx="205" cy="166" r="7"/><circle cx="205" cy="194" r="7"/></g>
+        <text x="112" y="26" font-size="10" fill="#fff">Freunde | Für dich</text>
+      </svg>
+      <p>Vollbild, senkrecht wischen. Rechts eine Aktionsspalte, unten links Name und Text, oben der Umschalter. Rückmeldung auf einen Tipp in höchstens 100 ms.</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/feed.jpg" alt="Talilulu-Feed mit Aktionen rechts" loading="lazy"><p>Rechts Upvote, Downvote, Kommentare, Merken, Senden. Unten links die Lupe für die Beschreibung. Doppeltippen gibt eine Stern-Explosion.</p></div>
+  </section>
+
+  <section class="zeile">
+    <h2>4. Kein endloser Feed <small>EU-Jugendschutz</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 200" role="img" aria-label="Skizze: endloses Scrollen durchgestrichen, Ende-Karte als Alternative">
+        <g opacity=".6"><rect x="30" y="20" width="90" height="40" rx="8" fill="#E8E4E9"/><rect x="30" y="68" width="90" height="40" rx="8" fill="#E8E4E9"/><rect x="30" y="116" width="90" height="40" rx="8" fill="#E8E4E9"/><text x="58" y="182" font-size="18" fill="#ADADAD">∞</text></g>
+        <path d="M22 16 L128 176" stroke="#E5487A" stroke-width="5" stroke-linecap="round"/>
+        <rect x="170" y="20" width="110" height="40" rx="8" fill="#E8E4E9"/><rect x="170" y="68" width="110" height="40" rx="8" fill="#E8E4E9"/>
+        <rect x="170" y="116" width="110" height="64" rx="10" fill="#B37BA4"/><text x="184" y="146" font-size="12" fill="#fff" font-weight="700">Alles gesehen</text><text x="190" y="164" font-size="10" fill="#fff">Ende des Feeds</text>
+      </svg>
+      <p>Die EU-Kommission hat im Februar 2026 TikToks endloses Scrollen, Autoplay und Push-Mitteilungen vorläufig als Verstoß gegen den DSA eingestuft. Für junge Nutzer ist ein Feed mit natürlichem Ende sicherer.</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/ende.jpg" alt="Ende-Karte: Du hast alles gesehen" loading="lazy"><p>Nach den Momenten der letzten 3 Tage kommt „Du hast alles gesehen“ mit dem Maskottchen. Ältere Momente gibt es nur auf Knopfdruck.</p></div>
+  </section>
+
+  <section class="zeile">
+    <h2>5. Das Profil <small>Aufbau wie bei Instagram und TikTok</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 230" role="img" aria-label="Skizze Profil: Avatar, Zahlen, Bio, Knöpfe, Tabs, Raster">
+        <circle cx="52" cy="46" r="32" fill="#E9C3DE"/><g fill="#3C3C3C" font-size="13" font-weight="700"><text x="120" y="44">12</text><text x="180" y="44">48</text><text x="240" y="44">90</text></g>
+        <g fill="#6B6B6B" font-size="9"><text x="112" y="58">Momente</text><text x="174" y="58">Freunde</text><text x="232" y="58">Upvotes</text></g>
+        <rect x="20" y="90" width="80" height="9" rx="4" fill="#3C3C3C"/><rect x="20" y="104" width="150" height="7" rx="3" fill="#ADADAD"/>
+        <rect x="20" y="122" width="126" height="24" rx="8" fill="#E8E4E9"/><rect x="154" y="122" width="126" height="24" rx="8" fill="#E8E4E9"/>
+        <rect x="20" y="156" width="130" height="2" fill="#3C3C3C"/>
+        <g fill="#E9C3DE"><rect x="20" y="164" width="84" height="60"/><rect x="108" y="164" width="84" height="60"/><rect x="196" y="164" width="84" height="60"/></g>
+      </svg>
+      <p>Überall gleich aufgebaut: Bild, 3 Zahlen, Name, kurze Bio, Knöpfe, Tabs, Raster (Instagram seit 2025 im Hochformat). Konten von Minderjährigen sind laut EU-Leitlinien standardmäßig privat.</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/profil.jpg" alt="Talilulu-Profil mit ganzer Figur" loading="lazy"><p>Die ganze Figur statt Foto, 3 Zahlen, Bio, Memories im Raster 3:4. Neue Momente gehen standardmäßig nur an Freunde.</p></div>
+  </section>
+
+  <section class="zeile">
+    <h2>6. Knöpfe <small>Größe und Hierarchie</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 180" role="img" aria-label="Skizze: Tippflächen 44 Punkt Apple, 48 dp Google, ein Hauptknopf pro Bildschirm">
+        <rect x="24" y="20" width="44" height="44" rx="8" fill="#E9C3DE"/><text x="20" y="82" font-size="10" fill="#6B6B6B">44 pt Apple</text>
+        <rect x="100" y="16" width="48" height="48" rx="8" fill="#B37BA4"/><text x="98" y="82" font-size="10" fill="#6B6B6B">48 dp Google</text>
+        <rect x="180" y="34" width="24" height="24" rx="5" fill="#E8E4E9"/><text x="172" y="82" font-size="10" fill="#6B6B6B">24 px Minimum</text>
+        <rect x="24" y="104" width="252" height="46" rx="12" fill="#9B5F8C"/><text x="104" y="132" font-size="14" fill="#fff" font-weight="700">Ein Hauptknopf</text>
+        <rect x="24" y="158" width="122" height="18" rx="9" fill="#E8E4E9"/><rect x="154" y="158" width="122" height="18" rx="9" fill="#E8E4E9"/>
+      </svg>
+      <p>Tippflächen mindestens 44–48. Pro Bildschirm ein klarer Hauptknopf über die volle Breite, Rest dezent. Beschriftung: ein Verb, 1–3 Wörter. Beim Laden dreht sich ein Kreis im Knopf.</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/knoepfe.jpg" alt="Posten-Knopf und Auswahl Nur Freunde oder Für alle" loading="lazy"><p>„Posten“ in Aktions-Mauve über die volle Breite, Auswahl „Nur Freunde | Für alle“ in Grau. Chips sind jetzt mindestens 36 hoch, Tabs 44.</p></div>
+  </section>
+
+  <section class="zeile">
+    <h2>7. Schrift und Farbe <small>Content zuerst</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 170" role="img" aria-label="Skizze: 90 Prozent neutral, 8 Prozent Marke, 2 Prozent Signal, Kontraste">
+        <rect x="20" y="20" width="234" height="34" rx="8" fill="#F6F4F7"/><rect x="254" y="20" width="21" height="34" fill="#B37BA4"/><rect x="270" y="20" width="10" height="34" rx="4" fill="#E5487A"/>
+        <text x="20" y="72" font-size="10" fill="#6B6B6B">90 % neutral · 8 % Marke · 2 % Signal</text>
+        <rect x="20" y="88" width="80" height="60" rx="10" fill="#fff"/><text x="34" y="124" font-size="20" font-weight="700" fill="#3C3C3C">Aa</text><text x="20" y="162" font-size="10" fill="#6B6B6B">Tusche 11 : 1</text>
+        <rect x="110" y="88" width="80" height="60" rx="10" fill="#9B5F8C"/><text x="124" y="124" font-size="20" font-weight="700" fill="#fff">Aa</text><text x="110" y="162" font-size="10" fill="#6B6B6B">Aktion 4,8 : 1</text>
+        <rect x="200" y="88" width="80" height="60" rx="10" fill="#B37BA4"/><text x="214" y="124" font-size="20" font-weight="700" fill="#fff" opacity=".9">Aa</text><text x="200" y="162" font-size="10" fill="#E5487A">Logo 3,3 : 1 ✗ Text</text>
+      </svg>
+      <p>Die großen Apps nutzen eine neutrale Oberfläche und eine Markenfarbe. Systemschrift, Fließtext 16–17, höchstens 3 Schriftstärken. Text braucht mindestens 4,5 : 1 Kontrast (WCAG 2.2).</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/entdecken.jpg" alt="Entdecken mit schmaler Suchleiste und Kategorien" loading="lazy"><p>Weiß mit getöntem Grau, Systemschrift in 16, Mauve nur für Aktionen. Die Suche ist eine schmale Leiste, Kategorien liegen in einer Wisch-Reihe.</p></div>
+  </section>
+
+  <section class="zeile">
+    <h2>8. Verbindung sichtbar machen <small>Friendmoji</small></h2>
+    <div class="feld"><span class="marke">Gelernt</span>
+      <svg viewBox="0 0 300 170" role="img" aria-label="Skizze: zwei Figuren zusammen in einem Bild">
+        <rect x="20" y="16" width="260" height="140" rx="18" fill="#F3E6EF"/>
+        <circle cx="120" cy="64" r="26" fill="#FBE3D3"/><rect x="100" y="90" width="40" height="44" rx="10" fill="#B37BA4"/>
+        <circle cx="180" cy="64" r="26" fill="#E6B08A"/><rect x="160" y="90" width="40" height="44" rx="10" fill="#14BDEB"/>
+        <path d="M140 108 h20" stroke="#E5487A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <p>Bitmoji wurde groß, weil die Figur überall auftaucht, auch zusammen mit Freunden in einem Bild (Friendmoji). Der Mii-Effekt: Deine Figur erscheint in der Welt deiner Freunde.</p>
+    </div>
+    <div class="feld uns"><span class="marke">Talilulu</span><img src="img/freunde.jpg" alt="Zwei Talilulu-Figuren nebeneinander auf dem Profil eines Freundes" loading="lazy"><p>Auf dem Profil eines Freundes steht ihr beide nebeneinander. Deine Figur ist überall: Feed, Kommentare, Senden, Freundesliste.</p></div>
+  </section>
+</div>

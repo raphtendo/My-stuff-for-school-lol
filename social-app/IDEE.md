@@ -147,9 +147,15 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 ## MERKLISTE: Was der Gründer für Talilulu will (immer beachten!)
 - **Look:** weiß wie Instagram/TikTok/Snapchat, Systemschrift, Mauve (#B37BA4) nur als Akzent. Kein dunkles Lila als Hintergrund. Nicht zu „cute“.
 - **Logo:** umgedrehter Stern, eckige Version bevorzugt. Schriftzug „Talilulu“ wird neu gestaltet (Gründer liefert Richtung).
-- **Figuren:** Menschen im Stil seiner Skizzen (großer Kopf, Punktaugen, Shirt + Gürtel + weite Hose + Sneaker), aber **flach wie Duolingo**: keine schwarzen Ränder, keine echten Iris-Augen (wirkt gruselig), Schatten mittig. Nicht nerdy.
+- **Figuren (Stand 02.12.2026):** die **erste Menschen-Version** (v2-Form: großer Kopf, Punktaugen, Shirt + Gürtel + weite Hose + Sneaker, „chillig“). Umrisse in Tusche erlaubt, nie echtes Schwarz. Keine echten Iris-Augen (gruselig), Schatten mittig. Die komplett flache v3-Figur gefiel ihm nicht.
+- **Design-Wissen:** großer Bericht `reports/Perfektes Design für Talilulu.md`, Vergleich https://claude.ai/artifact/SagsvnC6G5qdecfr1krPk7
 - **Feed:** wie TikTok, wischen. Rechts: Upvote, Downvote, Kommentare, Speichern, Senden. Unten links Lupe → Beschreibung im unteren linken Viertel.
 - **Entdecken:** gefällt ihm. Suche kompakt, Kategorien ohne langes Scrollen.
 - **Animationen:** viele, wie auf dem Doodle-Blatt: Comic-Explosionen/Zacken, Kreise/Blasen, fliegendes Maskottchen (Geister-Stern) mit vielen Gefühlen, Streaks 🔥.
 - **Filter:** Vintage soll wirklich vintage aussehen; Gründer schickt Beispielbilder.
 - **Arbeitsweise:** Alles, was der Gründer einmal sagt, gilt weiter. Vor jeder neuen Version diese Liste prüfen.
+
+## 13. Version 4 (02.12.2026)
+- Gleicher Link, Dateien `v4/`. Figuren wieder im ersten Menschen-Stil (Schatten mittig), neues Design aus v3 bleibt.
+- Aus der Tiefen-Recherche umgesetzt: Vorlagen + Rückgängig im Baukasten, Feed mit natürlichem Ende („Du hast alles gesehen“, EU-Jugendschutz), beim Posten „Nur Freunde“ als Standard, Ladekreis im Knopf, Schrift 16, Tippflächen ≥ 36–44.
+- Offene Entscheidungen aus dem Bericht: Zahlen im Profil nur für den Besitzer? Fehlerfarbe Rot? Streaks ohne Verlustangst?
