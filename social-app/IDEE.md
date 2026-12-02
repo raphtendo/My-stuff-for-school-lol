@@ -171,3 +171,7 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - Dateien `v5/`, gleicher Link wie immer.
 - **Beobachtung des Gründers:** In der Schule holt man schnell das Handy raus, um Erinnerungen zu filmen. Genau dieser Moment ist der Kern von Talilulu („Pausenhof, Klassenfahrt, letzter Schultag“). Steht jetzt auf dem Willkommens-Bildschirm.
 - Ehrlich dazu: Andere filmen/posten braucht deren Einverständnis (Recht am eigenen Bild, KUG §22); heimliche Tonaufnahmen sind strafbar (StGB §201); viele Schulen verbieten Handys im Unterricht. App-Hinweis „Frag kurz, bevor du andere postest“ + Standard „Nur Freunde“. Später: Video-Momente (kurz, wenige Sekunden), Gesichter unscharf machen, „Klassen-Album“.
+
+## 16. Version 6 Talulu (02.12.2026) + Übergabe
+- Name jetzt **Talulu**. Logo: v2-Stern gefüllt (`LOGO_STIL`). Avatar nach „AVATAR LIKE THIS!“ (`v6/avatar-lib.js`). Master-Prompt `TALULU-MASTER-PROMPT.md/.pdf` (21 Seiten, klein geschrieben).
+- Übergabe für neues Claude-Projekt mit GitHub-Repo: Ordner `talulu-repo/` (PROJEKTSTAND.md, CLAUDE.md, app/, docs/) und `talulu-repo.zip`.
