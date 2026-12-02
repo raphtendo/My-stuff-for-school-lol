@@ -1,0 +1,15 @@
+{
+  "name": "talulu",
+  "private": true,
+  "version": "0.6.0",
+  "description": "Talulu – Social-Media-App für echte Momente (Prototyp v6)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  }
+}

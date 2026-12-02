@@ -92,14 +92,17 @@ Faustregel 90/8/2 (neutral/Marke/Signal).
 - **Noch nichts entschieden.** Ideen: Avatar-Kleidung kaufen (wie Bitmoji/Zepeto), später Werbung + kleines Abo. Grund-Avatar immer gratis. Keine Lootboxen, keine FOMO-Countdowns.
 
 ### Technik (aktueller Prototyp)
-- **Eine HTML-Datei + eine JS-Datei**, reines HTML/CSS/JavaScript ohne Framework.
-- Läuft als **claude.ai-Artifact** mit der Artifact-Datenbank (`window.claude.use('db')`) und Nutzer-Kennung (`window.claude.use('user')`).
-- Datenbank-Regeln: Jeder schreibt nur in seinen eigenen Bereich (`{self}`-Regeln). Sammlungen: `profile`, `posts`, `fotos/{uid}/b/{postId}`, `stimmen`, `kommentare`, `gesendet`, `meldungen/{uid}/m`.
-- Fotos als JPEG-Data-URL (600×1066, max. ~200 KB) in eigenen Dokumenten.
-- Live-Link: https://claude.ai/artifact/QX9cJocjVLJ11C1qExJXkW (privat, Teilen über das Share-Menü, Freunde brauchen „mitmachen“-Recht und claude.ai-Konto).
-- Ohne claude.ai (Datei lokal öffnen) startet ein Vorschau-Modus ohne Speichern.
+- **Vite-Projekt** (`npm install`, `npm run dev`), reines HTML/CSS/JavaScript ohne Framework.
+- `index.html`: komplette App (HTML, CSS, Logik). `public/avatar-lib.js`: Avatar-Zeichnung (`window.MENSCH`). `public/lokale-db.js`: lokale Ersatz-Datenbank.
+- **Zwei Betriebsarten:**
+  1. **Lokal (`npm run dev`):** `public/lokale-db.js` stellt `window.claude` mit Datenbank und Nutzer bereit und speichert alles im localStorage des Browsers. Ein Nutzer („lokal-ich“). Daten löschen: in der Browser-Konsole `talulu.datenLoeschen()`.
+  2. **Auf claude.ai als Artifact:** echte gemeinsame Datenbank für mehrere Nutzer (`window.claude.use('db')`, `window.claude.use('user')`). `lokale-db.js` schaltet sich dort automatisch ab.
+- Datenbank-Regeln (Artifact): Jeder schreibt nur in seinen eigenen Bereich (`{self}`-Regeln). Sammlungen: `profile`, `posts`, `fotos/{uid}/b/{postId}`, `stimmen`, `kommentare`, `gesendet`, `meldungen/{uid}/m`.
+- Fotos als JPEG-Data-URL (600×1066, max. ~200 KB) in eigenen Dokumenten. Lokal begrenzt der localStorage (~5 MB) die Zahl der Fotos.
+- Live-Link (Artifact): https://claude.ai/artifact/QX9cJocjVLJ11C1qExJXkW (privat, Teilen über das Share-Menü, Freunde brauchen „mitmachen“-Recht und ein claude.ai-Konto).
+- Keine Passwörter, keine API-Schlüssel im Code.
 
-## 4. Was im Prototyp fertig ist und funktioniert (v6, getestet im Browser mit Test-Datenbank)
+## 4. Was im Prototyp fertig ist und funktioniert (v6, getestet im Browser mit Test-Datenbank und mit `npm run dev`)
 - Willkommen mit Blasen und Maskottchen, neuer Avatar-Baukasten (4 Reiter, 7 Vorlagen, Zufall, Rückgängig).
 - Username, Bio, Alters-Häkchen, Feuerwerk + fliegendes Maskottchen zur Begrüßung.
 - Snapshot: Foto 9:16, 6 Looks (Normal, Vintage, Film, S/W, Lulu, Kühl), Kategorien, Sichtbarkeit, Ladekreis.
@@ -118,7 +121,7 @@ Faustregel 90/8/2 (neutral/Marke/Signal).
 - Avatare aus Version 1–5 werden auf Standardwerte zurückgesetzt (alte Option-Namen).
 - Keine echte App (nur Web-Artifact), kein eigener Server, keine Push-Mitteilungen.
 - Domains talulu.com/.de/.app und Marke „Talulu“ noch nicht geprüft.
-- GitHub-Upload war in der alten Session gesperrt (Claude GitHub App fehlte).
+- Lokal (`npm run dev`) gibt es nur einen Nutzer; Freunde/Mehrspieler lassen sich nur auf claude.ai testen.
 
 ## 6. Die nächsten 5 konkreten Schritte
 1. **Untere Leiste neu:** schwebende Pille, Feed links, großer Stern-Snap-Knopf Mitte, Profil rechts; Entdecken (Lupe) und Freunde (mit Punkt) oben in den Feed bzw. die Kopfzeile verschieben.
@@ -140,8 +143,10 @@ Faustregel 90/8/2 (neutral/Marke/Signal).
 10. Geldmodell: zuerst Avatar-Kleidung, Werbung oder Abo?
 
 ## 8. Wichtige Dateien im Repo
-- `app/index.html` – kompletter Prototyp (UI, Logik, Datenbank-Anbindung).
-- `app/avatar-lib.js` – Avatar-Zeichnung (`window.MENSCH`).
+- `index.html` – kompletter Prototyp (UI, Logik, Datenbank-Anbindung).
+- `public/avatar-lib.js` – Avatar-Zeichnung (`window.MENSCH`).
+- `public/lokale-db.js` – lokale Ersatz-Datenbank für `npm run dev`.
+- `package.json`, `vite.config.js` – Start und Build.
 - `docs/TALULU-MASTER-PROMPT.md` (+ PDF, 21 Seiten) – alle Regeln, klein geschrieben.
 - `docs/MERKLISTE-UND-VERLAUF.md` – Ideen-Verlauf und Merkliste aller Gründer-Wünsche.
 - `docs/recherche/` – Design-Bericht, Recherchen, Exit-Strategie.
