@@ -1,0 +1,153 @@
+<title>Talilulu Filz-Avatare</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Konzeptseite. Oben Baukasten (Bühne aus Filz + Reiter + Optionen), dann App-Vorschau (Profilbild-Größen),
+   unten das Freundesbrett wie ein genähtes Filzbild. Bewusst nur hell wie die App. */
+:root{color-scheme:light;--weiss:#FFFFFF;--nebel:#F6F4F7;--linie:#E8E4E9;--tinte:#3C3C3C;--tinte2:#6B6B6B;--mauve:#B37BA4;--aktion:#9B5F8C;--mauveh:#F3E6EF;--filz:#8F5F84;--wein:#7A2533;
+--schrift:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{background:var(--weiss);color:var(--tinte);font-family:var(--schrift);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--aktion);outline-offset:2px}
+.seite{max-width:960px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:30px;line-height:1.15;margin:4px 0 6px;letter-spacing:-.4px;text-wrap:balance}
+h2{font-size:21px;margin:40px 0 8px;letter-spacing:-.2px}
+.leise{color:var(--tinte2);font-size:14px;margin:0;max-width:65ch}
+.bau{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;margin-top:18px;align-items:start}
+.buehne{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/3.6;display:grid;place-items:center;background:var(--filz)}
+.buehne svg.stoff{position:absolute;inset:0;width:100%;height:100%}
+.buehne .figur{position:relative;z-index:1;display:grid;place-items:center;width:100%}
+.buehne .figur svg{width:78%;height:auto;max-height:96%}
+.knoepfe{display:flex;gap:8px;margin-top:10px}
+.knopf{flex:1;min-height:44px;border-radius:10px;font-weight:700;font-size:15px;background:var(--nebel);color:var(--tinte)}
+.knopf.haupt{background:var(--aktion);color:#fff}
+.knopf:active{transform:scale(.97)}
+.knopf:disabled{opacity:.4}
+.reiter{display:flex;border-bottom:1px solid var(--linie)}
+.reiter button{flex:1;min-height:44px;font-weight:700;font-size:14px;color:#A3A0A6;border-bottom:2px solid transparent;margin-bottom:-1px}
+.reiter button[aria-pressed="true"]{color:var(--tinte);border-bottom-color:var(--tinte)}
+.gruppe{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.gruppe .label{font-size:13px;font-weight:700;color:var(--tinte2)}
+.optionen{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.opt{aspect-ratio:1;background:var(--nebel);border:2px solid transparent;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.opt[aria-pressed="true"]{border-color:var(--mauve);background:var(--mauveh)}
+.opt svg{width:100%;height:100%}
+.punkt{width:62%;height:62%;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(60,60,60,.18),0 0 0 2px rgba(255,255,255,.6) inset;position:relative}
+.punkt::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.7)}
+.punkt.leer{background:repeating-linear-gradient(45deg,#E8E4E9 0 4px,#F6F4F7 4px 8px)}
+.vorschau{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:8px}
+.vorschau figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--tinte2)}
+.pb{border-radius:50%;overflow:hidden;line-height:0}
+.handy{width:190px;max-width:100%;border-radius:22px;overflow:hidden;border:1px solid var(--linie);background:#1F1D21;position:relative;height:300px}
+.handy .bild{position:absolute;inset:0;background:linear-gradient(#E9A3B8,#5C78B8)}
+.handy .leiste{position:absolute;right:8px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.handy .leiste i{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.95)}
+.handy .leiste .pb{border:2px solid #fff}
+.profil{width:300px;max-width:100%;border:1px solid var(--linie);border-radius:22px;padding:14px;display:flex;gap:14px;align-items:center}
+.profil .box{width:96px;height:112px;border-radius:16px;background:var(--mauveh);display:grid;place-items:center;overflow:hidden;flex:none}
+.profil b{display:block;font-size:16px}
+.brett{position:relative;border-radius:18px;overflow:hidden;border:10px solid #5E4637;background:var(--wein);min-height:340px;padding:22px 18px 20px}
+.brett svg.stoff{position:absolute;inset:0;width:100%;height:100%}
+.band{position:relative;z-index:1;display:inline-block;background:#E9A3B8;color:#fff;font-weight:800;font-size:26px;padding:6px 22px;border-radius:4px;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(60,60,60,.2);outline:2px dashed #F2B03A;outline-offset:-7px;letter-spacing:.02em;font-style:italic}
+.reihe-brett{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;margin-top:14px}
+.reihe-brett svg{width:140px;height:auto}
+.deko{position:absolute;z-index:1;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(60,60,60,.25)}
+.deko::before,.deko::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(60,60,60,.45);top:40%;left:38%;box-shadow:6px 0 0 rgba(60,60,60,.45),0 6px 0 rgba(60,60,60,.45),6px 6px 0 rgba(60,60,60,.45)}
+.karte{background:var(--nebel);border-radius:16px;padding:14px 16px;margin-top:12px}
+.karte ul{margin:6px 0 0;padding-left:20px}
+.karte li{margin:4px 0;font-size:14px}
+@media (max-width:720px){.bau{grid-template-columns:1fr}.buehne{max-width:420px;width:100%;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hupf{animation:hupf .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hupf{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+</style>
+
+<div class="seite">
+  <p class="leise">Talilulu · neues Avatar-Konzept · 02.12.2026</p>
+  <h1>Filz-Avatare</h1>
+  <p class="leise">Jeder Avatar sieht aus wie aus Filz ausgeschnitten und von Hand genäht: weiche Ränder, sichtbare Stiche, große runde Augen mit Glanzpunkt, rosa Bäckchen. Alles ist anpassbar. Probier es aus.</p>
+
+  <div class="bau">
+    <div>
+      <div class="buehne" id="buehne"><svg class="stoff" aria-hidden="true"><defs><filter id="stoffF"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.1  0 0 0 0.5 -0.15"/></filter></defs><rect width="100%" height="100%" fill="#8F5F84"/><rect width="100%" height="100%" filter="url(#stoffF)"/></svg><div class="figur" id="figur"></div></div>
+      <div class="knoepfe"><button class="knopf" id="rueck" aria-label="Rückgängig">↶ Zurück</button><button class="knopf haupt" id="zufall">Zufall</button></div>
+    </div>
+    <div>
+      <div class="reiter" role="group" aria-label="Bereich" id="reiter"></div>
+      <div id="optionen"></div>
+    </div>
+  </div>
+
+  <h2>So sieht er in der App aus</h2>
+  <p class="leise">Klein im Feed und in Listen nur der Kopf, im Profil die ganze Figur. Unter 90 Pixel verzichtet die App auf den Filz-Filter, damit alles schnell bleibt. Die Form bleibt gleich.</p>
+  <div class="vorschau" id="vorschau"></div>
+
+  <h2>Das Freundesbrett</h2>
+  <p class="leise">Wie dein genähtes Bild: Auf dem Profil hängen du und deine Freunde zusammen auf einem Filzbrett. Das ist unser „Friendmoji“-Moment.</p>
+  <div class="brett" id="brett"></div>
+  <div class="knoepfe" style="max-width:360px"><button class="knopf" id="neueFreunde">Andere Freunde zeigen</button></div>
+
+  <div class="karte"><b>Was den Stil ausmacht</b>
+    <ul>
+      <li>Filz-Struktur: weiche, leicht fusselige Ränder, feine Fasern, ein kleiner Schatten, als läge das Teil auf Stoff.</li>
+      <li>Heftstiche in Kontrastfarbe entlang jeder Kante (auf dunklem Filz helles Garn, auf hellem dunkleres).</li>
+      <li>Runder Kopf auf kleinem Hals, Augen leicht unter der Mitte, weißer Rand plus Glanzpunkt, rosa Bäckchen, Mund optional.</li>
+      <li>Anpassbar: 6 Hauttöne, 6 Augenformen, 4 Augenfarben, 7 Frisuren, 8 Haarfarben, 5 Oberteile mit 2 Farben, 5 Stick-Motive, Hose/Jeans/Rock, Schuhe, 7 Extras.</li>
+      <li>Kein echtes Schwarz: der dunkelste Ton ist Tusche #3C3C3C.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="filz-lib.js"></script>
+<script>
+(() => {
+  const { filzi, OPT, NAMEN, GRUPPEN, FARBTEILE, KOPFTEILE, gueltig, zufall } = window.FILZ;
+  const $ = (s) => document.querySelector(s);
+  let fig, gruppe = 0; const verlauf = [];
+  try { const g = localStorage.getItem('filz-avatar'); fig = g ? gueltig(JSON.parse(g)) : null; } catch { fig = null; }
+  if (!fig) fig = { haut: 'h4', augen: 'rund', augenfarbe: 'navy', wangen: 'rosa', mund: 'keiner', frisur: 'zacken', haarfarbe: 'kupfer', oberteil: 'raglan', farbe1: 'weiss', farbe2: 'tusche', motiv: 'blitz', hose: 'jeans', hosenfarbe: 'braun', schuhe: 'sneaker', schuhfarbe: 'weiss', extra: 'keins' };
+  const merken = () => { try { localStorage.setItem('filz-avatar', JSON.stringify(fig)); } catch {} };
+
+  function zeichneFigur(hupf) {
+    $('#figur').innerHTML = filzi(fig, 300);
+    if (hupf) { const f = $('#figur'); f.classList.remove('hupf'); void f.offsetWidth; f.classList.add('hupf'); }
+    $('#rueck').disabled = !verlauf.length;
+    zeichneVorschau(); zeichneOptionen();
+  }
+  function zeichneOptionen() {
+    $('#reiter').innerHTML = GRUPPEN.map((g, i) => `<button data-g="${i}" aria-pressed="${i === gruppe}">${g.name}</button>`).join('');
+    $('#optionen').innerHTML = GRUPPEN[gruppe].teile.map((t) => `<div class="gruppe"><div class="label">${NAMEN[t]}</div><div class="optionen">${OPT[t].map((v) => {
+      const farben = FARBTEILE[t];
+      const inhalt = farben ? (farben[v] ? `<span class="punkt" style="background:${farben[v]}"></span>` : '<span class="punkt leer"></span>')
+        : filzi({ ...fig, [t]: v }, 64, KOPFTEILE.includes(t) ? { rund: '#F6F4F7', einfach: true } : { einfach: true });
+      return `<button class="opt" data-t="${t}" data-v="${v}" aria-pressed="${fig[t] === v}" aria-label="${NAMEN[t]}: ${v}">${inhalt}</button>`;
+    }).join('')}</div></div>`).join('');
+  }
+  function zeichneVorschau() {
+    const pb = (s) => `<span class="pb" style="width:${s}px;height:${s}px">${filzi(fig, s, { rund: '#F3E6EF' })}</span>`;
+    $('#vorschau').innerHTML = `
+      <figure>${pb(32)}<figcaption>32 px · Kommentar</figcaption></figure>
+      <figure>${pb(48)}<figcaption>48 px · Freundesliste</figcaption></figure>
+      <figure>${pb(96)}<figcaption>96 px · Profilbild</figcaption></figure>
+      <figure><div class="handy"><div class="bild"></div><div class="leiste">${pb(42)}<i></i><i></i><i></i><i></i></div></div><figcaption>Im Feed rechts oben</figcaption></figure>
+      <figure><div class="profil"><div class="box">${filzi(fig, 96)}</div><div><b>raphi</b><span class="leise">Design · Gym · Träume</span></div></div><figcaption>Im Profil</figcaption></figure>`;
+  }
+  const FARBEN_KNOEPFE = ['#E9A3B8', '#4A90C8', '#F2A65A', '#F6EEF3', '#2E7D5B', '#ECE6EC'];
+  function zeichneBrett() {
+    const freunde = Array.from({ length: 4 }, zufall);
+    const alle = [freunde[0], freunde[1], fig, freunde[2], freunde[3]];
+    const knoepfe = Array.from({ length: 6 }, (_, i) => { const g = 18 + Math.random() * 26; return `<span class="deko" style="width:${g}px;height:${g}px;background:${FARBEN_KNOEPFE[i]};right:${10 + Math.random() * 120}px;top:${10 + Math.random() * 70}px"></span>`; }).join('');
+    $('#brett').innerHTML = `<svg class="stoff" aria-hidden="true"><defs><filter id="brettF"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8"/><feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0  0 0 0 0 0.05  0 0 0 0.55 -0.15"/></filter></defs><rect width="100%" height="100%" fill="#7A2533"/><rect width="100%" height="100%" filter="url(#brettF)"/></svg>
+      <div class="band">Freunde</div>${knoepfe}
+      <div class="reihe-brett">${alle.map((a) => filzi(a, 150)).join('')}</div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-g]'); if (r) { gruppe = +r.dataset.g; zeichneOptionen(); return; }
+    const o = e.target.closest('.opt'); if (o) { verlauf.push(fig); fig = { ...fig, [o.dataset.t]: o.dataset.v }; merken(); zeichneFigur(true); zeichneBrett(); return; }
+  });
+  $('#zufall').addEventListener('click', () => { verlauf.push(fig); fig = zufall(); merken(); zeichneFigur(true); zeichneBrett(); });
+  $('#rueck').addEventListener('click', () => { if (verlauf.length) { fig = verlauf.pop(); merken(); zeichneFigur(true); zeichneBrett(); } });
+  $('#neueFreunde').addEventListener('click', zeichneBrett);
+  zeichneFigur(false); zeichneBrett();
+})();
+</script>

@@ -159,3 +159,9 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - Gleicher Link, Dateien `v4/`. Figuren wieder im ersten Menschen-Stil (Schatten mittig), neues Design aus v3 bleibt.
 - Aus der Tiefen-Recherche umgesetzt: Vorlagen + Rückgängig im Baukasten, Feed mit natürlichem Ende („Du hast alles gesehen“, EU-Jugendschutz), beim Posten „Nur Freunde“ als Standard, Ladekreis im Knopf, Schrift 16, Tippflächen ≥ 36–44.
 - Offene Entscheidungen aus dem Bericht: Zahlen im Profil nur für den Besitzer? Fehlerfarbe Rot? Streaks ohne Verlustangst?
+
+## 14. Neues Avatar-Konzept: Filz-Stil (02.12.2026)
+- Vorlage: genähtes Filzbild des Gründers („First year“): runder Kopf auf kleinem Hals, große runde Augen mit weißem Rand + Glanzpunkt, rosa Bäckchen, kein Mund, zackige Filz-Haare, Raglan-Shirt mit Stick-Motiv, Hose mit gestickten Taschen, sichtbare Heftstiche.
+- Konzeptseite mit Baukasten: https://claude.ai/artifact/ (siehe Chat) · Dateien `filz/index.html`, `filz/filz-lib.js`
+- Gründer-Feedback eingearbeitet: Haare liegen enger am Kopf, Design cleaner (feinere Filz-Struktur, dünnere Stiche, Gesicht fast ohne Stich).
+- Noch offen: Entscheidung, ob der Filz-Stil die Figuren in der App ersetzt.
