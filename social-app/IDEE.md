@@ -162,6 +162,6 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 
 ## 14. Neues Avatar-Konzept: Filz-Stil (02.12.2026)
 - Vorlage: genähtes Filzbild des Gründers („First year“): runder Kopf auf kleinem Hals, große runde Augen mit weißem Rand + Glanzpunkt, rosa Bäckchen, kein Mund, zackige Filz-Haare, Raglan-Shirt mit Stick-Motiv, Hose mit gestickten Taschen, sichtbare Heftstiche.
-- Konzeptseite mit Baukasten: https://claude.ai/artifact/ (siehe Chat) · Dateien `filz/index.html`, `filz/filz-lib.js`
+- Konzeptseite mit Baukasten: https://claude.ai/artifact/6Fn1ksxbHsrFH1PUw6VCNF · Dateien `filz/index.html`, `filz/filz-lib.js`
 - Gründer-Feedback eingearbeitet: Haare liegen enger am Kopf, Design cleaner (feinere Filz-Struktur, dünnere Stiche, Gesicht fast ohne Stich).
 - Noch offen: Entscheidung, ob der Filz-Stil die Figuren in der App ersetzt.
