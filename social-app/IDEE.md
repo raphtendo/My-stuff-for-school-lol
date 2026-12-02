@@ -147,7 +147,7 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 ## MERKLISTE: Was der Gründer für Talilulu will (immer beachten!)
 - **Look:** weiß wie Instagram/TikTok/Snapchat, Systemschrift, Mauve (#B37BA4) nur als Akzent. Kein dunkles Lila als Hintergrund. Nicht zu „cute“.
 - **Logo:** umgedrehter Stern, eckige Version bevorzugt. Schriftzug „Talilulu“ wird neu gestaltet (Gründer liefert Richtung).
-- **Figuren (Stand 02.12.2026):** die **erste Menschen-Version** (v2-Form: großer Kopf, Punktaugen, Shirt + Gürtel + weite Hose + Sneaker, „chillig“). Umrisse in Tusche erlaubt, nie echtes Schwarz. Keine echten Iris-Augen (gruselig), Schatten mittig. Die komplett flache v3-Figur gefiel ihm nicht.
+- **Figuren (Stand 02.12.2026, v5):** die **erste Menschen-Version im Filz-Look** (Stoff-Struktur, helle Nähte) (v2-Form: großer Kopf, Punktaugen, Shirt + Gürtel + weite Hose + Sneaker, „chillig“). Umrisse in Tusche erlaubt, nie echtes Schwarz. Keine echten Iris-Augen (gruselig), Schatten mittig. Die komplett flache v3-Figur gefiel ihm nicht.
 - **Design-Wissen:** großer Bericht `reports/Perfektes Design für Talilulu.md`, Vergleich https://claude.ai/artifact/SagsvnC6G5qdecfr1krPk7
 - **Feed:** wie TikTok, wischen. Rechts: Upvote, Downvote, Kommentare, Speichern, Senden. Unten links Lupe → Beschreibung im unteren linken Viertel.
 - **Entdecken:** gefällt ihm. Suche kompakt, Kategorien ohne langes Scrollen.
@@ -165,3 +165,9 @@ Quelle: Sprachaufnahme vom 30.11.2026 (ca. 7 Minuten, `transkript-roh.txt`, auto
 - Konzeptseite mit Baukasten: https://claude.ai/artifact/6Fn1ksxbHsrFH1PUw6VCNF · Dateien `filz/index.html`, `filz/filz-lib.js`
 - Gründer-Feedback eingearbeitet: Haare liegen enger am Kopf, Design cleaner (feinere Filz-Struktur, dünnere Stiche, Gesicht fast ohne Stich).
 - Noch offen: Entscheidung, ob der Filz-Stil die Figuren in der App ersetzt.
+
+## 15. Version 5 (02.12.2026): Filz-Look auf die erste Avatar-Version
+- Gründer-Entscheid: Form, Punktaugen und Körper der ersten Menschen-Version bleiben, darüber der Filz-Look (Stoff-Struktur, weiche dunkle Kante, helle Nähte, weicher Schatten). Kleine Avatare (unter 90 px) ohne Filter, nur feine Kante.
+- Dateien `v5/`, gleicher Link wie immer.
+- **Beobachtung des Gründers:** In der Schule holt man schnell das Handy raus, um Erinnerungen zu filmen. Genau dieser Moment ist der Kern von Talilulu („Pausenhof, Klassenfahrt, letzter Schultag“). Steht jetzt auf dem Willkommens-Bildschirm.
+- Ehrlich dazu: Andere filmen/posten braucht deren Einverständnis (Recht am eigenen Bild, KUG §22); heimliche Tonaufnahmen sind strafbar (StGB §201); viele Schulen verbieten Handys im Unterricht. App-Hinweis „Frag kurz, bevor du andere postest“ + Standard „Nur Freunde“. Später: Video-Momente (kurz, wenige Sekunden), Gesichter unscharf machen, „Klassen-Album“.

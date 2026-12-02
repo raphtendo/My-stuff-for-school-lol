@@ -1,0 +1,854 @@
+<title>Talilulu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Handy-Spalte (max. 480px). Feed = Vollbild-Posts zum Wischen (TikTok), Aktionen rechts, Lupe unten links.
+   Andere Seiten: weiß, Systemschrift, Mauve nur als Akzent. Bewusst nur ein (helles) Farbschema. */
+:root{
+  color-scheme:light;
+  --weiss:#FFFFFF; --grau1:#F6F4F7; --grau2:#EEEAEF; --linie:#E8E4E9;
+  --tinte:#3C3C3C; --tinte2:#6B6B6B; --tinte3:#A3A0A6;
+  --mauve:#B37BA4; --mauve-h:#F3E6EF; --mauve-d:#8F5F84; --aktion:#9B5F8C; --signal:#E5487A;
+  --feed:#1F1D21;
+  --schrift:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--weiss);color:var(--tinte);font-family:var(--schrift);font-size:16px;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,label:focus-visible{outline:2px solid var(--aktion);outline-offset:2px}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative;background:var(--weiss);overflow:hidden}
+.kopfz{display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--linie)}
+.marke{font-weight:800;font-size:22px;letter-spacing:-.4px}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{margin:0;font-weight:800;text-wrap:balance;letter-spacing:-.2px}
+h1{font-size:24px} h2{font-size:20px} h3{font-size:17px}
+.leise{color:var(--tinte2);font-size:14px;line-height:1.45;margin:0}
+.klein{font-size:12px;color:var(--tinte3)}
+.label{font-size:13px;font-weight:700;color:var(--tinte2)}
+.stapel{display:flex;flex-direction:column;gap:12px}
+.reihe{display:flex;align-items:center;gap:10px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.knopf{display:block;width:100%;text-align:center;font-weight:700;font-size:15px;border-radius:10px;padding:11px 16px;background:var(--aktion);color:#fff;transition:transform .08s,opacity .15s}
+.knopf:active{transform:scale(.97)}
+.knopf.grau{background:var(--grau2);color:var(--tinte)}
+.knopf:disabled{opacity:.4;cursor:default;transform:none}
+.knopf.auto{width:auto;display:inline-block;padding:7px 14px;font-size:14px}
+.chip{min-height:36px;border:1px solid var(--linie);background:var(--weiss);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.feld{width:100%;font:inherit;font-size:16px;color:var(--tinte);background:var(--grau1);border:1px solid var(--linie);border-radius:10px;padding:11px 12px}
+.feld::placeholder{color:var(--tinte3)}
+.feld:focus{outline:none;border-color:var(--mauve);background:var(--weiss)}
+
+/* Navigation unten (wie Instagram/TikTok: nur Icons) */
+nav{flex:none;background:var(--weiss);border-top:1px solid var(--linie);display:flex;justify-content:space-around;align-items:center;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+nav.dunkel{background:var(--feed);border-top-color:#2E2B31}
+nav.dunkel .tab{color:#CFCBD2}
+.tab{width:52px;height:44px;display:grid;place-items:center;color:var(--tinte);border-radius:12px}
+.tab svg{width:27px;height:27px}
+.tab .pb{border-radius:50%;border:2px solid transparent;line-height:0}
+.tab[aria-current="page"] .pb{border-color:var(--tinte)}
+nav.dunkel .tab[aria-current="page"] .pb{border-color:#fff}
+.plus{width:48px;height:34px;border-radius:10px;background:var(--aktion);display:grid;place-items:center;color:#fff}
+.plus svg{width:22px;height:22px}
+.tab{position:relative}
+.punkt{position:absolute;top:6px;right:10px;min-width:16px;height:16px;border-radius:8px;background:var(--signal);color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center;padding:0 4px}
+.suchleiste{display:flex;align-items:center;gap:8px;background:var(--grau1);border-radius:10px;padding:0 12px;height:40px}
+.suchleiste svg{width:18px;height:18px;flex:none;color:var(--tinte3)}
+.suchleiste input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--tinte);height:40px;padding:0;-webkit-appearance:none;appearance:none}
+.suchleiste input::placeholder{color:var(--tinte3)}
+.suchleiste input:focus{outline:none}
+.suchleiste input::-webkit-search-cancel-button{display:none}
+.katreihe{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.katreihe::-webkit-scrollbar{display:none}
+.katreihe .chip{scroll-snap-align:start;flex:none;padding:6px 13px;font-size:14px}
+
+/* ---------- Feed (TikTok) ---------- */
+main.feedmodus{padding:0;background:var(--feed);scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--feed);color:#fff}
+.slide .bild{position:absolute;inset:0}
+.slide .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .bild .lade{position:absolute;inset:0;display:grid;place-items:center;color:#8A858E;font-size:14px}
+.slide::before,.slide::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}
+.slide::before{top:0;height:120px;background:linear-gradient(rgba(31,29,33,.45),transparent)}
+.slide::after{bottom:0;height:42%;background:linear-gradient(transparent,rgba(31,29,33,.6))}
+.feedtabs{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:22px;padding:14px 0 0;pointer-events:none}
+.feedtabs button{pointer-events:auto;color:rgba(255,255,255,.7);font-weight:700;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.4);padding-bottom:6px;border-bottom:2.5px solid transparent}
+.feedtabs button[aria-pressed="true"]{color:#fff;border-bottom-color:#fff}
+.leiste{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:18px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:16px}
+.akt{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45);color:#fff}
+.akt svg{width:34px;height:34px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.akt[aria-pressed="true"].hoch svg{color:var(--mauve)}
+.akt[aria-pressed="true"].runter svg{color:#C9C5CC}
+.akt[aria-pressed="true"].merk svg{color:#FFD23F}
+.ersteller{position:relative;margin-bottom:6px}
+.ersteller .rund{width:50px;height:50px;border-radius:50%;border:2px solid #fff;overflow:hidden;line-height:0;background:var(--mauve-h)}
+.ersteller .folg{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--signal);color:#fff;font-weight:800;font-size:15px;line-height:20px;text-align:center}
+.unten-links{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:18px;right:82px;z-index:3;display:flex;align-items:flex-end;gap:10px}
+.lupe{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;color:#fff}
+.lupe svg{width:20px;height:20px}
+.kurz{min-width:0;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.kurz .name{font-weight:800;font-size:15px}
+.kurz .zeile{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.beschreibung{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:70px;width:58%;max-height:26%;overflow-y:auto;z-index:4;background:rgba(31,29,33,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4;animation:aufklappen .22s ease-out;transform-origin:bottom left}
+.beschreibung .kats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.beschreibung .kats button{background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.schloss{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center;font-weight:700;font-size:17px;background:rgba(31,29,33,.35)}
+.gesperrt .bild img{filter:blur(28px);transform:scale(1.2)}
+.knall{position:absolute;z-index:6;pointer-events:none;animation:knall .8s ease-out forwards}
+.leerfeed{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;color:#fff}
+.leerfeed .leise{color:#CFCBD2}
+
+/* Raster */
+.raster{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.zelle{aspect-ratio:3/4;background:var(--grau2);position:relative;overflow:hidden;display:block;width:100%}
+.zelle img{width:100%;height:100%;object-fit:cover;display:block}
+.zelle .zahl{position:absolute;left:6px;bottom:5px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);display:flex;align-items:center;gap:2px}
+.zelle .zahl svg{width:13px;height:13px}
+
+/* Profil */
+.profilkopf{display:flex;gap:16px;align-items:center}
+.figurbox{flex:none;width:118px;height:132px;border-radius:18px;background:var(--grau1);display:grid;place-items:center;overflow:hidden}
+.zahlen{flex:1;display:flex;justify-content:space-around;text-align:center}
+.zahlen b{display:block;font-size:18px;font-weight:800}
+.zahlen span{font-size:13px;color:var(--tinte2)}
+.segm{display:flex;border-bottom:1px solid var(--linie)}
+.segm button{flex:1;padding:10px;font-weight:700;font-size:14px;color:var(--tinte3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.segm button[aria-pressed="true"]{color:var(--tinte);border-bottom-color:var(--tinte)}
+.zusammen{display:flex;justify-content:center;align-items:flex-end;gap:0;background:linear-gradient(var(--mauve-h),var(--weiss));border-radius:18px;padding:10px 0 0}
+
+/* Listen */
+.person{display:flex;align-items:center;gap:12px;padding:8px 0}
+.person .wer{flex:1;min-width:0}
+.person .wer div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbild{border-radius:50%;overflow:hidden;line-height:0;flex:none;background:var(--grau1)}
+
+/* Baukasten */
+.buehne{background:var(--grau1);border-radius:20px;display:grid;place-items:center;position:relative;padding:8px}
+.reiter{display:flex;border-bottom:1px solid var(--linie)}
+.reiter button{flex:1;padding:10px 4px;font-weight:700;font-size:14px;color:var(--tinte3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.reiter button[aria-pressed="true"]{color:var(--tinte);border-bottom-color:var(--tinte)}
+.optionen{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.opt{aspect-ratio:1;background:var(--grau1);border:2px solid transparent;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.opt[aria-pressed="true"]{border-color:var(--mauve);background:var(--mauve-h)}
+.opt svg{width:100%;height:100%}
+.farbe{width:62%;height:62%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(60,60,60,.15)}
+
+/* Snap */
+.vorschau{border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:var(--grau2);max-height:56vh;margin:0 auto;max-width:100%}
+.vorschau canvas{width:100%;height:100%;display:block}
+.looks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.look{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--tinte2);flex:0 0 auto}
+.look canvas{width:58px;height:103px;border-radius:10px;border:2px solid transparent;object-fit:cover}
+.look[aria-pressed="true"] canvas{border-color:var(--mauve)}
+.look[aria-pressed="true"]{color:var(--tinte)}
+
+/* Blatt von unten */
+.huelle{position:fixed;inset:0;background:rgba(31,29,33,.45);display:flex;align-items:flex-end;justify-content:center;z-index:30;animation:blenden .2s}
+.blatt{background:var(--weiss);width:100%;max-width:480px;max-height:88%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;animation:hoch .26s cubic-bezier(.2,.9,.3,1)}
+.blatt .griff{width:38px;height:4px;border-radius:2px;background:var(--linie);margin:8px auto 2px}
+.blatt .titel{text-align:center;font-weight:800;font-size:15px;padding:6px 0 10px;border-bottom:1px solid var(--linie)}
+.blatt .rumpf{overflow-y:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));flex:1}
+.blatt .fuss{border-top:1px solid var(--linie);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.kommentar{display:flex;gap:10px;padding:8px 0}
+.kommentar .text{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.freundeReihe{display:flex;gap:14px;overflow-x:auto;padding:4px 0 8px}
+.freundeReihe button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;flex:none;width:64px}
+.freundeReihe button span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.freundeReihe button[aria-pressed="true"] .pbild{box-shadow:0 0 0 3px var(--mauve)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tinte);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:40;animation:hoch .22s;max-width:90%;text-align:center}
+
+/* Effekte vom Doodle-Blatt: Comic-Explosionen, Kreise/Blasen, fliegendes Maskottchen */
+.effekt{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%)}
+.effekt .zacke{animation:zacke .7s cubic-bezier(.2,1.4,.4,1) forwards}
+.effekt .wort{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:var(--wg,18px);color:#fff;letter-spacing:.02em;text-shadow:0 2px 0 rgba(60,60,60,.25);animation:zacke .7s cubic-bezier(.2,1.4,.4,1) forwards;transform:rotate(-8deg)}
+.plus1{position:fixed;z-index:61;pointer-events:none;font-weight:900;font-size:18px;color:var(--mauve);text-shadow:0 1px 2px rgba(255,255,255,.8);animation:aufsteigen1 .9s ease-out forwards;transform:translate(-50%,-50%)}
+.welle{position:fixed;z-index:59;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--mauve);animation:welle .55s ease-out forwards}
+.welle.zwei{animation-delay:.09s;opacity:0;border-color:var(--mauve-h)}
+.blasenfeld{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blasenfeld span{position:absolute;bottom:-60px;border-radius:50%;animation:blase linear infinite}
+.blasenfeld span.ring{background:none!important;border:3px solid var(--mauve-h)}
+.ueber-blasen{position:relative;z-index:1}
+.flieger{position:fixed;z-index:62;pointer-events:none;left:0;top:0;animation:flug 3.2s cubic-bezier(.45,.05,.55,.95) forwards}
+.flieger .sprech{position:absolute;left:78px;top:-6px;background:var(--weiss);color:var(--tinte);font-weight:800;font-size:14px;padding:8px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 14px rgba(60,60,60,.18);animation:sprech 3.2s ease forwards}
+.schwebt{animation:schweben 3s ease-in-out infinite}
+.dreht{animation:drehen 1.4s ease-in-out infinite}
+.tabwechsel{animation:tabwechsel .25s ease-out}
+.feuer-knall{display:inline-block;animation:hupf .5s cubic-bezier(.3,1.8,.5,1) 2}
+@keyframes zacke{0%{transform:scale(0) rotate(-40deg);opacity:0}35%{transform:scale(1.15) rotate(6deg);opacity:1}70%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(1.25) rotate(4deg);opacity:0}}
+@keyframes aufsteigen1{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-160%) scale(1.3)}}
+@keyframes welle{from{transform:scale(.4);opacity:.9}to{transform:scale(5);opacity:0}}
+@keyframes blase{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-55vh) translateX(14px)}100%{transform:translateY(-110vh) translateX(-10px)}}
+@keyframes flug{0%{transform:translate(-120px,72vh) rotate(-20deg)}30%{transform:translate(28vw,40vh) rotate(8deg)}55%{transform:translate(38vw,36vh) rotate(-6deg)}80%{transform:translate(60vw,30vh) rotate(10deg)}100%{transform:translate(110vw,-140px) rotate(30deg)}}
+@keyframes sprech{0%,25%{opacity:0;transform:scale(.5)}35%,75%{opacity:1;transform:scale(1)}85%,100%{opacity:0}}
+@keyframes schweben{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes drehen{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes tabwechsel{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lader{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:drehen .8s linear infinite}
+.ende{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center;color:#fff;background:var(--feed)}
+.ende .leise{color:#CFCBD2}
+.wer-wahl{display:flex;background:var(--grau1);border-radius:10px;padding:3px}
+.wer-wahl button{flex:1;min-height:40px;border-radius:8px;font-weight:700;font-size:14px;color:var(--tinte2)}
+.wer-wahl button[aria-pressed="true"]{background:var(--weiss);color:var(--tinte);box-shadow:0 1px 3px rgba(60,60,60,.12)}
+@keyframes blenden{from{opacity:0}}
+@keyframes hoch{from{transform:translateY(30px);opacity:0}}
+@keyframes aufklappen{from{transform:scale(.6);opacity:0}}
+@keyframes knall{0%{transform:translate(-50%,-50%) scale(.3) rotate(-15deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(5deg);opacity:1}70%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}100%{transform:translate(-50%,-90%) scale(.9);opacity:0}}
+@keyframes hupf{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.hupf{animation:hupf .32s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app">
+  <header class="kopfz" id="kopf"></header>
+  <main id="inhalt" tabindex="-1"></main>
+  <nav id="nav" aria-label="Hauptmenü"></nav>
+</div>
+
+<script src="mensch-lib.js"></script>
+<script>
+(() => {
+const { mensch, OPT, NAMEN, GRUPPEN, FARBTEILE, KOPFTEILE, gueltig, zufall } = window.MENSCH;
+const KATEGORIEN = ['Alltag','Freunde','Funny','Memes','Fashion','Art','Fitness','Food','Gaming','Musik','Party','Natur','Tiere','Sport','Schule','Reisen','Beauty','Autos','Tech','Foto'];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Logo: umgedrehter Stern, obere Spitzen verbunden. eckig = spitze Ecken (neue Variante)
+function logo(size, farbe = '#B37BA4', eckig = true) {
+  const R = 74, cx = 100, cy = 104, pts = [];
+  for (let i = 0; i < 10; i++) { const a = ((90 + i * 36) * Math.PI) / 180, r = i % 2 ? R * 0.42 : R; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r].map((v) => v.toFixed(1))); }
+  const rund = eckig ? '' : ` stroke="${farbe}" stroke-width="${R * 0.16}" stroke-linejoin="round"`;
+  return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" aria-hidden="true"><polygon points="${pts[4]} ${pts[5]} ${pts[6]}" fill="${farbe}"${rund}/><polygon points="${pts.join(' ')}" fill="${farbe}"${rund}/></svg>`;
+}
+// Comic-Explosion (Zacken-Form vom Doodle-Blatt)
+function zacke(size, farbe, n = 12, tief = 0.62) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 50 * tief + (i % 4 === 1 ? 4 : 0) : 50; pts.push((50 + Math.cos(a) * r).toFixed(1) + ',' + (50 + Math.sin(a) * r).toFixed(1)); }
+  return `<svg class="zacke" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="${farbe}" stroke="${farbe}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+}
+// Maskottchen: kleiner Geister-Stern mit Gefühlen
+function maskottchen(size, laune = 'froh') {
+  const T = '#3C3C3C', g = {
+    froh: `<ellipse cx="86" cy="98" rx="7" ry="10" fill="${T}"/><ellipse cx="114" cy="98" rx="7" ry="10" fill="${T}"/><circle cx="88" cy="94" r="2.6" fill="#fff"/><circle cx="116" cy="94" r="2.6" fill="#fff"/><path d="M92 114 q8 8 16 0" stroke="${T}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+    jubel: `<path d="M78 100 q8 -10 16 0 M106 100 q8 -10 16 0" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M90 110 q10 14 20 0Z" fill="${T}"/>`,
+    wow: `<circle cx="86" cy="98" r="9" fill="${T}"/><circle cx="114" cy="98" r="9" fill="${T}"/><circle cx="89" cy="94" r="3" fill="#fff"/><circle cx="117" cy="94" r="3" fill="#fff"/><ellipse cx="100" cy="117" rx="5" ry="6" fill="${T}"/>`,
+    zwinker: `<path d="M79 99 q7 -8 14 0" stroke="${T}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="114" cy="98" rx="7" ry="10" fill="${T}"/><circle cx="116" cy="94" r="2.6" fill="#fff"/><path d="M92 113 q8 9 16 0" stroke="${T}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+    traurig: `<ellipse cx="86" cy="101" rx="6" ry="8" fill="${T}"/><ellipse cx="114" cy="101" rx="6" ry="8" fill="${T}"/><path d="M92 118 q8 -7 16 0" stroke="${T}" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="112" rx="3" ry="5" fill="#8FDCF3"/>`,
+  }[laune] || '';
+  const stern = logo(size, '#B37BA4', false).replace('viewBox="0 0 200 200"', 'viewBox="0 0 200 230"').replace(`height="${size}"`, `height="${size * 1.15}"`);
+  const schweif = '<path d="M76 168 q8 30 -4 52 q14 -8 22 -24 q4 20 14 30 q2 -18 -4 -36 q14 10 26 6 q-12 -10 -16 -28Z" fill="#D99AC5" opacity=".7"/>';
+  return stern.replace('<polygon', schweif + '<polygon').replace('</svg>', `<ellipse cx="75" cy="112" rx="9" ry="6" fill="#D99AC5"/><ellipse cx="125" cy="112" rx="9" ry="6" fill="#D99AC5"/>${g}</svg>`);
+}
+const bewegungAus = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function knall(x, y, { size = 110, farbe = '#B37BA4', wort = '', innen = '' } = {}) {
+  if (bewegungAus()) return;
+  const e = document.createElement('div'); e.className = 'effekt'; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.width = size + 'px'; e.style.height = size + 'px';
+  e.style.setProperty('--wg', Math.round(size / 5.5) + 'px');
+  e.innerHTML = zacke(size, farbe) + (wort ? `<div class="wort">${esc(wort)}</div>` : innen ? `<div class="wort">${innen}</div>` : '');
+  document.body.append(e); setTimeout(() => e.remove(), 800);
+}
+function plusEins(x, y, text = '+1') { if (bewegungAus()) return; const e = document.createElement('div'); e.className = 'plus1'; e.style.left = x + 'px'; e.style.top = y + 'px'; e.textContent = text; document.body.append(e); setTimeout(() => e.remove(), 950); }
+function mitte(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function flieg(text, laune = 'jubel') {
+  if (bewegungAus()) { toast(text); return; }
+  document.querySelector('.flieger')?.remove();
+  const e = document.createElement('div'); e.className = 'flieger';
+  e.innerHTML = `${maskottchen(76, laune)}<div class="sprech">${esc(text)}</div>`;
+  document.body.append(e); setTimeout(() => e.remove(), 3300);
+}
+function feuerwerk(n = 5) { // mehrere Explosionen nacheinander
+  if (bewegungAus()) return;
+  const farben = ['#B37BA4', '#D99AC5', '#E5487A', '#FFC93C', '#14BDEB'];
+  for (let i = 0; i < n; i++) setTimeout(() => knall(innerWidth * (0.2 + Math.random() * 0.6), innerHeight * (0.2 + Math.random() * 0.45), { size: 60 + Math.random() * 70, farbe: farben[i % 5], innen: logo(28, '#fff') }), i * 140);
+}
+function blasen(n = 12) { // Kreise/Blasen als Gestaltungselement
+  const farben = ['#F3E6EF', '#E9C3DE', '#EEEAEF', '#D99AC5'];
+  return `<div class="blasenfeld" aria-hidden="true">${Array.from({ length: n }, (_, i) => { const g = 10 + Math.random() * 46; return `<span class="${i % 3 === 0 ? 'ring' : ''}" style="left:${Math.random() * 100}%;width:${g}px;height:${g}px;background:${farben[i % 4]};animation-duration:${9 + Math.random() * 10}s;animation-delay:-${Math.random() * 12}s;opacity:${0.5 + Math.random() * 0.4}"></span>`; }).join('')}</div>`;
+}
+document.addEventListener('pointerdown', (e) => { // Kreis-Welle bei jedem Tipp auf Knöpfe
+  if (bewegungAus()) return;
+  if (!e.target.closest('.knopf,.chip,.tab,.akt,.opt,.lupe,.zelle,.feedtabs button')) return;
+  for (const k of ['welle', 'welle zwei']) { const w = document.createElement('span'); w.className = k; w.style.left = e.clientX + 'px'; w.style.top = e.clientY + 'px'; document.body.append(w); setTimeout(() => w.remove(), 700); }
+}, { passive: true });
+const I = (d, extra = '') => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const ICON = {
+  home: I('<path d="M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/>'),
+  homeVoll: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/></svg>',
+  suche: I('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),
+  sucheVoll: I('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', 'stroke-width="3"'),
+  plus: I('<path d="M12 5v14M5 12h14"/>', 'stroke-width="3"'),
+  freunde: I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.8M18.2 14.6c1.9.9 3 2.7 3.3 5.4"/>'),
+  freundeVoll: I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.8M18.2 14.6c1.9.9 3 2.7 3.3 5.4"/>', 'stroke-width="3"'),
+  hoch: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3.6c.5 0 1 .2 1.3.6l6.5 8.1c.7.9.1 2.1-1 2.1h-3.5v5.2c0 .7-.6 1.3-1.3 1.3h-4c-.7 0-1.3-.6-1.3-1.3v-5.2H5.2c-1.1 0-1.7-1.2-1-2.1l6.5-8.1c.3-.4.8-.6 1.3-.6z"/></svg>',
+  kommentar: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3.5c5 0 9 3.4 9 7.7 0 4.2-4 7.7-9 7.7-.9 0-1.8-.1-2.6-.3L5 20.5c-.5.2-1-.2-.9-.7l.7-3.3C3.7 15.1 3 13.2 3 11.2 3 6.9 7 3.5 12 3.5z"/></svg>',
+  merken: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6.5 3h11c.8 0 1.5.7 1.5 1.5v15.6c0 .8-.9 1.3-1.6.8L12 17.3l-5.4 3.6c-.7.5-1.6 0-1.6-.8V4.5C5 3.7 5.7 3 6.5 3z"/></svg>',
+  senden: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21.2 3.3c.6-.2 1.1.4.9 1L16 20.6c-.2.6-1 .7-1.4.2l-3.3-4.6 5.8-7.4-7.6 5.6-4.7-3.1c-.5-.3-.4-1.1.2-1.3z"/></svg>',
+  mehr: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  raster: I('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>'),
+};
+const runterIcon = ICON.hoch.replace('<svg', '<svg style="transform:rotate(180deg)"');
+
+/* ---------- Zustand ---------- */
+const Z = {
+  db: null, ich: null, bereit: false, offline: false,
+  profile: {}, postsVon: {}, stimmenVon: {}, kommentareVon: {}, gesendetVon: {}, fotos: {},
+  tab: 'feed', feedArt: 'alle', kat: 'Alle', suche: '', profilVon: null, profilSeg: 'momente', offeneBeschreibung: null,
+  bau: null, entwurf: null,
+};
+const ich = () => Z.profile[Z.ich];
+const blockiert = (uid) => (ich()?.blockiert || []).includes(uid);
+const darfSehen = (p) => p.sichtbar !== 'freunde' || p.von === Z.ich || istFreund(p.von);
+const allePosts = () => Object.entries(Z.postsVon).flatMap(([uid, l]) => (l || []).map((p) => ({ ...p, von: uid }))).filter((p) => !blockiert(p.von) && Z.profile[p.von] && darfSehen(p));
+const postKey = (p) => p.von + '/' + p.id;
+function findePost(key) { const [von, id] = key.split('/'); const p = (Z.postsVon[von] || []).find((x) => x.id === id); return p && Z.profile[von] ? { ...p, von } : null; }
+function stimmen(id) { let hoch = 0, runter = 0; for (const v of Object.values(Z.stimmenVon)) { const x = v?.[id]; if (x === 1) hoch++; else if (x === -1) runter++; } return { hoch, runter }; }
+// Fairer Feed: offene "Hot"-Formel (erste Stimmen zählen am meisten, neue Posts bekommen Zeit-Bonus)
+function hot(p) { const { hoch, runter } = stimmen(p.id), s = hoch - runter; return Math.sign(s) * Math.log10(Math.max(Math.abs(s), 1)) + p.t / 1000 / 45000; }
+const kommentareZu = (key) => Object.entries(Z.kommentareVon).flatMap(([uid, l]) => (l || []).filter((k) => k.post === key).map((k) => ({ ...k, von: uid }))).filter((k) => Z.profile[k.von] && !blockiert(k.von)).sort((a, b) => a.t - b.t);
+const istFreund = (uid) => (ich()?.freunde || []).includes(uid) && (Z.profile[uid]?.freunde || []).includes(Z.ich);
+const freundeListe = () => Object.keys(Z.profile).filter((u) => u !== Z.ich && istFreund(u));
+const tagNr = (t) => Math.floor((t - new Date(t).getTimezoneOffset() * 60000) / 86400000);
+function streakVon(uid) { const tage = new Set((Z.postsVon[uid] || []).map((p) => tagNr(p.t))); let d = tagNr(Date.now()); if (!tage.has(d)) d--; let n = 0; while (tage.has(d)) { n++; d--; } return n; }
+function zeitText(t) {
+  const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'gerade eben'; if (m < 60) return `vor ${m} Min.`;
+  const h = Math.round(m / 60); if (h < 24) return `vor ${h} Std.`; const d = Math.round(h / 24); if (d === 1) return 'gestern'; if (d < 7) return `vor ${d} Tagen`;
+  return new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+}
+const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const figur = (uid) => Z.profile[uid]?.figur;
+const pbild = (uid, size) => `<span class="pbild" style="width:${size}px;height:${size}px">${mensch(figur(uid), size, { rund: '#F3E6EF' })}</span>`;
+function toast(t) { document.querySelector('.toast')?.remove(); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2200); }
+
+/* ---------- Speichern: pro Dokument eine Schreibaktion gleichzeitig ---------- */
+const schreibt = {};
+function schreibe(pfad, daten) {
+  if (!Z.db) return Promise.resolve();
+  const s = schreibt[pfad] || (schreibt[pfad] = { laeuft: null, naechste: null });
+  s.naechste = daten;
+  if (!s.laeuft) s.laeuft = (async () => {
+    while (s.naechste) { const d = s.naechste; s.naechste = null; try { await Z.db.doc(pfad).set(d); } catch (e) { toast(e?.code === 'not_granted' ? 'Du kannst hier nur zuschauen.' : 'Speichern hat nicht geklappt.'); } }
+    s.laeuft = null;
+  })();
+  return s.laeuft;
+}
+const profilSpeichern = (neu) => { Z.profile[Z.ich] = neu; return schreibe('profile/' + Z.ich, neu); };
+const postsSpeichern = (liste) => { Z.postsVon[Z.ich] = liste; return schreibe('posts/' + Z.ich, { liste }); };
+const stimmenSpeichern = (v) => { Z.stimmenVon[Z.ich] = v; return schreibe('stimmen/' + Z.ich, { v }); };
+const kommentareSpeichern = (liste) => { Z.kommentareVon[Z.ich] = liste; return schreibe('kommentare/' + Z.ich, { liste }); };
+const gesendetSpeichern = (liste) => { Z.gesendetVon[Z.ich] = liste; return schreibe('gesendet/' + Z.ich, { liste }); };
+
+/* ---------- Fotos ---------- */
+async function fotoLaden(p) {
+  const k = postKey(p); if (Z.fotos[k] || !Z.db) return;
+  Z.fotos[k] = 'lädt';
+  try { const s = await Z.db.doc(`fotos/${p.von}/b/${p.id}`).get(); Z.fotos[k] = s.exists ? s.data().d : 'fehlt'; } catch { Z.fotos[k] = 'fehlt'; }
+  document.querySelectorAll(`[data-foto="${CSS.escape(k)}"]`).forEach(fotoEinsetzen);
+}
+function fotoEinsetzen(el) {
+  const d = Z.fotos[el.dataset.foto];
+  if (d && d.startsWith('data:image/')) { if (el.querySelector('img')) return; el.querySelector('.lade')?.remove(); const img = new Image(); img.alt = el.dataset.alt || 'Foto'; img.src = d; img.draggable = false; el.prepend(img); }
+  else if (d === 'fehlt') { const l = el.querySelector('.lade'); if (l) l.textContent = 'Foto nicht verfügbar'; }
+}
+function fotoBox(p, klasse, extra = '') {
+  const k = postKey(p);
+  setTimeout(() => { document.querySelectorAll(`[data-foto="${CSS.escape(k)}"]`).forEach(fotoEinsetzen); fotoLaden(p); });
+  return `<div class="${klasse}" data-foto="${esc(k)}" data-alt="Moment von @${esc(Z.profile[p.von]?.name)}"><div class="lade">${logo(34, '#5A565E')}</div>${extra}</div>`;
+}
+
+/* ---------- Kopf und Navigation ---------- */
+function kopfZeichnen() {
+  const feed = Z.tab === 'feed' && !Z.profilVon && !Z.bau && ich();
+  $('#kopf').hidden = !!feed;
+  if (feed) return;
+  const st = ich() ? streakVon(Z.ich) : 0;
+  $('#kopf').innerHTML = `${logo(26)}<span class="marke">Talilulu</span>${ich() && !Z.bau ? `<span style="margin-left:auto;font-weight:700;font-size:14px" title="Tage am Stück mit einem Moment"><span class="${st ? 'feuer-knall' : ''}">🔥</span> ${st}</span>` : ''}`;
+}
+function navZeichnen() {
+  const n = $('#nav');
+  if (!ich() || Z.bau) { n.hidden = true; return; }
+  n.hidden = false;
+  const dunkel = Z.tab === 'feed' && !Z.profilVon; n.classList.toggle('dunkel', dunkel);
+  const t = (id, an, aus, name) => `<button class="tab" data-tab="${id}" aria-label="${name}" ${Z.tab === id && !Z.profilVon ? 'aria-current="page"' : ''}>${Z.tab === id && !Z.profilVon ? an : aus}</button>`;
+  n.innerHTML = t('feed', ICON.homeVoll, ICON.home, 'Feed') + t('entdecken', ICON.sucheVoll, ICON.suche, 'Entdecken') +
+    `<button class="tab" data-act="snap" aria-label="Moment snappen"><span class="plus">${ICON.plus}</span></button>` +
+    t('freunde', ICON.freundeVoll, ICON.freunde, 'Freunde').replace('</button>', neuigkeiten() ? `<span class="punkt">${neuigkeiten()}</span></button>` : '</button>') +
+    `<button class="tab" data-tab="ich" aria-label="Profil" ${Z.tab === 'ich' && !Z.profilVon ? 'aria-current="page"' : ''}><span class="pb">${pbild(Z.ich, 28)}</span></button>`;
+}
+
+// Neuigkeiten für den Punkt am Freunde-Tab: offene Anfragen + an mich gesendete Momente seit dem letzten Besuch
+function neuigkeiten() {
+  const me = ich(); if (!me) return 0;
+  const anfragen = Object.keys(Z.profile).filter((u) => u !== Z.ich && !blockiert(u) && (Z.profile[u].freunde || []).includes(Z.ich) && !(me.freunde || []).includes(u)).length;
+  const gesehen = me.gesehenBis || 0;
+  const neu = Object.entries(Z.gesendetVon).reduce((n, [von, l]) => n + (l || []).filter((x) => x.an === Z.ich && x.t > gesehen && !blockiert(von)).length, 0);
+  return anfragen + neu;
+}
+/* ---------- Feed (TikTok) ---------- */
+function slide(p, gesperrt) {
+  const pr = Z.profile[p.von], key = postKey(p), { hoch } = stimmen(p.id), mein = Z.stimmenVon[Z.ich]?.[p.id] || 0;
+  const gemerkt = (ich().gespeichert || []).includes(key), komm = kommentareZu(key).length;
+  const eigen = p.von === Z.ich, freund = istFreund(p.von), angefragt = (ich().freunde || []).includes(p.von);
+  const schloss = gesperrt ? `<div class="schloss">${logo(46, '#FFFFFF')}<span>Snap deinen Moment von heute,<br>dann siehst du den von @${esc(pr.name)}.</span><button class="knopf auto" data-act="snap">Jetzt snappen</button></div>` : '';
+  const kurzText = p.text || (p.kat || []).join(' · ');
+  return `<section class="slide${gesperrt ? ' gesperrt' : ''}" data-post="${esc(key)}" aria-label="Moment von @${esc(pr.name)}">
+    ${fotoBox(p, 'bild')}${schloss}
+    ${gesperrt ? '' : `<div class="leiste">
+      <div class="ersteller"><button data-act="profil" data-uid="${esc(p.von)}" aria-label="Profil von @${esc(pr.name)}"><span class="rund">${mensch(figur(p.von), 50, { rund: '#F3E6EF' })}</span></button>${!eigen && !freund && !angefragt ? `<button class="folg" data-act="adden" data-uid="${esc(p.von)}" aria-label="@${esc(pr.name)} adden">+</button>` : ''}</div>
+      <button class="akt hoch" data-act="vote" data-v="1" aria-pressed="${mein === 1}" aria-label="Upvote">${ICON.hoch}<span class="vzahl">${hoch}</span></button>
+      <button class="akt runter" data-act="vote" data-v="-1" aria-pressed="${mein === -1}" aria-label="Downvote">${runterIcon}<span>Down</span></button>
+      <button class="akt" data-act="kommentare" aria-label="Kommentare">${ICON.kommentar}<span>${komm}</span></button>
+      <button class="akt merk" data-act="merken" aria-pressed="${gemerkt}" aria-label="Speichern">${ICON.merken}<span>Merken</span></button>
+      <button class="akt" data-act="senden" aria-label="Senden">${ICON.senden}<span>Senden</span></button>
+    </div>
+    <div class="unten-links">
+      <button class="lupe" data-act="beschreibung" aria-label="Beschreibung öffnen" aria-expanded="${Z.offeneBeschreibung === key}">${ICON.suche}</button>
+      <div class="kurz"><div class="name">@${esc(pr.name)}</div><div class="zeile">${esc(kurzText)}</div></div>
+    </div>
+    ${Z.offeneBeschreibung === key ? beschreibung(p) : ''}`}
+  </section>`;
+}
+function beschreibung(p) {
+  const pr = Z.profile[p.von];
+  return `<div class="beschreibung" role="region" aria-label="Beschreibung"><div class="reihe" style="justify-content:space-between"><b>@${esc(pr.name)}</b><span style="font-size:12px;opacity:.8">${zeitText(p.t)}</span></div>
+    ${p.text ? `<div style="margin-top:6px;overflow-wrap:anywhere">${esc(p.text)}</div>` : ''}
+    <div class="kats">${(p.kat || []).map((k) => `<button data-act="kat" data-kat="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+    <div style="margin-top:8px"><button data-act="optionen" style="font-size:12px;opacity:.85;text-decoration:underline">Melden, blockieren, löschen</button></div></div>`;
+}
+function feedSeite() {
+  let liste = allePosts();
+  const heute = (Z.postsVon[Z.ich] || []).some((p) => tagNr(p.t) === tagNr(Date.now()));
+  if (Z.feedArt === 'freunde') liste = liste.filter((p) => istFreund(p.von) || p.von === Z.ich).sort((a, b) => b.t - a.t);
+  else liste.sort((a, b) => hot(b) - hot(a));
+  const tabs = `<div class="feedtabs" role="group" aria-label="Feed wählen"><button data-act="feedArt" data-art="freunde" aria-pressed="${Z.feedArt === 'freunde'}">Freunde</button><button data-act="feedArt" data-art="alle" aria-pressed="${Z.feedArt === 'alle'}">Für dich</button></div>`;
+  if (!liste.length) {
+    const fr = Z.feedArt === 'freunde';
+    return tabs + `<div class="leerfeed"><div class="schwebt">${maskottchen(90, fr ? 'traurig' : 'wow')}</div><h2>${fr ? 'Noch keine Momente von Freunden' : 'Hier ist es noch ruhig'}</h2><p class="leise">${fr ? 'Adde Freunde mit ihrem Usernamen. Ihre Momente landen dann hier.' : 'Sei der erste Moment in Talilulu. Er muss nicht perfekt sein, nur echt.'}</p>
+      <button class="knopf auto" ${fr ? 'data-tab="freunde"' : 'data-act="snap"'}>${fr ? 'Freunde finden' : 'Moment snappen'}</button></div>`;
+  }
+  // Natürliches Ende statt endlosem Scrollen (Jugendschutz, EU): erst die Momente der letzten 3 Tage, dann "Alles gesehen"
+  const grenze = Date.now() - 3 * 86400000, neu = liste.filter((p) => p.t >= grenze), alt = liste.filter((p) => p.t < grenze);
+  const zeigen = Z.feedMehr ? liste : (neu.length ? neu : liste.slice(0, 10));
+  const ende = `<section class="ende" aria-label="Ende des Feeds"><div class="schwebt">${maskottchen(84, 'zwinker')}</div><h2>Du hast alles gesehen</h2><p class="leise">Das waren alle neuen Momente. Zeit fürs echte Leben, oder snap deinen eigenen.</p><button class="knopf auto" data-act="snap">Moment snappen</button>${!Z.feedMehr && alt.length && neu.length ? `<button class="knopf grau auto" data-act="feedMehr">Ältere Momente (${alt.length})</button>` : ''}</section>`;
+  return tabs + zeigen.slice(0, 80).map((p) => slide(p, Z.feedArt === 'freunde' && !heute && p.von !== Z.ich && tagNr(p.t) === tagNr(Date.now()))).join('') + ende;
+}
+
+/* ---------- Entdecken ---------- */
+const zelle = (p) => `<button class="zelle" data-act="oeffnen" data-key="${esc(postKey(p))}" aria-label="Moment von @${esc(Z.profile[p.von].name)} öffnen">${fotoBox(p, 'zelle', `<span class="zahl">${ICON.hoch}${stimmen(p.id).hoch}</span>`).replace('<div class="zelle"', '<div class="zelle" style="position:absolute;inset:0;aspect-ratio:auto"')}</button>`;
+function entdeckenSeite() {
+  const q = Z.suche.trim().toLowerCase().replace(/^@/, '');
+  let liste = allePosts();
+  if (Z.kat !== 'Alle') liste = liste.filter((p) => (p.kat || []).includes(Z.kat));
+  if (q) liste = liste.filter((p) => (p.text || '').toLowerCase().includes(q) || (p.kat || []).some((k) => k.toLowerCase().includes(q)) || (Z.profile[p.von]?.name || '').includes(q));
+  liste.sort((a, b) => hot(b) - hot(a));
+  const leute = q ? Object.keys(Z.profile).filter((u) => u !== Z.ich && !blockiert(u) && Z.profile[u].name.includes(q)).slice(0, 5) : [];
+  const zaehl = {}; allePosts().forEach((p) => (p.kat || []).forEach((k) => (zaehl[k] = (zaehl[k] || 0) + 1)));
+  return `<div class="stapel">
+    <label class="suchleiste">${ICON.suche}<input id="suche" type="text" inputmode="search" enterkeyhint="search" placeholder="Momente, Kategorien oder Leute" value="${esc(Z.suche)}" autocomplete="off" aria-label="Suchen"></label>
+    <div class="katreihe" aria-label="Kategorien">${['Alle', ...[...KATEGORIEN].sort((a, b) => (zaehl[b] || 0) - (zaehl[a] || 0))].map((k) => `<button class="chip" data-act="kat" data-kat="${k}" aria-pressed="${Z.kat === k}">${k}${zaehl[k] ? ` <span style="opacity:.55">${zaehl[k]}</span>` : ''}</button>`).join('')}</div>
+    ${leute.length ? `<div><div class="label">Leute</div>${leute.map((u) => personZeile(u)).join('')}</div>` : ''}
+    ${liste.length ? `<div class="raster" style="margin:0 -16px">${liste.slice(0, 90).map(zelle).join('')}</div>`
+      : `<div style="text-align:center;padding:30px 10px" class="stapel">${logo(48, '#E6E1E6')}<h3>${Z.kat === 'Alle' ? 'Noch nichts zu entdecken' : `Noch nichts in ${esc(Z.kat)}`}</h3><p class="leise">Snap einen Moment und wähle diese Kategorie, dann bist du hier ganz oben.</p></div>`}
+  </div>`;
+}
+
+/* ---------- Freunde ---------- */
+function freundKnopf(uid) {
+  const habe = (ich().freunde || []).includes(uid), hatMich = (Z.profile[uid]?.freunde || []).includes(Z.ich);
+  if (habe && hatMich) return '<button class="knopf grau auto" disabled style="opacity:1">Freunde</button>';
+  if (habe) return `<button class="knopf grau auto" data-act="entfernen" data-uid="${esc(uid)}">Angefragt</button>`;
+  return `<button class="knopf auto" data-act="adden" data-uid="${esc(uid)}">${hatMich ? 'Annehmen' : 'Adden'}</button>`;
+}
+function personZeile(uid, knopf = true) {
+  const pr = Z.profile[uid]; if (!pr) return '';
+  return `<div class="person"><button data-act="profil" data-uid="${esc(uid)}" aria-label="Profil öffnen">${pbild(uid, 46)}</button>
+    <div class="wer"><div style="font-weight:700">${esc(pr.name)}</div><div class="leise" style="font-size:13px">${esc(pr.bio || '')}</div></div>${knopf ? freundKnopf(uid) : ''}</div>`;
+}
+function freundeSeite() {
+  const alle = Object.keys(Z.profile).filter((u) => u !== Z.ich && !blockiert(u)), me = ich();
+  const freunde = alle.filter(istFreund);
+  const anfragen = alle.filter((u) => (Z.profile[u].freunde || []).includes(Z.ich) && !(me.freunde || []).includes(u));
+  const gesendet = alle.filter((u) => (me.freunde || []).includes(u) && !(Z.profile[u].freunde || []).includes(Z.ich));
+  const neu = alle.filter((u) => !freunde.includes(u) && !anfragen.includes(u) && !gesendet.includes(u)).slice(0, 8);
+  const anMich = Object.entries(Z.gesendetVon).flatMap(([von, l]) => (l || []).filter((x) => x.an === Z.ich).map((x) => ({ ...x, von }))).filter((x) => Z.profile[x.von] && !blockiert(x.von) && findePost(x.post)).sort((a, b) => b.t - a.t).slice(0, 12);
+  return `<div class="stapel">
+    <form id="addForm" class="stapel" autocomplete="off">
+      <div class="reihe"><input class="feld" id="addName" placeholder="Username eingeben" autocapitalize="none" spellcheck="false" aria-label="Username zum Adden"><button class="knopf auto" type="submit">Adden</button></div>
+      <div id="addTreffer"></div>
+      <p class="leise" style="font-size:13px">Dein Username: <b>${esc(me.name)}</b>. Schick ihn deinen Freunden.</p>
+    </form>
+    ${anMich.length ? `<div><h3>An dich gesendet</h3>${anMich.map((x) => `<button class="person" style="width:100%;text-align:left" data-act="oeffnen" data-key="${esc(x.post)}">${pbild(x.von, 46)}<div class="wer"><div><b>${esc(Z.profile[x.von].name)}</b> hat dir einen Moment geschickt</div><div class="klein">${zeitText(x.t)}</div></div></button>`).join('')}</div>` : ''}
+    ${anfragen.length ? `<div><h3>Anfragen (${anfragen.length})</h3>${anfragen.map((u) => personZeile(u)).join('')}</div>` : ''}
+    <div><h3>Deine Freunde (${freunde.length})</h3>${freunde.length ? freunde.map((u) => personZeile(u)).join('') : '<p class="leise" style="padding:8px 0">Noch niemand. Adde jemanden oben.</p>'}</div>
+    ${gesendet.length ? `<div><h3>Gesendet</h3>${gesendet.map((u) => personZeile(u)).join('')}</div>` : ''}
+    ${neu.length ? `<div><h3>Schon in Talilulu</h3>${neu.map((u) => personZeile(u)).join('')}</div>` : ''}
+  </div>`;
+}
+
+/* ---------- Profil ---------- */
+function profilSeite(uid) {
+  const pr = Z.profile[uid]; if (!pr) return '<p class="leise">Profil nicht gefunden.</p>';
+  const eigen = uid === Z.ich, posts = (Z.postsVon[uid] || []).map((p) => ({ ...p, von: uid })).filter(darfSehen).sort((a, b) => b.t - a.t);
+  const fz = Object.keys(Z.profile).filter((u) => u !== uid && (pr.freunde || []).includes(u) && (Z.profile[u].freunde || []).includes(uid)).length;
+  const ups = posts.reduce((n, p) => n + stimmen(p.id).hoch, 0);
+  let liste = posts;
+  if (eigen && Z.profilSeg === 'gespeichert') liste = (pr.gespeichert || []).map(findePost).filter(Boolean);
+  // Wie "Friendmoji": Bei Freunden stehen beide Figuren zusammen
+  const zusammen = !eigen && istFreund(uid) ? `<div class="zusammen">${mensch(figur(Z.ich), 120, { schatten: false })}<span style="margin:0 -18px">${mensch(pr.figur, 120, { schatten: false })}</span></div><p class="klein" style="text-align:center;margin:-4px 0 0">Ihr seid Freunde</p>` : '';
+  return `<div class="stapel">
+    ${!eigen ? '<button class="chip" data-act="zurueck" style="align-self:flex-start">‹ Zurück</button>' : ''}
+    <div class="profilkopf"><div class="figurbox">${mensch(pr.figur, 124)}</div>
+      <div class="zahlen"><div><b>${posts.length}</b><span>Momente</span></div><div><b>${fz}</b><span>Freunde</span></div><div><b>${ups}</b><span>Upvotes</span></div></div></div>
+    <div><div style="font-weight:800;font-size:16px">${esc(pr.name)} <span style="font-weight:600;font-size:14px">🔥 ${streakVon(uid)}</span></div>${pr.bio ? `<p class="leise" style="color:var(--tinte)">${esc(pr.bio)}</p>` : ''}</div>
+    ${eigen ? '<div class="reihe"><button class="knopf grau" data-act="profilBearbeiten">Profil bearbeiten</button><button class="knopf grau" data-act="figurBearbeiten">Charakter</button></div>'
+      : `<div class="reihe">${freundKnopf(uid).replace('auto', '')}<button class="knopf grau" data-act="blockieren" data-uid="${esc(uid)}">Blockieren</button></div>`}
+    ${zusammen}
+    ${eigen ? `<div class="segm" role="group" aria-label="Ansicht"><button data-act="profilSeg" data-seg="momente" aria-pressed="${Z.profilSeg === 'momente'}">Memories</button><button data-act="profilSeg" data-seg="gespeichert" aria-pressed="${Z.profilSeg === 'gespeichert'}">Gespeichert</button></div>` : '<div class="segm"><button aria-pressed="true">Memories</button></div>'}
+    ${liste.length ? `<div class="raster" style="margin:-12px -16px 0">${liste.map(zelle).join('')}</div>`
+      : `<div style="text-align:center;padding:24px" class="stapel"><p class="leise">${eigen ? (Z.profilSeg === 'gespeichert' ? 'Tippe im Feed auf Merken, dann landet der Moment hier.' : 'Jeder Moment, den du snappst, landet hier.') : 'Noch keine Momente.'}</p>${eigen && Z.profilSeg === 'momente' ? '<button class="knopf auto" style="align-self:center" data-act="snap">Ersten Moment snappen</button>' : ''}</div>`}
+  </div>`;
+}
+
+/* ---------- Charakter-Baukasten und Onboarding ---------- */
+function bauSeite() {
+  const b = Z.bau;
+  if (b.schritt === 0) return `${blasen(16)}<div class="stapel ueber-blasen" style="min-height:100%;justify-content:center;text-align:center">
+    <div style="align-self:center" class="schwebt">${maskottchen(96, 'jubel')}</div>
+    <h1 style="font-size:30px">Live in the moment(s)</h1>
+    <p class="leise">Pausenhof, Klassenfahrt, letzter Schultag: Handy raus, Moment festhalten, so wie er ist. Ein fairer Feed, in dem jeder die gleiche Chance hat.</p>
+    <div style="align-self:center;display:flex;margin:4px 0">${[zufall(), zufall(), zufall()].map((a, i) => `<span style="margin:0 -22px;${i === 1 ? 'transform:translateY(-8px)' : ''}">${mensch(a, 120, { schatten: false })}</span>`).join('')}</div>
+    <button class="knopf" data-act="weiter">Los geht's</button>
+    ${Z.offline ? '<p class="klein">Vorschau: Melde dich bei claude.ai an, um mitzumachen.</p>' : ''}</div>`;
+  if (b.schritt === 1) {
+    const g = GRUPPEN[b.gruppe];
+    return `<div class="stapel">
+      <div class="reihe"><h1 style="flex:1">${b.bearbeiten ? 'Dein Charakter' : 'Bau dich selbst'}</h1><button class="knopf grau auto" data-act="rueckgaengig" ${b.verlauf && b.verlauf.length ? '' : 'disabled'} aria-label="Rückgängig">↶</button><button class="knopf grau auto" data-act="zufall">Zufall</button></div>
+      ${b.bearbeiten ? '' : '<p class="leise" style="margin-top:-6px">Versuch, wie du auszusehen. So erkennen dich deine Freunde sofort.</p>'}
+      <div class="buehne"><div id="figurGross">${mensch(b.figur, 210)}</div></div>
+      <div class="label">Schnellstart: Vorlage wählen</div>
+      <div class="katreihe">${VORLAGEN.map((v, i) => `<button class="opt" style="flex:none;width:64px" data-act="vorlage" data-i="${i}" aria-label="Vorlage ${i + 1}">${mensch(v, 60, { rund: '#F6F4F7' })}</button>`).join('')}</div>
+      <div class="reiter" role="group" aria-label="Bereich">${GRUPPEN.map((x, i) => `<button data-act="gruppe" data-i="${i}" aria-pressed="${b.gruppe === i}">${x.name}</button>`).join('')}</div>
+      ${g.teile.map((teil) => `<div class="stapel" style="gap:8px"><div class="label">${NAMEN[teil]}</div><div class="optionen">${OPT[teil].map((v) => {
+        const neu = { ...b.figur, [teil]: v }, kopfTeil = KOPFTEILE.includes(teil) && !FARBTEILE[teil];
+        const inhalt = FARBTEILE[teil] ? `<span class="farbe" style="background:${FARBTEILE[teil][v]}"></span>` : mensch(neu, 64, kopfTeil ? { rund: '#F6F4F7' } : { schatten: false });
+        return `<button class="opt" data-act="wahl" data-teil="${teil}" data-wert="${v}" aria-pressed="${b.figur[teil] === v}" aria-label="${NAMEN[teil]}: ${v}">${inhalt}</button>`;
+      }).join('')}</div></div>`).join('')}
+      <button class="knopf" data-act="${b.bearbeiten ? 'figurFertig' : 'weiter'}">${b.bearbeiten ? 'Speichern' : 'Weiter'}</button>
+      ${b.bearbeiten ? '<button class="knopf grau" data-act="bauAbbrechen">Abbrechen</button>' : ''}</div>`;
+  }
+  const n = b.name || '', ok = /^[a-z0-9_.]{3,15}$/.test(n), vergeben = ok && Object.entries(Z.profile).some(([u, p]) => u !== Z.ich && p.name === n);
+  return `<form class="stapel" id="nameForm" autocomplete="off">
+    <div class="reihe">${b.bearbeiten ? '' : '<button type="button" class="chip" data-act="zurueckSchritt" aria-label="Zurück">‹</button>'}<h1>${b.bearbeiten ? 'Profil bearbeiten' : 'Wer bist du?'}</h1></div>
+    <div class="reihe" style="gap:14px"><div class="figurbox" style="width:90px;height:100px">${mensch(b.figur, 96)}</div><p class="leise" style="flex:1">So finden dich deine Freunde.</p></div>
+    <label class="label" for="nameFeld">Username</label>
+    <input class="feld" id="nameFeld" value="${esc(n)}" placeholder="z. B. raphi" maxlength="15" autocapitalize="none" spellcheck="false">
+    <p class="klein" style="margin:-6px 0 0">${!n ? '3 bis 15 Zeichen: Kleinbuchstaben, Zahlen, _ und .' : vergeben ? 'Den gibt es schon. Probier einen anderen.' : ok ? 'Passt.' : 'Nur Kleinbuchstaben, Zahlen, _ und . (3 bis 15 Zeichen)'}</p>
+    <label class="label" for="bioFeld">Bio (max. 40 Zeichen)</label>
+    <input class="feld" id="bioFeld" value="${esc(b.bio || '')}" placeholder="z. B. Design · Gym · Träume" maxlength="40">
+    ${b.bearbeiten ? '' : `<label class="reihe" style="gap:10px;align-items:flex-start"><input type="checkbox" id="altFeld" ${b.alt ? 'checked' : ''} style="width:20px;height:20px;accent-color:#B37BA4;flex:none;margin:0"><span class="leise">Ich bin mindestens 16 oder meine Eltern sind einverstanden.</span></label>`}
+    <button class="knopf" type="submit" ${!ok || vergeben || (!b.bearbeiten && !b.alt) || Z.offline ? 'disabled' : ''}>${b.bearbeiten ? 'Speichern' : 'Fertig'}</button>
+    ${b.bearbeiten ? '<button class="knopf grau" type="button" data-act="bauAbbrechen">Abbrechen</button>' : ''}
+    ${Z.offline ? '<p class="klein">Vorschau ohne Anmeldung: Speichern geht erst mit claude.ai-Anmeldung.</p>' : ''}</form>`;
+}
+
+/* ---------- Snappen: Foto, Look, Kategorien ---------- */
+const W = 600, H = 1066; // 9:16
+const clamp = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);
+function korn(px, staerke) { for (let i = 0; i < px.length; i += 4) { const n = (Math.random() - 0.5) * staerke; px[i] += n; px[i + 1] += n; px[i + 2] += n; } }
+function vignette(px, w, h, staerke) { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x / w - 0.5, dy = y / h - 0.5, v = 1 - Math.min(0.6, (dx * dx + dy * dy) * staerke), i = (y * w + x) * 4; px[i] *= v; px[i + 1] *= v; px[i + 2] *= v; } }
+// Looks nach echten Film-Rezepten: angehobene Schwarztöne, Split-Toning, Korn, Vignette
+const LOOKS = {
+  Normal: null,
+  Vintage: (px, w, h) => {
+    for (let i = 0; i < px.length; i += 4) {
+      let r = px[i], g = px[i + 1], b = px[i + 2]; const y = (0.3 * r + 0.59 * g + 0.11 * b) / 255;
+      r = y * 255 + (r - y * 255) * 0.72; g = y * 255 + (g - y * 255) * 0.72; b = y * 255 + (b - y * 255) * 0.72; // weniger Sättigung
+      const s = 1 - y; r += s * -6 + y * 18; g += s * 8 + y * 8; b += s * 14 - y * 16; // Schatten petrol, Lichter warm
+      px[i] = 34 + r * 0.8; px[i + 1] = 28 + g * 0.8; px[i + 2] = 24 + b * 0.76; // verblasste Schwarztöne, weiche Lichter
+    }
+    korn(px, 26); vignette(px, w, h, 1.1);
+  },
+  Film: (px) => { // warm wie Portra
+    for (let i = 0; i < px.length; i += 4) { px[i] = 14 + px[i] * 0.94 + 10; px[i + 1] = 10 + px[i + 1] * 0.92 + 4; px[i + 2] = 10 + px[i + 2] * 0.86; }
+    korn(px, 14);
+  },
+  'S/W': (px, w, h) => { for (let i = 0; i < px.length; i += 4) { let y = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; y = (y - 128) * 1.25 + 128; px[i] = px[i + 1] = px[i + 2] = y; } korn(px, 22); vignette(px, w, h, 0.8); },
+  Lulu: (px) => { for (let i = 0; i < px.length; i += 4) { const y = (0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]) / 255; px[i] = px[i] * 0.55 + (0x72 + y * (0xFF - 0x72)) * 0.45; px[i + 1] = px[i + 1] * 0.55 + (0x45 + y * (0xEE - 0x45)) * 0.45; px[i + 2] = px[i + 2] * 0.55 + (0x6E + y * (0xF8 - 0x6E)) * 0.45; } },
+  Kühl: (px) => { for (let i = 0; i < px.length; i += 4) { px[i] = px[i] * 0.9; px[i + 1] = px[i + 1] * 0.98 + 4; px[i + 2] = px[i + 2] * 1.06 + 12; } },
+};
+function lookAnwenden(quelle, ziel, look) {
+  const ctx = ziel.getContext('2d'); ctx.drawImage(quelle, 0, 0, ziel.width, ziel.height);
+  const f = LOOKS[look]; if (!f) return;
+  const d = ctx.getImageData(0, 0, ziel.width, ziel.height); f(d.data, ziel.width, ziel.height);
+  for (let i = 0; i < d.data.length; i++) d.data[i] = clamp(d.data[i]);
+  ctx.putImageData(d, 0, 0);
+}
+function fotoWaehlen(datei) {
+  if (!datei || !datei.type.startsWith('image/')) { toast('Das war kein Foto.'); return; }
+  const url = URL.createObjectURL(datei), img = new Image();
+  img.onload = () => {
+    const basis = document.createElement('canvas'); basis.width = W; basis.height = H;
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+    basis.getContext('2d').drawImage(img, (W - w) / 2, (H - h) / 2, w, h); URL.revokeObjectURL(url);
+    Z.entwurf = { basis, look: 'Normal', kat: [], text: '', wer: 'freunde' }; snapZeichnen();
+  };
+  img.onerror = () => toast('Dieses Foto kann ich nicht öffnen. Probier ein JPG oder PNG.');
+  img.src = url;
+}
+function katReihenfolge() { const n = ich()?.katNutzung || {}; return [...KATEGORIEN].sort((a, b) => (n[b] || 0) - (n[a] || 0) || KATEGORIEN.indexOf(a) - KATEGORIEN.indexOf(b)); }
+function snapOeffnen() { if (Z.offline) { toast('Melde dich bei claude.ai an, um Momente zu posten.'); return; } Z.entwurf = null; snapZeichnen(); }
+function snapZeichnen() {
+  const e = Z.entwurf;
+  const rumpf = !e ? `<div class="stapel" style="text-align:center;padding:10px 0 4px">${logo(56)}<p class="leise">Schnell raus damit: Mach ein Foto oder nimm eins aus deiner Galerie. Es muss nicht perfekt sein, nur echt. Frag kurz, bevor du andere postest.</p>
+      <label class="knopf" for="fotoInput" tabindex="0">Foto aufnehmen oder wählen</label></div>`
+    : `<div class="stapel">
+      <div class="vorschau"><canvas id="snapBild" width="${W}" height="${H}" aria-label="Vorschau deines Fotos"></canvas></div>
+      <div class="looks" aria-label="Look wählen">${Object.keys(LOOKS).map((l) => `<button class="look" data-act="look" data-look="${l}" aria-pressed="${e.look === l}"><canvas width="116" height="206" data-mini="${l}"></canvas>${l}</button>`).join('')}</div>
+      <div class="reihe"><div class="label" style="flex:1">Kategorien (max. 5)</div><span class="klein">${e.kat.length} / 5</span></div>
+      <div class="wrap">${katReihenfolge().map((k) => `<button class="chip" data-act="snapKat" data-kat="${k}" aria-pressed="${e.kat.includes(k)}">${k}</button>`).join('')}</div>
+      <input class="feld" id="snapText" maxlength="120" placeholder="Beschreibung (optional)" value="${esc(e.text)}" aria-label="Beschreibung">
+      <div class="label">Wer sieht das?</div>
+      <div class="wer-wahl" role="group" aria-label="Wer sieht den Moment"><button data-act="wer" data-wer="freunde" aria-pressed="${e.wer === 'freunde'}">Nur Freunde</button><button data-act="wer" data-wer="alle" aria-pressed="${e.wer === 'alle'}">Für alle (Für dich)</button></div>
+    </div>`;
+  const fuss = e ? `<button class="knopf" data-act="posten" ${e.kat.length ? '' : 'disabled'}>${e.kat.length ? 'Posten' : 'Wähle mindestens 1 Kategorie'}</button>` : '';
+  blatt(e ? 'Neuer Moment' : 'Moment snappen', rumpf + '<input type="file" id="fotoInput" accept="image/*" capture="environment" hidden>', fuss);
+  $('#fotoInput').addEventListener('change', (ev) => fotoWaehlen(ev.target.files[0]));
+  if (e) {
+    lookAnwenden(e.basis, $('#snapBild'), e.look);
+    document.querySelectorAll('[data-mini]').forEach((c) => lookAnwenden(e.basis, c, c.dataset.mini));
+    $('#snapText').addEventListener('input', (ev) => (e.text = ev.target.value));
+  }
+}
+async function posten() {
+  const e = Z.entwurf; if (!e || !e.kat.length) return;
+  const k = document.querySelector('[data-act="posten"]'); k.disabled = true; k.innerHTML = '<span class="lader"></span>Wird gepostet';
+  const c = document.createElement('canvas'); c.width = W; c.height = H; lookAnwenden(e.basis, c, e.look);
+  let q = 0.74, d = c.toDataURL('image/jpeg', q);
+  while (d.length > 200000 && q > 0.3) { q -= 0.08; d = c.toDataURL('image/jpeg', q); }
+  const id = neueId();
+  try {
+    await Z.db.doc(`fotos/${Z.ich}/b/${id}`).set({ d }); Z.fotos[Z.ich + '/' + id] = d;
+    await postsSpeichern([...(Z.postsVon[Z.ich] || []), { id, t: Date.now(), kat: e.kat, text: e.text.trim().slice(0, 120), sichtbar: e.wer }]);
+    const pr = ich(), n = { ...(pr.katNutzung || {}) }; e.kat.forEach((x) => (n[x] = (n[x] || 0) + 1)); profilSpeichern({ ...pr, katNutzung: n });
+    Z.entwurf = null; blattZu(); Z.tab = 'feed'; Z.feedArt = 'alle'; Z.profilVon = null; zeichnen(); $('#inhalt').scrollTop = 0;
+    const st = streakVon(Z.ich);
+    knall(innerWidth / 2, innerHeight * 0.4, { size: 200, farbe: '#E5487A', wort: 'GEPOSTET!' }); setTimeout(() => feuerwerk(4), 250);
+    flieg(st > 1 ? `🔥 ${st} Tage am Stück!` : 'Live in the moment(s)!', st > 1 ? 'wow' : 'jubel');
+  } catch (err) { k.disabled = false; k.textContent = 'Posten'; toast('Posten hat nicht geklappt. Versuch es nochmal.'); }
+}
+
+/* ---------- Blätter: Kommentare, Senden, Optionen, Post ---------- */
+function blatt(titel, rumpf, fuss = '') {
+  let h = $('.huelle');
+  if (!h) { h = document.createElement('div'); h.className = 'huelle'; document.body.append(h); h.addEventListener('click', (e) => { if (e.target === h) blattZu(); else klick(e); }); }
+  h.innerHTML = `<div class="blatt" role="dialog" aria-modal="true" aria-label="${esc(titel)}"><div class="griff"></div><div class="titel">${esc(titel)}</div><div class="rumpf">${rumpf}</div>${fuss ? `<div class="fuss">${fuss}</div>` : ''}</div>`;
+}
+const blattZu = () => { $('.huelle')?.remove(); Z.offenesBlatt = null; };
+function kommentareBlatt(key) {
+  Z.offenesBlatt = { art: 'kommentare', key };
+  const liste = kommentareZu(key);
+  blatt(`${liste.length} Kommentare`, liste.length ? liste.map((k) => `<div class="kommentar"><button data-act="profil" data-uid="${esc(k.von)}" aria-label="Profil öffnen">${pbild(k.von, 34)}</button><div style="flex:1;min-width:0"><div class="klein"><b style="color:var(--tinte2)">${esc(Z.profile[k.von].name)}</b> · ${zeitText(k.t)}</div><div class="text">${esc(k.text)}</div></div>${k.von === Z.ich ? `<button class="klein" data-act="kommentarLoeschen" data-id="${esc(k.id)}" aria-label="Kommentar löschen">✕</button>` : ''}</div>`).join('') : '<p class="leise" style="text-align:center;padding:20px 0">Noch keine Kommentare. Sei der Erste.</p>',
+    `<form id="kommForm" class="reihe" autocomplete="off">${pbild(Z.ich, 32)}<input class="feld" id="kommFeld" maxlength="200" placeholder="Kommentar hinzufügen …" aria-label="Kommentar"><button class="knopf auto" type="submit">Senden</button></form>`);
+  $('#kommForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const t = $('#kommFeld').value.trim(); if (!t || Z.offline) return;
+    kommentareSpeichern([...(Z.kommentareVon[Z.ich] || []), { id: neueId(), post: key, text: t.slice(0, 200), t: Date.now() }].slice(-300));
+    kommentareBlatt(key); zahlAktualisieren(key); setTimeout(() => { const r = $('.blatt .rumpf'); if (r) r.scrollTop = r.scrollHeight; });
+  });
+  setTimeout(() => { const r = $('.blatt .rumpf'); if (r) r.scrollTop = r.scrollHeight; });
+}
+function sendenBlatt(key) {
+  const fr = freundeListe(); Z.offenesBlatt = { art: 'senden', key, an: [] };
+  blatt('Senden an', fr.length ? `<div class="freundeReihe">${fr.map((u) => `<button data-act="empfaenger" data-uid="${esc(u)}" aria-pressed="false">${pbild(u, 56)}<span>${esc(Z.profile[u].name)}</span></button>`).join('')}</div>` : '<p class="leise" style="text-align:center;padding:16px 0">Du hast noch keine Freunde zum Senden. Adde welche im Freunde-Tab.</p>',
+    fr.length ? '<button class="knopf" data-act="abschicken" disabled>Senden</button>' : '');
+}
+function optionenBlatt(key) {
+  const [von] = key.split('/'), eigen = von === Z.ich;
+  blatt('Optionen', `<div class="stapel">${eigen ? `<button class="knopf grau" data-act="loeschen" data-key="${esc(key)}">Moment löschen</button>`
+    : `<button class="knopf grau" data-act="melden" data-key="${esc(key)}">Moment melden</button><button class="knopf grau" data-act="blockieren" data-uid="${esc(von)}">${esc(Z.profile[von]?.name)} blockieren</button>`}</div>`);
+}
+function postBlatt(key) { // Einzelner Moment als Vollbild-Slide über allem
+  const p = findePost(key); if (!p) { toast('Dieser Moment ist nicht mehr da.'); return; }
+  Z.offenesBlatt = { art: 'post', key };
+  let h = $('.huelle'); if (!h) { h = document.createElement('div'); h.className = 'huelle'; document.body.append(h); h.addEventListener('click', (e) => { if (e.target === h) blattZu(); else klick(e); }); }
+  h.innerHTML = `<div style="position:relative;width:100%;max-width:480px;height:100%;background:var(--feed)">${slide(p, false)}<button data-act="schliessen" aria-label="Schließen" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;z-index:8;color:#fff;font-size:28px;text-shadow:0 1px 3px rgba(0,0,0,.5)">‹</button></div>`;
+  h.querySelector('.slide').style.height = '100%';
+}
+function zahlAktualisieren(key) {
+  document.querySelectorAll(`[data-post="${CSS.escape(key)}"]`).forEach((s) => {
+    const p = findePost(key); if (!p) return;
+    const { hoch } = stimmen(p.id), mein = Z.stimmenVon[Z.ich]?.[p.id] || 0;
+    const v = s.querySelector('.vzahl'); if (v) v.textContent = hoch;
+    s.querySelectorAll('[data-act="vote"]').forEach((b) => b.setAttribute('aria-pressed', String(mein === +b.dataset.v)));
+    const k = s.querySelector('[data-act="kommentare"] span'); if (k) k.textContent = kommentareZu(key).length;
+  });
+}
+function voten(key, v, nurHoch = false) {
+  if (Z.offline) return; const id = key.split('/')[1], alt = { ...(Z.stimmenVon[Z.ich] || {}) };
+  if (alt[id] === v) { if (nurHoch) return; delete alt[id]; } else alt[id] = v;
+  stimmenSpeichern(alt); zahlAktualisieren(key);
+}
+
+/* ---------- Zeichnen ---------- */
+function zeichnen() {
+  kopfZeichnen(); navZeichnen();
+  const m = $('#inhalt'), y = m.scrollTop;
+  const feed = ich() && !Z.bau && !Z.profilVon && Z.tab === 'feed';
+  m.classList.toggle('feedmodus', !!feed);
+  if (!Z.bereit) { m.innerHTML = `<div style="height:100%;display:grid;place-items:center"><div class="dreht">${logo(48)}</div></div>`; return; }
+  if (Z.bau) m.innerHTML = bauSeite();
+  else if (Z.profilVon) m.innerHTML = profilSeite(Z.profilVon);
+  else m.innerHTML = { feed: feedSeite, entdecken: entdeckenSeite, freunde: freundeSeite, ich: () => profilSeite(Z.ich) }[Z.tab]();
+  m.scrollTop = y;
+  if (Z.letzteSeite !== (Z.bau ? 'bau' + Z.bau.schritt : Z.profilVon || Z.tab)) { Z.letzteSeite = Z.bau ? 'bau' + Z.bau.schritt : Z.profilVon || Z.tab; if (!m.classList.contains('feedmodus')) { m.classList.remove('tabwechsel'); void m.offsetWidth; m.classList.add('tabwechsel'); } }
+  const s = $('#suche'); if (s) s.addEventListener('input', (e) => { Z.suche = e.target.value; const pos = e.target.selectionStart; zeichnen(); const n = $('#suche'); n.focus(); n.setSelectionRange(pos, pos); });
+  const nf = $('#nameForm'); if (nf) {
+    $('#nameFeld').addEventListener('input', (e) => { Z.bau.name = e.target.value.toLowerCase().replace(/\s/g, ''); const pos = Z.bau.name.length; zeichnen(); const n = $('#nameFeld'); n.focus(); n.setSelectionRange(pos, pos); });
+    $('#bioFeld').addEventListener('input', (e) => (Z.bau.bio = e.target.value));
+    $('#altFeld')?.addEventListener('change', (e) => { Z.bau.alt = e.target.checked; zeichnen(); });
+    nf.addEventListener('submit', (e) => { e.preventDefault(); bauFertig(); });
+  }
+  const af = $('#addForm'); if (af) {
+    const feld = $('#addName'), finde = () => { const n = feld.value.trim().toLowerCase().replace(/^@/, ''); return Object.keys(Z.profile).find((u) => u !== Z.ich && Z.profile[u].name === n); };
+    feld.addEventListener('input', () => { const u = finde(); $('#addTreffer').innerHTML = u ? personZeile(u) : feld.value.trim().length > 2 ? '<p class="leise">Niemand mit diesem Namen gefunden.</p>' : ''; });
+    af.addEventListener('submit', (e) => { e.preventDefault(); const u = finde(); if (u) adden(u); else toast('Diesen Username gibt es nicht.'); });
+  }
+}
+function bauFertig() {
+  const b = Z.bau, n = b.name;
+  if (!/^[a-z0-9_.]{3,15}$/.test(n) || Object.entries(Z.profile).some(([u, p]) => u !== Z.ich && p.name === n)) return;
+  const alt = ich() || {};
+  profilSpeichern({ ...alt, name: n, bio: (b.bio || '').trim().slice(0, 40), figur: gueltig(b.figur), freunde: alt.freunde || [], gespeichert: alt.gespeichert || [], blockiert: alt.blockiert || [], katNutzung: alt.katNutzung || {}, seit: alt.seit || Date.now() });
+  const war = b.bearbeiten; Z.bau = null; Z.tab = war ? 'ich' : 'feed'; zeichnen();
+  if (war) toast('Gespeichert'); else { feuerwerk(6); flieg(`Willkommen, ${n}!`, 'jubel'); }
+}
+function adden(uid) {
+  const pr = ich(); if ((pr.freunde || []).includes(uid)) return;
+  profilSpeichern({ ...pr, freunde: [...(pr.freunde || []), uid] });
+  if ((Z.profile[uid].freunde || []).includes(Z.ich)) { feuerwerk(4); flieg('Ihr seid jetzt Freunde!', 'jubel'); } else toast(`Anfrage an ${Z.profile[uid].name} gesendet`);
+  if (Z.tab === 'feed' && !Z.profilVon) document.querySelectorAll(`.folg[data-uid="${CSS.escape(uid)}"]`).forEach((b) => b.remove()); else zeichnen();
+}
+function sternKnall(slideEl, x, y) {
+  const s = document.createElement('div'); s.className = 'knall'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.innerHTML = logo(110, '#B37BA4');
+  slideEl.append(s); setTimeout(() => s.remove(), 850);
+}
+
+/* ---------- Klicks ---------- */
+let letzterTipp = { t: 0, key: '' };
+function klick(ev) {
+  const b = ev.target.closest('[data-act],[data-tab]');
+  const slideEl = ev.target.closest('.slide');
+  if (!b && slideEl && !slideEl.classList.contains('gesperrt')) { // Doppeltippen = Upvote
+    const key = slideEl.dataset.post, jetzt = Date.now();
+    if (letzterTipp.key === key && jetzt - letzterTipp.t < 320) { knall(ev.clientX, ev.clientY, { size: 150, farbe: '#B37BA4', innen: logo(64, '#fff') }); plusEins(ev.clientX, ev.clientY - 70); voten(key, 1, true); letzterTipp = { t: 0, key: '' }; }
+    else { letzterTipp = { t: jetzt, key }; if (Z.offeneBeschreibung === key) { Z.offeneBeschreibung = null; slideEl.querySelector('.beschreibung')?.remove(); slideEl.querySelector('.lupe')?.setAttribute('aria-expanded', 'false'); } }
+    return;
+  }
+  if (!b) return;
+  if (b.dataset.tab === 'freunde' && ich() && neuigkeiten()) profilSpeichern({ ...ich(), gesehenBis: Date.now() });
+  if (b.dataset.tab) { Z.tab = b.dataset.tab; Z.profilVon = null; blattZu(); zeichnen(); $('#inhalt').scrollTop = 0; return; }
+  const a = b.dataset.act, key = b.closest('[data-post]')?.dataset.post, bau = Z.bau;
+  switch (a) {
+    case 'weiter': bau.schritt++; zeichnen(); $('#inhalt').scrollTop = 0; break;
+    case 'zurueckSchritt': bau.schritt--; zeichnen(); break;
+    case 'vorlage': (bau.verlauf = bau.verlauf || []).push(bau.figur); bau.figur = gueltig(VORLAGEN[+b.dataset.i]); zeichnen(); $('#figurGross')?.classList.add('hupf'); break;
+    case 'rueckgaengig': if (bau.verlauf?.length) { bau.figur = bau.verlauf.pop(); zeichnen(); } break;
+    case 'zufall': { (bau.verlauf = bau.verlauf || []).push(bau.figur); bau.figur = zufall(); zeichnen(); const fg = $('#figurGross'); if (fg) { fg.classList.add('hupf'); const [x, y] = mitte(fg); knall(x, y, { size: 180, farbe: '#F3E6EF' }); } break; }
+    case 'gruppe': bau.gruppe = +b.dataset.i; zeichnen(); break;
+    case 'wahl': { (bau.verlauf = bau.verlauf || []).push(bau.figur); bau.figur = { ...bau.figur, [b.dataset.teil]: b.dataset.wert }; const y = $('#inhalt').scrollTop; zeichnen(); $('#inhalt').scrollTop = y; const fg = $('#figurGross'); if (fg) { fg.classList.add('hupf'); if (Math.random() < 0.5) { const [x, y] = mitte(fg); knall(x + 70, y - 70, { size: 54, farbe: ['#D99AC5', '#FFC93C', '#14BDEB'][Math.floor(Math.random() * 3)] }); } } break; }
+    case 'figurFertig': profilSpeichern({ ...ich(), figur: gueltig(bau.figur) }); Z.bau = null; Z.tab = 'ich'; zeichnen(); toast('Charakter gespeichert'); break;
+    case 'bauAbbrechen': Z.bau = null; zeichnen(); break;
+    case 'snap': snapOeffnen(); break;
+    case 'schliessen': Z.entwurf = null; blattZu(); break;
+    case 'look': { Z.entwurf.look = b.dataset.look; const y = $('.blatt .rumpf').scrollTop; snapZeichnen(); $('.blatt .rumpf').scrollTop = y; break; }
+    case 'snapKat': { const e = Z.entwurf, k = b.dataset.kat; if (e.kat.includes(k)) e.kat = e.kat.filter((x) => x !== k); else if (e.kat.length < 5) e.kat.push(k); else { toast('Höchstens 5 Kategorien.'); break; } const y = $('.blatt .rumpf').scrollTop; snapZeichnen(); $('.blatt .rumpf').scrollTop = y; break; }
+    case 'posten': posten(); break;
+    case 'wer': { Z.entwurf.wer = b.dataset.wer; const y = $('.blatt .rumpf').scrollTop; snapZeichnen(); $('.blatt .rumpf').scrollTop = y; break; }
+    case 'feedMehr': Z.feedMehr = true; zeichnen(); break;
+    case 'feedArt': Z.feedArt = b.dataset.art; Z.offeneBeschreibung = null; zeichnen(); $('#inhalt').scrollTop = 0; break;
+    case 'beschreibung': {
+      const s = b.closest('.slide'), offen = Z.offeneBeschreibung === key;
+      s.querySelector('.beschreibung')?.remove(); Z.offeneBeschreibung = offen ? null : key; b.setAttribute('aria-expanded', String(!offen));
+      if (!offen) s.insertAdjacentHTML('beforeend', beschreibung(findePost(key)));
+      break;
+    }
+    case 'kat': Z.kat = b.dataset.kat; Z.tab = 'entdecken'; Z.profilVon = null; blattZu(); zeichnen(); $('#inhalt').scrollTop = 0; break;
+    case 'vote': {
+      const vorher = Z.stimmenVon[Z.ich]?.[key.split('/')[1]]; voten(key, +b.dataset.v); b.classList.remove('hupf'); void b.offsetWidth; b.classList.add('hupf');
+      if (+b.dataset.v === 1 && vorher !== 1) { const [x, y] = mitte(b); knall(x, y - 8, { size: 70, farbe: '#B37BA4' }); plusEins(x - 30, y - 10); }
+      break;
+    }
+    case 'merken': {
+      const pr = ich(), g = pr.gespeichert || [], an = g.includes(key);
+      profilSpeichern({ ...pr, gespeichert: an ? g.filter((x) => x !== key) : [...g, key] });
+      b.setAttribute('aria-pressed', String(!an)); b.classList.remove('hupf'); void b.offsetWidth; b.classList.add('hupf');
+      if (!an) { const [x, y] = mitte(b); knall(x, y - 8, { size: 64, farbe: '#FFC93C' }); } toast(an ? 'Nicht mehr gemerkt' : 'Gemerkt'); break;
+    }
+    case 'kommentare': kommentareBlatt(key); break;
+    case 'kommentarLoeschen': kommentareSpeichern((Z.kommentareVon[Z.ich] || []).filter((k) => k.id !== b.dataset.id)); kommentareBlatt(Z.offenesBlatt.key); zahlAktualisieren(Z.offenesBlatt.key); break;
+    case 'senden': sendenBlatt(key); break;
+    case 'empfaenger': { const o = Z.offenesBlatt, u = b.dataset.uid, an = o.an.includes(u); o.an = an ? o.an.filter((x) => x !== u) : [...o.an, u]; b.setAttribute('aria-pressed', String(!an)); const k = $('[data-act="abschicken"]'); k.disabled = !o.an.length; k.textContent = o.an.length ? `An ${o.an.length} senden` : 'Senden'; break; }
+    case 'abschicken': { const o = Z.offenesBlatt, t = Date.now(); gesendetSpeichern([...(Z.gesendetVon[Z.ich] || []), ...o.an.map((an) => ({ an, post: o.key, t }))].slice(-200)); blattZu(); toast(`Gesendet an ${o.an.map((u) => Z.profile[u].name).join(', ')}`); break; }
+    case 'optionen': optionenBlatt(key); break;
+    case 'oeffnen': postBlatt(b.dataset.key); break;
+    case 'profil': { const u = b.dataset.uid; blattZu(); Z.profilVon = u === Z.ich ? null : u; if (u === Z.ich) Z.tab = 'ich'; zeichnen(); $('#inhalt').scrollTop = 0; break; }
+    case 'zurueck': Z.profilVon = null; zeichnen(); break;
+    case 'adden': adden(b.dataset.uid); break;
+    case 'entfernen': { const pr = ich(); profilSpeichern({ ...pr, freunde: (pr.freunde || []).filter((u) => u !== b.dataset.uid) }); toast('Anfrage zurückgezogen'); zeichnen(); break; }
+    case 'blockieren': { const pr = ich(), u = b.dataset.uid; profilSpeichern({ ...pr, blockiert: [...new Set([...(pr.blockiert || []), u])], freunde: (pr.freunde || []).filter((x) => x !== u) }); blattZu(); Z.profilVon = null; toast('Blockiert. Du siehst diese Person nicht mehr.'); zeichnen(); break; }
+    case 'melden': { const [von, id] = b.dataset.key.split('/'); Z.db?.collection('meldungen/' + Z.ich + '/m').add({ von, id, t: Date.now() }).catch(() => {}); blattZu(); toast('Danke. Wir schauen uns das an.'); break; }
+    case 'loeschen': { const id = b.dataset.key.split('/')[1]; postsSpeichern((Z.postsVon[Z.ich] || []).filter((p) => p.id !== id)); Z.db?.doc(`fotos/${Z.ich}/b/${id}`).delete().catch(() => {}); blattZu(); toast('Moment gelöscht'); zeichnen(); break; }
+    case 'profilSeg': Z.profilSeg = b.dataset.seg; zeichnen(); break;
+    case 'figurBearbeiten': Z.bau = { schritt: 1, gruppe: 0, figur: gueltig(ich().figur), bearbeiten: true }; zeichnen(); $('#inhalt').scrollTop = 0; break;
+    case 'profilBearbeiten': { const pr = ich(); Z.bau = { schritt: 2, figur: gueltig(pr.figur), name: pr.name, bio: pr.bio, alt: true, bearbeiten: true }; zeichnen(); break; }
+  }
+}
+document.getElementById('app').addEventListener('click', klick);
+
+/* ---------- Start ---------- */
+const VORLAGEN = [
+  { haut: 'h2', augen: 'punkt', mund: 'keiner', frisur: 'wuschel', haarfarbe: 'rot', oberteil: 'tshirt', oberteilfarbe: 'weiss', hose: 'baggy', hosenfarbe: 'tusche', schuhe: 'sneaker', schuhfarbe: 'rot', extra: 'keins' },
+  { haut: 'h1', augen: 'muede', mund: 'keiner', frisur: 'emo', haarfarbe: 'hellbraun', oberteil: 'tshirt', oberteilfarbe: 'tusche', hose: 'baggy', hosenfarbe: 'braun', schuhe: 'chucks', schuhfarbe: 'weiss', extra: 'keins' },
+  { haut: 'h4', augen: 'punkt', mund: 'laecheln', frisur: 'locken', haarfarbe: 'dunkel', oberteil: 'streifen', oberteilfarbe: 'gruen', hose: 'baggy', hosenfarbe: 'beige', schuhe: 'chucks', schuhfarbe: 'weiss', extra: 'brille' },
+  { haut: 'h3', augen: 'seite', mund: 'laecheln', frisur: 'lang', haarfarbe: 'braun', oberteil: 'hoodie', oberteilfarbe: 'mauve', hose: 'baggy', hosenfarbe: 'denim', schuhe: 'sneaker', schuhfarbe: 'weiss', extra: 'kette' },
+  { haut: 'h5', augen: 'punkt', mund: 'keiner', frisur: 'kurz', haarfarbe: 'dunkel', oberteil: 'trainingsjacke', oberteilfarbe: 'tusche', hose: 'cargo', hosenfarbe: 'oliv', schuhe: 'sneaker', schuhfarbe: 'tusche', extra: 'kopfhoerer' },
+  { haut: 'h2', augen: 'gross', mund: 'grinsen', frisur: 'dutt', haarfarbe: 'blond', oberteil: 'longsleeve', oberteilfarbe: 'himmel', hose: 'shorts', hosenfarbe: 'denim', schuhe: 'sneaker', schuhfarbe: 'gelb', extra: 'keins' },
+  { haut: 'h6', augen: 'punkt', mund: 'keiner', frisur: 'spikes', haarfarbe: 'blau', oberteil: 'tshirt', oberteilfarbe: 'rot', hose: 'baggy', hosenfarbe: 'tusche', schuhe: 'boots', schuhfarbe: 'tusche', extra: 'cap' },
+];
+const neuerBau = () => ({ schritt: 0, gruppe: 0, figur: zufall(), name: '', bio: '', alt: false });
+zeichnen();
+(async () => {
+  const offline = () => { Z.offline = true; Z.bereit = true; Z.bau = Z.bau || neuerBau(); zeichnen(); };
+  const uhr = setTimeout(() => { if (!Z.bereit) offline(); }, 10000);
+  const [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')].map((p) => Promise.resolve(p).catch(() => null)));
+  if (!db || !user) { clearTimeout(uhr); offline(); return; }
+  Z.db = db; Z.ich = await user.id();
+  const geladen = { profile: false, posts: false, stimmen: false };
+  const fertig = () => {
+    if (Z.bereit || !Object.values(geladen).every(Boolean)) return;
+    clearTimeout(uhr); Z.bereit = true;
+    const pr = ich();
+    if (!pr) Z.bau = neuerBau();
+    else if (!pr.figur) { Z.bau = { schritt: 1, gruppe: 0, figur: zufall(), bearbeiten: true, neu: true }; } // Profil aus Version 1: Menschen-Charakter bauen
+    zeichnen();
+  };
+  let warte = null;
+  const spaeter = () => {
+    if (!Z.bereit) return fertig();
+    clearTimeout(warte);
+    warte = setTimeout(() => {
+      const a = document.activeElement;
+      if (Z.bau || (a && /INPUT|TEXTAREA/.test(a.tagName))) { kopfZeichnen(); return; }
+      if (Z.offenesBlatt?.art === 'kommentare') kommentareBlatt(Z.offenesBlatt.key);
+      if (Z.tab === 'feed' && !Z.profilVon) { document.querySelectorAll('[data-post]').forEach((s) => zahlAktualisieren(s.dataset.post)); return; } // Feed nicht neu aufbauen, sonst springt das Wischen
+      zeichnen();
+    }, 300);
+  };
+  const fehler = (e) => { if (e?.code === 'not_granted') { clearTimeout(uhr); offline(); } };
+  const halteLokal = (pfad, n, id) => { if (schreibt[pfad]?.laeuft && Z[n][id]) return Z[n][id]; };
+  db.collection('profile').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => { const v = d.data(); if (v && v.name) n[d.id] = v; }); const l = halteLokal('profile/' + Z.ich, 'profile', Z.ich); if (l) n[Z.ich] = l; Z.profile = n; geladen.profile = true; spaeter(); }, fehler);
+  db.collection('posts').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => (n[d.id] = d.data()?.liste || [])); const l = halteLokal('posts/' + Z.ich, 'postsVon', Z.ich); if (l) n[Z.ich] = l; Z.postsVon = n; geladen.posts = true; spaeter(); }, fehler);
+  db.collection('stimmen').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => (n[d.id] = d.data()?.v || {})); const l = halteLokal('stimmen/' + Z.ich, 'stimmenVon', Z.ich); if (l) n[Z.ich] = l; Z.stimmenVon = n; geladen.stimmen = true; spaeter(); }, fehler);
+  db.collection('kommentare').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => (n[d.id] = d.data()?.liste || [])); Z.kommentareVon = n; spaeter(); }, () => {});
+  db.collection('gesendet').onSnapshot((s) => { const n = {}; s.docs.forEach((d) => (n[d.id] = d.data()?.liste || [])); Z.gesendetVon = n; spaeter(); }, () => {});
+})();
+})();
+</script>
