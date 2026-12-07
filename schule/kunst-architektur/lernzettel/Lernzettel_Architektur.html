@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Lernzettel Architektur – Kunst-Klausur</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,sans-serif;color:#3C3C3C;background:#FFFFFF}
+.page{width:210mm;height:297mm;padding:9mm 9mm 7mm;display:flex;flex-direction:column;gap:2.6mm;overflow:hidden}
+header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1.2mm solid #FF7A3D;padding-bottom:2mm}
+h1{font-family:Fredoka;font-weight:600;font-size:27px;line-height:1}
+h1 span{color:#C24E14}
+.sub{font-size:11px;font-weight:800;color:#6B6B6B;text-align:right;line-height:1.35}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm;flex:1}
+.colm{display:flex;flex-direction:column;gap:2.6mm}
+.box{background:#F7F7F7;border:1px solid #E5E5E5;border-bottom:2.2px solid #E5E5E5;border-radius:10px;padding:2.2mm 3mm}
+h2{font-family:Fredoka;font-weight:600;font-size:15.5px;line-height:1.1;margin-bottom:1.4mm;display:flex;align-items:center;gap:6px}
+h2 .n{display:inline-flex;width:20px;height:20px;border-radius:10px;align-items:center;justify-content:center;color:#FFFFFF;font-weight:700;font-size:12px;background:#FF7A3D;border-bottom:2px solid #C24E14}
+.b h2 .n{background:#3BA4F5;border-bottom-color:#1F72B8}
+.g h2 .n{background:#58C93B;border-bottom-color:#3A8F24}
+p,li,td,th{font-size:10.9px;font-weight:700;line-height:1.38}
+b{font-weight:900;color:#C24E14}
+.b b{color:#1F72B8}.g b{color:#3A8F24}
+ul{padding-left:4mm}
+li{margin-bottom:.4mm}
+.merke{background:#FFF0B8;border-bottom:2.2px solid #FFC830;border-radius:8px;padding:1.3mm 2.4mm;margin-top:1.3mm;font-size:10.9px;font-weight:800;line-height:1.35}
+.merke b{color:#3C3C3C}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+.mini{background:#FFFFFF;border-radius:8px;padding:1.6mm 2.2mm}
+.mini h3{font-family:Fredoka;font-weight:600;font-size:13px;color:#C24E14}
+.mini.s h3{color:#1F72B8}
+svg{display:block;width:100%;height:auto}
+.pts{display:flex;flex-direction:column;gap:1mm}
+.pt{display:flex;gap:2mm;align-items:center;background:#FFFFFF;border-radius:8px;padding:1mm 2mm}
+.pt i{font-style:normal;flex:0 0 18px;height:18px;border-radius:9px;background:#FF7A3D;color:#FFFFFF;font-family:Fredoka;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+.pt p{font-size:11px}
+table{width:100%;border-collapse:separate;border-spacing:0 1mm}
+th{font-family:Fredoka;font-weight:600;font-size:12.5px;text-align:left;padding:0 1.6mm;color:#1F72B8}
+td{background:#FFFFFF;padding:1.2mm 1.6mm;font-size:10.6px;vertical-align:top}
+td:first-child{font-weight:900;color:#1F72B8;border-radius:6px 0 0 6px}
+td:last-child{border-radius:0 6px 6px 0}
+.steps li{list-style:none;margin-left:-4mm;display:flex;gap:2mm}
+.steps li i{font-style:normal;flex:0 0 16px;height:16px;border-radius:8px;background:#58C93B;color:#FFFFFF;font-family:Fredoka;font-weight:700;font-size:10px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sat p{background:#FFFFFF;border-radius:7px;padding:1mm 2mm;margin-bottom:1mm;font-style:italic}
+.row2{display:flex;gap:2.4mm;align-items:center}
+.row2 svg{flex:0 0 30mm}
+footer{font-size:9.5px;font-weight:800;color:#ADADAD;display:flex;justify-content:space-between}
+</style></head>
+<body><div class="page">
+<header>
+  <h1>Kunst-Klausur: <span>Architektur</span></h1>
+  <div class="sub">Lernzettel · Le Corbusier · Modulor · BIG<br>Skelett- &amp; Massivbau · Analyse-Aufbau</div>
+</header>
+<div class="grid">
+<div class="colm">
+
+  <div class="box b">
+    <h2><span class="n">1</span>Fachbegriffe, die Punkte bringen</h2>
+    <ul>
+      <li><b>Baukörper</b>: äußere Gesamtform (Kubus, Quader, Zylinder)</li>
+      <li><b>Fassade</b>: Außenhaut / Ansichtsseite · <b>Grundriss</b>: Schnitt von oben</li>
+      <li><b>Gliederung</b>: horizontal ↔ vertikal, Achsen, Rhythmus, Symmetrie</li>
+      <li><b>Proportion</b>: Größenverhältnis der Teile zueinander</li>
+      <li><b>Wirkung</b>: offen ↔ geschlossen, leicht ↔ schwer, ruhig ↔ dynamisch</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2><span class="n">2</span>Massivbau vs. Skelettbau</h2>
+    <div class="two">
+      <div class="mini">
+        <svg viewBox="0 0 300 150"><ellipse cx="150" cy="140" rx="110" ry="8" fill="#E5E5E5"/><rect x="50" y="30" width="160" height="108" rx="8" fill="#ADADAD"/><rect x="195" y="30" width="55" height="108" rx="8" fill="#6B6B6B"/><rect x="75" y="62" width="22" height="28" rx="6" fill="#3C3C3C"/><rect x="118" y="62" width="22" height="28" rx="6" fill="#3C3C3C"/><rect x="161" y="62" width="22" height="28" rx="6" fill="#3C3C3C"/><rect x="112" y="100" width="34" height="38" rx="8" fill="#3C3C3C"/></svg>
+        <h3>Massivbau</h3>
+        <p><b>Wände tragen.</b> Stein, Ziegel, Beton · kleine Fenster · wirkt <b>schwer, geschlossen</b> (z. B. Burg, romanische Kirche)</p>
+      </div>
+      <div class="mini s">
+        <svg viewBox="0 0 300 150"><ellipse cx="150" cy="140" rx="110" ry="8" fill="#E5E5E5"/><rect x="48" y="30" width="204" height="108" rx="5" fill="#CDEBFF"/><rect x="44" y="24" width="212" height="12" rx="5" fill="#C24E14"/><rect x="44" y="78" width="212" height="10" rx="5" fill="#FF7A3D"/><rect x="48" y="24" width="12" height="116" rx="5" fill="#C24E14"/><rect x="144" y="24" width="12" height="116" rx="5" fill="#C24E14"/><rect x="240" y="24" width="12" height="116" rx="5" fill="#C24E14"/></svg>
+        <h3>Skelettbau</h3>
+        <p><b>Gerüst trägt</b> (Stützen + Träger aus Stahl, Stahlbeton, Holz) · Wände frei · große Glasflächen · wirkt <b>leicht, offen</b></p>
+      </div>
+    </div>
+    <div class="merke">Merke: <b>Wand trägt = Massiv</b> · <b>Gerüst trägt = Skelett</b></div>
+  </div>
+
+  <div class="box">
+    <h2><span class="n">3</span>Le Corbusier (1887–1965)</h2>
+    <p>Eigentlich <b>Charles-Édouard Jeanneret</b>, Schweizer-Franzose, Hauptfigur der <b>Moderne</b>. <b>1914 Dom-Ino-Haus</b>: nur Platten, Stützen, Treppe aus Stahlbeton (= Skelett). Motto: <b>„Das Haus ist eine Wohnmaschine“</b> – Funktion zuerst.</p>
+    <h2 style="margin-top:2mm">Die 5 Punkte (1927)</h2>
+    <div class="pts">
+      <div class="pt"><i>P</i><p><b>Pilotis</b> – Stützen heben das Haus vom Boden</p></div>
+      <div class="pt"><i>D</i><p><b>Dachgarten</b> – verbaute Natur kommt aufs Dach</p></div>
+      <div class="pt"><i>G</i><p><b>Freier Grundriss</b> – Wände frei setzbar, tragen nicht</p></div>
+      <div class="pt"><i>L</i><p><b>Langfenster</b> – Fensterband über die ganze Breite</p></div>
+      <div class="pt"><i>F</i><p><b>Freie Fassade</b> – nicht tragend, frei gestaltbar</p></div>
+    </div>
+    <div class="merke">Eselsbrücke: <b>P</b>ia <b>D</b>reht <b>G</b>erne <b>L</b>ange <b>F</b>ilme · alles möglich durch den <b>Skelettbau</b></div>
+  </div>
+
+  <div class="box g">
+    <h2><span class="n">4</span>Beispiel: Villa Savoye</h2>
+    <div class="row2">
+      <svg viewBox="0 0 420 250"><ellipse cx="210" cy="232" rx="180" ry="12" fill="#E5E5E5"/><rect x="140" y="150" width="140" height="80" rx="40" fill="#D7F5C0"/><rect x="80" y="150" width="9" height="82" rx="4" fill="#ADADAD"/><rect x="150" y="150" width="9" height="82" rx="4" fill="#ADADAD"/><rect x="262" y="150" width="9" height="82" rx="4" fill="#ADADAD"/><rect x="330" y="150" width="9" height="82" rx="4" fill="#ADADAD"/><rect x="60" y="62" width="300" height="92" rx="8" fill="#E5E5E5"/><rect x="76" y="88" width="268" height="26" rx="6" fill="#3C3C3C"/><rect x="180" y="34" width="110" height="34" rx="17" fill="#E5E5E5"/><circle cx="110" cy="54" r="14" fill="#58C93B"/><circle cx="132" cy="56" r="11" fill="#3A8F24"/></svg>
+      <p><b>1928–1931, Poissy</b> bei Paris · weißer Kubus auf Pilotis · <b>alle 5 Punkte</b> · gebogenes EG = <b>Wendekreis des Autos</b> · innen <b>Rampe</b> · wirkt <b>schwebend, leicht, technisch</b></p>
+    </div>
+  </div>
+
+</div>
+<div class="colm">
+
+  <div class="box">
+    <h2><span class="n">5</span>Der Modulor</h2>
+    <div class="row2">
+      <svg viewBox="0 0 345 400" style="flex:0 0 26mm"><rect x="96" y="250" width="22" height="136" rx="11" fill="#C24E14"/><rect x="124" y="250" width="22" height="136" rx="11" fill="#FF7A3D"/><rect x="88" y="120" width="66" height="148" rx="26" fill="#FF7A3D"/><rect x="100" y="160" width="42" height="70" rx="20" fill="#FFD3BF"/><circle cx="121" cy="92" r="26" fill="#FF7A3D"/><rect x="146" y="20" width="18" height="120" rx="9" fill="#FF7A3D" transform="rotate(8 155 130)"/><rect x="66" y="128" width="18" height="96" rx="9" fill="#C24E14" transform="rotate(10 75 130)"/><rect x="232" y="16" width="10" height="370" rx="5" fill="#E5E5E5"/><rect x="200" y="16" width="44" height="8" rx="4" fill="#1F72B8"/><rect x="200" y="74" width="44" height="8" rx="4" fill="#C24E14"/><rect x="200" y="228" width="44" height="8" rx="4" fill="#C24E14"/><text x="250" y="30" font-family="Nunito" font-weight="900" font-size="26" fill="#1F72B8">2,26</text><text x="250" y="88" font-family="Nunito" font-weight="900" font-size="26" fill="#C24E14">1,83</text><text x="250" y="242" font-family="Nunito" font-weight="900" font-size="26" fill="#C24E14">1,13</text></svg>
+      <ul>
+        <li>Maßsystem nach dem <b>Menschen</b>, Buch <b>1948</b></li>
+        <li>Mensch <b>1,83 m</b> · Arm hoch <b>2,26 m</b> · Nabel <b>1,13 m</b></li>
+        <li>aus <b>Goldenem Schnitt</b> + Fibonacci → <b>rote</b> &amp; <b>blaue Reihe</b></li>
+        <li>Ziel: <b>menschliches Maß</b>, Harmonie, Serienbau</li>
+        <li>benutzt z. B. bei der <b>Unité d'Habitation</b>, Marseille</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box g">
+    <h2><span class="n">6</span>BIG – Bjarke Ingels Group</h2>
+    <ul>
+      <li><b>Bjarke Ingels</b>, *1974, Däne · gründet <b>BIG 2005</b> in Kopenhagen</li>
+      <li>Motto <b>„Yes is More“</b> (Comic-Buch, 2009) – Antwort auf Mies' „Less is More“</li>
+      <li><b>Hedonistische Nachhaltigkeit</b>: umweltfreundlich <b>und</b> mit Spaß</li>
+      <li><b>8 House</b> (Kopenhagen, 2010): Achter-Form, Rampe bis oben</li>
+      <li><b>CopenHill</b> (2019): Müllverbrennung mit <b>Skipiste auf dem Dach</b></li>
+      <li><b>VIA 57 West</b> (New York, 2016): Mischung aus Hochhaus und Hof</li>
+    </ul>
+  </div>
+
+  <div class="box b">
+    <h2><span class="n">7</span>Vergleich: Le Corbusier vs. BIG</h2>
+    <table>
+      <tr><th></th><th>Le Corbusier</th><th>BIG</th></tr>
+      <tr><td>Zeit</td><td>Moderne, 1920er–60er</td><td>Gegenwart, ab 2005</td></tr>
+      <tr><td>Motto</td><td>„Wohnmaschine“, Funktion, Ordnung</td><td>„Yes is More“, Spaß + Nachhaltigkeit</td></tr>
+      <tr><td>Form</td><td>weißer Kubus, rechter Winkel, Raster</td><td>gekippt, verdreht, Rampen, Landschaft</td></tr>
+      <tr><td>Dach</td><td>Dachgarten</td><td>Dach als Park / Skipiste</td></tr>
+      <tr><td>Mensch</td><td>Modulor: Mensch als Maß</td><td>Mensch erlebt &amp; spielt</td></tr>
+    </table>
+    <div class="merke">Gemeinsam: beide wollen das <b>Leben verbessern</b> · BIG denkt den <b>Dachgarten</b> weiter</div>
+  </div>
+
+  <div class="box g">
+    <h2><span class="n">8</span>Klausur: Aufbau der Analyse</h2>
+    <ul class="steps">
+      <li><i>1</i><p><b>Einleitung</b>: Architekt, Name, Ort, Jahr, Funktion</p></li>
+      <li><i>2</i><p><b>Beschreibung</b> (groß → klein): Lage, Baukörper, Fassade, Material</p></li>
+      <li><i>3</i><p><b>Analyse</b>: Bauweise, Gliederung, Proportion, Licht, Fachbegriffe</p></li>
+      <li><i>4</i><p><b>Deutung</b>: Wirkung + Absicht + Zeitbezug</p></li>
+      <li><i>5</i><p><b>Fazit</b>: eigene Meinung mit Begründung</p></li>
+    </ul>
+    <div class="sat" style="margin-top:1.4mm">
+      <p>„Durch die schlanken Pilotis <b>wirkt</b> der Baukörper leicht, <b>weil</b> er sich vom Boden löst.“</p>
+      <p>„Das Langfenster <b>betont</b> die horizontale Gliederung.“</p>
+    </div>
+    <div class="merke">Punkte-Trick: Beobachtung → <b>Fachbegriff</b> → <b>Wirkung</b> → <b>weil</b></div>
+  </div>
+
+</div>
+</div>
+<footer><span>Raphi lernt · Kunst · Architektur</span><span>Video dazu: Architektur_Lernvideo.mp4</span></footer>
+</div></body></html>
